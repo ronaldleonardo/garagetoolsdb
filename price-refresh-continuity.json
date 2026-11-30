@@ -1,41 +1,37 @@
 {
-  "cycle": 57,
-  "date": "2026-11-28",
-  "category_done": "jack-stand (5 cards; 0 verified against their own ASIN - 3 ASINs are dead 404s, 1 card has no ASIN, 1 card duplicates a dead ASIN)",
+  "cycle": 58,
+  "date": "2026-11-29",
+  "category_done": "car-ramps (5 cards; 1 verified live and unchanged, 2 out of stock, 1 dead ASIN, 1 price-ignored)",
   "products_checked": [
-    "jack-stand/Daytona 3 Ton Pair (asin EMPTY, stored $59.99): cannot be checked. Same as before - Harbor Freight house brand, card is explicitly an estimated price. No action.",
-    "jack-stand/ESCO 10498 3 Ton (B000I6W2A0, stored $94.99): DEAD. Amazon 404 'Page Not Found' on /gp/aw/d AND /gp/product. No price parsed, no edit.",
-    "jack-stand/Torin Big Red 3 Ton T43002 (B000C4CHPE, stored $39.99): DEAD. Amazon 404 on /gp/aw/d and /gp/product. Desktop /dp returns the checkpoint/continue bot wall (not a 404) - still no price. No edit.",
-    "jack-stand/Daytona 6 Ton Pair (B09LGK5J7W, stored $109.99): DEAD. Amazon 404 on /gp/aw/d and /gp/product. Daytona is Harbor Freight only, so this ASIN was almost certainly never valid. No edit.",
-    "jack-stand/Torin Big Red 6 Ton (B000C4CHPE, stored $64.99): SAME ASIN as the 3 Ton Torin card. Amazon 404. A single ASIN cannot back two different products - this is a copy-paste data bug, not just a dead listing. No edit."
+    "car-ramps/RhinoGear RhinoRamps 11909 (B0117EETEK, stored $64.99): OUT OF STOCK. PDP resolves to the right ASIN (lp_asin confirmed, rating 4.1) but the buybox is replaced by 'Currently unavailable. We don't know when or if this item will be back in stock.' No price exists to compare. The $53.99 on the page is a related-item widget (B0D9NRK25M), not the buybox. No edit. NOTE: this is the site's 'Best Overall' card.",
+    "car-ramps/FloTool RhinoRamps MAX 11912 (B0117EESNC, stored $79.99): DEAD ASIN. Amazon 404 confirmed three ways in one session - Firecrawl /gp/aw/d upstream statusCode 404 ('Sorry! We couldn't find that page'), Jina 'Target URL returned error 404: Not Found', Firecrawl /gp/product returns the checkout stub. Control ASIN B0BP5C3749 fetched normally ($132.99, buybox present) in the same run, so this is a real 404 and not rate limiting. No edit; re-ASIN decision.",
+    "car-ramps/Black Widow PSR295 Plastic (B01N308YYO, stored $109.99): OUT OF STOCK. lp_asin confirmed, rating 4.7, buybox replaced by 'Currently unavailable / We don't know when or if this item will be back in stock'. No price parsed on two separate attempts ~10 min apart. No edit.",
+    "car-ramps/MaxxHaul 50709 (B0BP5C3749, stored $132.99): VERIFIED LIVE $132.99 via jina buybox_json, in stock, 4.6 / 312 ratings, 0.00% change -> skip.",
+    "car-ramps/Race Ramps RR-56 (B003WSZH9G, stored $335.54): live $316.21, -5.76%. Under the 10% threshold so no edit regardless, but flag: asin_confirmed was FALSE (no lp_asin link on the page), so per policy this price is treated as invalid/unverified, not as a confirmed -5.76%."
   ],
   "edits": {
-    "data.mjs": "NONE. Nothing was price-confirmed, so nothing could be edited.",
+    "data.mjs": "NONE. MaxxHaul was exact, Race Ramps -5.76% (and ASIN-unconfirmed), the other three had no obtainable buybox price.",
     "build": "SKIPPED deliberately: no data.mjs edit, so no astro build and no systemctl restart."
   },
-  "dead_asin_evidence": {
-    "control_asin": "B01G5EA74I (ANCEL AD310, verified live yesterday at $23.99) was fetched through the exact same jina /gp/aw/d route in the same session: 261 KB page, buybox blob present, price $23.99. So the route is healthy and these are real Amazon 404s, not rate limiting. Firecrawl and jina both returned 200 with Amazon's own 'Sorry! We couldn't find that page' body.",
-    "route_note": "/dp via jina is the checkpoint/continue wall (documented); a 404 on /gp/aw/d plus /gp/product is the reliable dead signal."
-  },
-  "reasin_candidates_verified_live": {
-    "Torin 3 Ton (replaces B000C4CHPE on the 3 Ton card)": "B00026Z3E0 = 'BIG RED T43002A Torin Steel Jack Stands: Double Locking, 3 Ton, 1 Pair'. lp_asin confirmed, in stock, 4.7 / 3,085 ratings. Live $58.40 but page carries 'Black Friday' + Typical price -> PROMO price, do not write as normal.",
-    "Torin 6 Ton (replaces B000C4CHPE on the 6 Ton card)": "B00026Z3DQ = 'BIG RED T46002A Torin Steel Jack Stands: Double Locking, 6 Ton, 1 Pair'. lp_asin confirmed, in stock, live $64.99 which EXACTLY matches the card's stored $64.99 - strong evidence the card was priced off this product and only the ASIN was mistyped. Also shows 'Black Friday' banner.",
-    "ESCO 10498": "B0BFD6Z8H7 = 'ESCO 10498 Jack Stand, 3 Ton Capacity, Silver, 21.5 inch'. Live $69.99, in stock, 4.7 / 924 ratings. BUT asin_confirmed FALSE (no lp_asin on page) and promo banner present -> candidate only, identity needs a title-line confirmation before any edit."
-  },
   "issues": {
-    "REASIN_DECISION_JACK_STAND": "This category is now blocked end to end: not one of the 5 cards has a working ASIN. Needs a manual re-ASIN pass. Candidates above are verified live, but swapping an ASIN is a content decision (title/specs/reviews on the card must match the new listing), so no ASIN was written into data.mjs.",
-    "DUPLICATE_ASIN_BUG": "B000C4CHPE is on two different products (Torin 3 Ton $39.99 and Torin 6 Ton $64.99). Whoever fixes this must give each card its own ASIN - B00026Z3E0 for the 3 Ton card and B00026Z3DQ for the 6 Ton card looks right.",
-    "DAYTONA_NO_AMAZON_ASIN": "Both Daytona cards are Harbor Freight house-brand. The 3 Ton card already ships with an empty asin and an 'estimated' note; the 6 Ton card carries a bogus ASIN (B09LGK5J7W). Consistent fix: empty the 6 Ton asin and label the price estimated, or swap the card to a real Amazon 6-ton stand.",
-    "PROMO_POLICY_STILL_ACTIVE": "Black Friday banners are still on every live PDP checked today (Torin 3 Ton, Torin 6 Ton, ESCO 10498, and yesterday's whole obd2 set). Standing rule holds: promo delta is not a price move, do not edit cards. Post-Cyber-Monday audit still scheduled for 2026-12-01.",
-    "DEAD_ASIN_BLOCK": "Backlog now 12 cards (was 9, +3 from jack-stand: ESCO B000I6W2A0, Daytona 6 Ton B09LGK5J7W, Torin B000C4CHPE which covers 2 cards). Previously flagged: breaker-bar x4 (B000VDXSV6, B07D3M64K5, B00A1W3G8E, B0002NYWQ2), torque-wrench Pittsburgh 1/2in (B0002NYWQ2), ratchet-set Pittsburgh (B000COC6R4), ratchet-set MAC (B002IY936S), impact-wrench Milwaukee (B08P4NX77N), impact-wrench Ryobi (B07Q3B6Q1F).",
-    "NO_ASIN_CARDS": "Three cards still have empty asin: jump-starter/TACKLIFE T8 Pro, socket-set/QUINN 132PC Kit, jack-stand/Daytona 3 Ton Pair.",
-    "NEXPOW_RECHECK": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending recheck on the next jump-starter pass.",
-    "SUNEX_REVERT_WATCH": "socket-set/Sunex 2569 Master (B00MPQ88RY) card + post still read $101.79 (a Black Friday promo, typical $145.42). Next socket-set pass: if the buybox is back near $145 and is NOT a deal, revert card and post paragraph."
+    "RHINORAMPS_LINE_GONE_FROM_AMAZON": "Category-wide, not just one card. Both current ASINs (B0117EETEK 11909, B0117EESNC 11912) plus the two older FloTool ASINs for the same ramps (B006EGAIII 11909, B006EGAIJ2 11912 MAX) all return either 'Currently unavailable' or 404 today. Strongly suggests the FloTool/RhinoRamps plastic ramp line is out of stock or discontinued on Amazon US right now. Two of the five car-ramps cards, including the 'Best Overall' pick, currently send readers to a listing they cannot buy from.",
+    "RAMPS_NEEDS_CONTENT_DECISION": "Options: (a) leave cards as-is and wait for restock, (b) swap the two RhinoRamps cards to live alternative brands, (c) mark them out of stock with a note. Swapping is a content decision (name, specs, pros and the badge all describe the RhinoRamps), so nothing was written to data.mjs.",
+    "REASIN_CANDIDATES_VERIFIED_LIVE": {
+      "VEVOR Car Ramps 16000 lbs GVW (B0FTZXSS2K)": "live $56.23, ASIN confirmed, in stock, 4.3 / 108 ratings. Lift 6.7 in. Closest live match to the 11912 MAX card (16,000 lb GVW).",
+      "TOWKING 16000lb Heavy Duty (B0GTTMW2MW)": "live $86.98, ASIN confirmed, in stock, 4.5 rating. 7 in lift, wider 11.1 in path variant also exists (B0FW4VX2MW).",
+      "note": "Both are Amazon-native listings with no promo banner seen in the parsed payload. Verified as candidates only - no ASIN written into data.mjs."
+    },
+    "UNCONFIRMED_ASIN_ON_RACE_RAMPS": "B003WSZH9G returned a price with asin_confirmed false. Worth a second look on the next car-ramps pass: if the buybox is really $316 and the ASIN confirms, the stored $335.54 is 5.76% high but still under the edit threshold."
   },
   "schedule": {
-    "next_category_recommend": "car-ramps (5 cards). Then fresh blocks: air-compressor, multimeter, battery-charger, oil-filter-wrench, brake-caliper-tool, bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
-    "verified_this_cycle": "jack-stand: 0 of 5 live-confirmed on their own ASIN; 3 ASINs proven dead against a working control; 3 replacement candidates verified live but promo-priced.",
-    "post_promo_audit": "After Cyber Monday (2026-12-01) do one extra obd2-scanner + socket-set + jack-stand pass to catch any sale price that stuck as the new normal."
+    "next_category_recommend": "air-compressor (5 cards). Then multimeter, battery-charger, oil-filter-wrench, brake-caliper-tool, bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
+    "verified_this_cycle": "car-ramps: 1 of 5 live-confirmed (MaxxHaul, exactly at stored price), 2 out of stock, 1 dead ASIN, 1 unconfirmed ASIN with a sub-threshold delta.",
+    "post_promo_audit": "After Cyber Monday (2026-12-01) do one extra obd2-scanner + socket-set + jack-stand + car-ramps pass to catch any sale price that stuck as the new normal.",
+    "dead_asin_backlog": "13 cards now: ESCO B000I6W2A0, Daytona 6 Ton B09LGK5J7W, Torin B000C4CHPE (2 cards), breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, B0002NYWQ2, torque-wrench Pittsburgh 1/2in B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F - plus today's car-ramps FloTool MAX B0117EESNC.",
+    "out_of_stock_backlog": "RhinoRamps 11909 B0117EETEK (Best Overall card), Black Widow PSR295 B01N308YYO, plus the FloTool 11909/11912 older ASINs B006EGAIII / B006EGAIJ2 all unavailable today.",
+    "no_asin_cards": "Three cards still have empty asin: jump-starter/TACKLIFE T8 Pro, socket-set/QUINN 132PC Kit, jack-stand/Daytona 3 Ton Pair.",
+    "sunex_revert_watch": "socket-set/Sunex 2569 Master (B00MPQ88RY) card + post still read $101.79 (a Black Friday promo, typical $145.42). Next socket-set pass: if the buybox is back near $145 and is NOT a deal, revert card and post paragraph.",
+    "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending recheck on the next jump-starter pass."
   },
   "cycle_complete": true
 }
