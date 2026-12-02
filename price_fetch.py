@@ -93,22 +93,38 @@ def parse(md, asin):
     """Extract buybox price and metadata. Returns dict."""
     out = {"asin": asin}
 
-    # 1. buybox JSON blob, backslashes are markdown escaping. Most reliable.
-    #    Route 1 renders mobile_buybox_group_1, route 2 renders desktop_buybox_group_1.
-    m = re.search(
-        r'(?:mobile|desktop)\\*_buybox\\*_group\\*_1\\*"?:\s*\\*\[\s*\\*\{\s*\\*"displayPrice\\*":\s*\\*"\$([\d,]+\.\d\d)',
-        md)
-    if m:
-        m2 = re.search(
-            r'\\*"priceAmount\\*":\s*([\d.]+)', md[m.start():m.start() + 400])
-        out["price"] = float(m2.group(1)) if m2 else float(m.group(1).replace(",", ""))
-        out["price_src"] = "buybox_json"
-    else:
-        # 2. fallback: "X with N percent savings"
+    # 1. buybox JSON blob. Most reliable.
+    #    Firecrawl markdown escapes the quotes (\"desktop_buybox_group_1\"), jina
+    #    usually returns it unescaped ({"desktop_buybox_group_1":...). Handle both,
+    #    otherwise the parser falls through to the "X percent savings" regex and
+    #    happily picks up a price from a comparison-table row further down the page
+    #    (seen 2026-12-02 on Sunex 2569: buybox $145.19, table row $180.85).
+    bb = None
+    for pat in (
+        r'(?:mobile|desktop)\\*_buybox\\*_group\\*_1\\*"?:',
+        r'(?:mobile|desktop)_buybox_group_1":',
+    ):
+        bb = re.search(pat, md)
+        if bb:
+            break
+    if bb:
+        win = md[bb.start():bb.start() + 700]
+        m2 = re.search(r'\\*"priceAmount\\*":\s*([\d.]+)', win) or \
+             re.search(r'"priceAmount":\s*([\d.]+)', win)
+        m3 = re.search(r'\\*"displayPrice\\*":\s*\\*"\$([\d,]+\.\d\d)', win) or \
+             re.search(r'"displayPrice":\s*"\$([\d,]+\.\d\d)"', win)
+        if m2:
+            out["price"] = float(m2.group(1))
+            out["price_src"] = "buybox_json"
+        elif m3:
+            out["price"] = float(m3.group(1).replace(",", ""))
+            out["price_src"] = "buybox_json"
+    if "price" not in out:
+        # 2. fallback: "X with N percent savings" - lowest confidence, flag it
         m = re.search(r'\$([\d,]+\.\d\d) with \d+ percent savings', md)
         if m:
             out["price"] = float(m.group(1).replace(",", ""))
-            out["price_src"] = "savings_line"
+            out["price_src"] = "savings_line_LOWCONF"
 
     m = re.search(r'List Price: \$([\d,]+\\.?\d*\d)', md)
     if m:
@@ -152,7 +168,16 @@ def main():
         p = parse(md, asin) if md else {"asin": asin}
         # Firecrawl gives a degraded page (no buybox / ship-blocked) for bulky items:
         # retry the same PDP through jina before declaring it unverified.
-        if md and "price" not in p and src_route == "firecrawl":
+        # Also retry when the render is ship-blocked or only a "savings_line"
+        # priced it: a degraded page can scrape a RELATED-ITEM row's price, and
+        # blindly trusting the fallback parser produced a bogus +320% reading
+        # on B0B3LGW2KH (2026-12-02, $102.90 belonged to another product).
+        needs_jina = (
+            "price" not in p
+            or p.get("ship_block")
+            or p.get("price_src") != "buybox_json"
+        )
+        if md and needs_jina and src_route == "firecrawl":
             jmd = jina_fetch(asin)
             if jmd:
                 jp = parse(jmd, asin)
