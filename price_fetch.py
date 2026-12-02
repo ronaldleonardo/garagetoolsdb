@@ -35,7 +35,7 @@ Usage:
   python3 price_fetch.py B01FW3U26G B005GLQCKA ...
   python3 price_fetch.py --json '{"B01FW3U26G": 23.08, ...}'   # compare against stored
 """
-import json, re, sys, time, urllib.request
+import json, re, subprocess, sys, time, urllib.request
 
 FIRECRAWL = "http://192.168.18.4:3002/v1/scrape"
 JINA = "https://r.jina.ai/https://www.amazon.com/gp/aw/d/"
@@ -66,13 +66,21 @@ def fetch(asin, tries=4, gap=8, timeout=120):
 
 
 def jina_fetch(asin, tries=3, gap=10, timeout=150):
-    """Fallback: r.jina.ai on the mobile PDP. Anonymous, ~20 req/min cap."""
+    """Fallback: r.jina.ai on the mobile PDP. Anonymous, ~20 req/min cap.
+
+    Uses curl -4 instead of urllib: this LXC has a global IPv6 address but no
+    working IPv6 route to r.jina.ai, so urllib hangs on the AAAA record until
+    the full timeout (each attempt burned 150s, which made a 5-ASIN batch look
+    dead for half an hour). curl -4 connects over IPv4 immediately.
+    """
     for _ in range(tries):
         try:
-            req = urllib.request.Request(
-                JINA + asin,
-                headers={"User-Agent": UA, "x-no-cache": "true"})
-            md = urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "ignore")
+            p = subprocess.run(
+                ["curl", "-4", "-s", "-m", str(timeout),
+                 "-H", f"User-Agent: {UA}", "-H", "x-no-cache: true", JINA + asin],
+                capture_output=True, timeout=timeout + 15,
+            )
+            md = p.stdout.decode("utf-8", "ignore")
             if len(md) > 5000:
                 return md
         except Exception:

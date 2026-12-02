@@ -638,6 +638,19 @@ export const tools = {
       { name: "Stop & Go 1020 Tubeless Rope Plug Kit", price: "$19.96", rating: "4.7", reviews: "206", images: ["/images/stop-go-1020.svg"], asin: "B0068FX3M8", specs: ["25 pieces", "20 heavy duty rope plugs", "T-handle reamer and plugger", "Cars, trucks, ATVs, tractors", "Thick rope plugs", "Storage case"], badge: "value", label: "Best Heavy Plugs", pros: "Fat rope plugs from a company that only builds tire repair tools, for the holes that are at the size limit." },
       { name: "Stop & Go 1085 Deluxe Tire Plugger Kit", price: "$53.96", rating: "4.3", reviews: "717", images: ["/images/stop-go-1085.svg"], asin: "B00ZPITSKK", specs: ["31 pieces", "25 mushroom plugs", "Pistol grip plugger", "Hollow needle insertion", "Cars, trucks, Jeeps, tractors", "Storage case"], badge: "best", label: "Best Mushroom Plugger", pros: "One push places a mushroom head plug from outside, which is the answer when there is no room to swing a T-handle." }
     ]
+  },
+  "strut-compressor": {
+    name: "Strut Compressors",
+    short: "Struts",
+    desc: "A spring compressor holds a loaded coil, not a spring. Seat both hooks on the full wire, keep them opposite each other, and stop half an inch after the top mount lifts.",
+    slug: "strut-compressor",
+    products: [
+      { name: "OEMTOOLS 25550 MacPherson 10.75 Inch", price: "$34.99", rating: "4.6", reviews: "963", images: ["/images/oemtools-25550.svg"], asin: "B000CMDPLM", specs: ["10.75 inch opening", "Forged hooks", "Hardened center screw", "Heat-treated forcing screw", "Built-in detent pins", "Safety latches"], badge: "top", label: "Best Overall", pros: "Forged hooks and a hardened screw with the best rating record here. The pair that fits most driveway springs and forgives a careful hand." },
+      { name: "OMT MacPherson 10.5 Inch Set", price: "$29.99", rating: "4.4", reviews: "3,426", images: ["/images/omt-strut-set.svg"], asin: "B078X57CZL", specs: ["10.5 inch range", "Acme-threaded rods", "1/2 inch square drive", "13/16 inch hex", "Built-in detent pins", "Works with power tools"], badge: "budget", label: "Best Budget", pros: "The volume leader at thirty dollars. A 1/2 inch drive end means a ratchet or an impact does the turning instead of your wrist." },
+      { name: "ARES 70371 MacPherson", price: "$39.92", rating: "4.5", reviews: "209", images: ["/images/ares-70371.svg"], asin: "B07CDF5TKW", specs: ["5/8 x 11 inch V-thread rod", "Drop forged jaws", "Hardened center screw", "Detent pins", "Universal MacPherson fit", "Holds position between turns"], badge: "value", label: "Best Universal Fit", pros: "A coarse V-thread rod that stays put while you reposition your hands, on drop forged jaws that will take any MacPherson spring you point them at." },
+      { name: "BILITOOLS 2-Piece 2,645 lb", price: "$56.99", rating: "4.6", reviews: "1,227", images: ["/images/bilitools-2pc.svg"], asin: "B09PYR6NVF", specs: ["2,645 lb rated capacity", "Two compressors", "Safety jaws", "Adjustable holder", "Keeps the pair square", "Heavy springs and trucks"], badge: "value", label: "Best Heavy Duty", pros: "An adjustable holder takes one variable out of your hands, which is the thing you want on a heavy spring or a job done alone." },
+      { name: "OTC 6494 Clamshell", price: "$298.99", rating: "4.4", reviews: "209", images: ["/images/otc-6494.svg"], asin: "B0002SRHU6", specs: ["Clamshell plates", "4 to 9 inch spring OD", "7/16 to 11/16 inch wire", "Impact wrench rated", "Cradles the full coil", "Shop grade"], badge: "best", label: "Best for a Shop", pros: "The whole outside diameter of the spring sits in curved plates, so the coil cannot bow out of the tool. Impact rated and built for repeat work." }
+    ]
   }
 };
 
