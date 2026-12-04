@@ -130,8 +130,35 @@ def parse(md, asin):
     if m:
         out["list_price"] = m.group(1)
 
-    # ASIN guard: the brand store link carries lp_asin, confirms the right PDP
-    out["asin_confirmed"] = f"lp_asin={asin}" in md
+    # Promo/deal flag: Amazon's "Typical price" wrapper marks a temporary deal.
+    # Locking a deal price into data.mjs leaves the card stale the day the deal
+    # ends. B0GL9RL3XS on 2026-12-04 read $84.99 vs "Typical price: $94.95"
+    # (exactly -10.49%, i.e. it would have tripped the edit rule) purely because
+    # of the deal. A plain "List Price" discount is standing MSRP pricing and is
+    # NOT flagged here.
+    anchor = bb.start() if bb else 0
+    out["promo_price"] = "Typical price" in md[max(0, anchor - 900):anchor + 900]
+
+    # ASIN guard.
+    # Primary: the brand store link carries lp_asin, confirms the right PDP.
+    # Secondary (added 2026-12-04): some listings have no brand-store link at all
+    # (2 of 5 obd2-scanner cards today), so lp_asin alone reads "unconfirmed"
+    # even when the PDP resolved fine. Accept jina's own "Final URL" header, or
+    # the page's th= gallery links, both of which are generated for the product
+    # actually rendered: a redirect to another ASIN would carry that ASIN
+    # instead. Deliberately not "any link on the page", so related-item rows
+    # cannot satisfy the guard.
+    if f"lp_asin={asin}" in md:
+        out["asin_confirmed"] = True
+        out["asin_confirmed_via"] = "brand_lp"
+    elif re.search(r"Final URL: https://www\.amazon\.com/(?:gp/aw/d|dp)/" + asin + r"(?:\?|\s|$)", md):
+        out["asin_confirmed"] = True
+        out["asin_confirmed_via"] = "final_url"
+    elif re.search(r"gp/aw/d/" + asin + r"\?th=", md):
+        out["asin_confirmed"] = True
+        out["asin_confirmed_via"] = "gallery_link"
+    else:
+        out["asin_confirmed"] = False
 
     # Mobile PDP often says "Only 6 left in stock - order soon." instead of "In Stock".
     out["in_stock"] = ("In Stock" in md) or ("left in stock" in md)
@@ -199,6 +226,8 @@ def main():
                 p["stored"] = old
                 p["pct_change"] = round(pct, 2)
                 p["action"] = "EDIT" if abs(pct) >= 10 else "skip (<10%)"
+                if p.get("promo_price") and p["action"] == "EDIT":
+                    p["action"] = "HOLD (promo price)"
                 line += f"  stored ${old:.2f}  {pct:+.2f}%  {p['action']}"
         else:
             line += "NO PRICE PARSED"

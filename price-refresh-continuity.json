@@ -1,33 +1,33 @@
 {
-  "cycle": 62,
-  "date": "2026-12-03",
-  "category_done": "oil-filter-wrench (5 cards checked, all 5 price-confirmed live via buybox_json, 4 at 0.00 percent, 1 at +9.81 percent sub-threshold, 0 edits)",
+  "cycle": 63,
+  "date": "2026-12-04",
+  "category_done": "obd2-scanner (5 cards checked, 5 live prices retrieved, 0 edits)",
   "products_checked": [
-    "oil-filter-wrench/OMT 10-Piece Oil Filter Socket Set (B0BJK5FSNR, stored $25.49): VERIFIED LIVE $27.99 via firecrawl buybox_json, asin_confirmed true, in stock, +9.81 percent. Skip (<10 percent), no edit. Closest miss of the cycle; $27.99 was a plain buybox price with no savings or typical-price markup, so this is drift upward, not a promo. Recheck next quarterly pass; one more dollar and it trips the 10 percent rule.",
-    "oil-filter-wrench/Lisle 50750 Oil Filter Pliers (B0002SR562, stored $29.20): VERIFIED LIVE $29.20 via jina buybox_json, asin_confirmed true, in stock, 0.00 percent. Skip, no edit. Page rating 4.8, 205 ratings vs card 4.8 and 201.",
-    "oil-filter-wrench/Lisle 63600 3/8 Drive (B0002SR4Q8, stored $12.99): VERIFIED LIVE $12.99 via jina buybox_json, asin_confirmed true, in stock, 0.00 percent. Skip, no edit. Rating 4.5, 4,292 ratings vs card 4,271.",
-    "oil-filter-wrench/GEARWRENCH 3288D 3-Jaw (B0002SR53A, stored $13.49): VERIFIED LIVE $13.49 via jina buybox_json, asin_confirmed true, in stock, 0.00 percent. Skip, no edit. Rating 4.6, 862 ratings vs card 839.",
-    "oil-filter-wrench/GEARWRENCH 3149 Strap Wrench (B0002SR4MM, stored $10.68): VERIFIED LIVE $10.68 via jina buybox_json, asin_confirmed true, in stock, 0.00 percent. Skip, no edit. Rating 4.6, 1,363 ratings vs card 1,356."
+    "obd2-scanner/BlueDriver Pro OBD2 (B0GL9RL3XS, stored $94.95): live $84.99 via jina buybox_json, asin_confirmed true (via final_url), in stock, -10.49 percent. HOLD, NO EDIT: the page renders '$84.99 with 10 percent savings / Typical price: $94.95'. The stored $94.95 IS the typical price, so this is a temporary holiday deal, not drift. Locking $84.99 would leave the card stale the day the deal ends. Recheck next obd2-scanner pass; if no 'Typical price' wrapper and the buybox is still $84.99, then EDIT.",
+    "obd2-scanner/ANCEL AD310 (B01G5EA74I, stored $29.99): live $29.99 via firecrawl buybox_json, asin_confirmed true (brand_lp), in stock, 0.00 percent. Skip, no edit. Rating 4.6 vs card 4.5.",
+    "obd2-scanner/Innova 5610 (B07Z481NJM, stored $349.99): live $349.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, 0.00 percent. Skip, no edit. Rating 4.4, 4,345 ratings vs card 3,800.",
+    "obd2-scanner/LAUNCH CRP123 (B073GW5MTS, stored $127.00): live $127.00 via firecrawl buybox_json, asin_confirmed true (brand_lp), in stock, 0.00 percent. Skip, no edit. Rating 4.3 vs card 4.5 (downward drift).",
+    "obd2-scanner/FOXWELL NT301 (B00UJV3E12, stored $55.95): live $59.59 but price_src=savings_line_LOWCONF and asin_confirmed FALSE, so treat as UNVERIFIED. +6.51 percent is sub-threshold anyway, so no edit either way. Page shows '$59.59 with 15 percent savings / List Price: $69.99', rating 4.5 with 30,403 ratings. Recheck next pass; a higher-confidence buybox render is needed before any price decision."
   ],
   "edits": {},
   "issues": {
     "no_edits_this_cycle": "Zero edits, so ./node_modules/.bin/astro build and systemctl restart garagetoolsdb were deliberately SKIPPED. data.mjs is untouched.",
-    "near_threshold": "OMT 10-Piece B0BJK5FSNR sits at +9.81 percent ($25.49 -> $27.99). Below the 10 percent rule so it was not touched. Note it for the next oil-filter-wrench pass: it is the card most likely to flip to an EDIT.",
-    "promo_season": "Amazon holiday pricing still active through December. Do not lock in any price that appears with a 'percent savings / Typical price' or explicit List Price wrapper.",
-    "post_promo_audit_still_open": "Still not rechecked: obd2-scanner, jack-stand, car-ramps. Recommend taking obd2-scanner as the next 5-card category so the audit and the rotation move together.",
+    "script_hardened_2026-12-04": "price_fetch.py changed this run (script only, no site data): (1) ASIN guard now also accepts jina's 'Final URL' header or the page's th= gallery links when a listing has no brand-store lp_asin link. That false negative hit 2 of 5 cards today and previously would have blocked a legitimate edit. (2) New promo_price flag: 'Typical price' within 900 chars of the buybox blob turns an EDIT into 'HOLD (promo price)'. Both tested offline against saved PDPs plus a negative control (unrelated ASIN against the BlueDriver page -> false).",
+    "bluedriver_promo": "B0GL9RL3XS stored $94.95 equals Amazon's current 'Typical price'; the $84.99 buybox is a 10 percent-off deal. First card in 63 cycles to hit the 10 percent rule on a promo. Watch it: post-deal the buybox may settle back at $94.95 (then no change at all) or near $84.99 (then a real edit).",
+    "foxwell_lowconf": "B00UJV3E12 rendered only 20 KB through jina with no buybox JSON; price came from the savings line and the ASIN could not be confirmed. Not edited, not treated as confirmed. If it repeats next pass, consider re-ASIN review for the FOXWELL card.",
+    "post_promo_audit_still_open": "obd2-scanner leg is now CLEARED (all five checked live on 2026-12-04). Still open: jack-stand, car-ramps. Take jack-stand next so the audit and rotation move together.",
     "KLEIN_PRICE_SUPPRESSED": "multimeter/Klein MM400 (B018EXZO8M) unresolved from cycle 60: buybox replaced by a High price advisory. Retry on the next multimeter pass.",
     "FLUKE_REASIN_URGENT": "multimeter/Fluke 117 B0006Z64Q0 is dead. Replace with B000O3LUEI (live $205.10, typical $241.29).",
     "KAIWEETS_REASIN": "multimeter/KAIWEETS HT118A B07J83SMVZ is dead. Replace with B08BL288LW (live $41.23, in stock).",
     "no_asin_cards": "Unchanged: jump-starter/TACKLIFE T8 Pro, socket-set/QUINN 132PC Kit, jack-stand/Daytona 3 Ton Pair still have empty asin.",
     "dead_asin_backlog": "Still 15 cards, unchanged: ESCO B000I6W2A0, Daytona 6 Ton B09LGK5J7W, Torin B000C4CHPE (2 cards), breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, B0002NYWQ2, torque-wrench Pittsburgh B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F, car-ramps FloTool MAX B0117EESNC, multimeter KAIWEETS B07J83SMVZ, multimeter Fluke B0006Z64Q0.",
     "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on the next jump-starter pass.",
-    "ratings_drift": "Whole-site ratings drift persists (cards carry older Amazon ratings and review counts; today every one of the 5 was slightly behind live). Price-only rules forbid cosmetic edits. One dedicated ratings sweep still needed."
+    "ratings_drift": "Whole-site ratings drift persists (today: ANCEL 4.6 vs 4.5, Innova review count 4,345 vs 3,800, LAUNCH rating down 4.5 -> 4.3, FOXWELL 30,403 reviews vs 15,000). Price-only rules forbid cosmetic edits. One dedicated ratings sweep still needed."
   },
   "schedule": {
-    "next_category_recommend": "obd2-scanner (5 cards, also closes one leg of the post-promo audit). Then jack-stand, car-ramps, brake-caliper-tool, bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
-    "verified_this_cycle": "5 ASINs fetched, 5 of 5 price-confirmed via buybox_json, all asin_confirmed true and in stock. 0 edits, no build, no restart.",
-    "post_promo_audit": "Due: obd2-scanner, jack-stand, car-ramps. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set and car-ramps promos.",
-    "sunex_revert_watch": "CLOSED (cycle 61). Sunex 2569 B00MPQ88RY reverted to $145.19 in card and post."
+    "next_category_recommend": "jack-stand (closes the next leg of the post-promo audit and covers the empty-ASIN Daytona card), then car-ramps, brake-caliper-tool, bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
+    "verified_this_cycle": "5 ASINs fetched twice (identical results both passes), 4 of 5 asin_confirmed and in stock, 1 low-confidence and unconfirmed (FOXWELL). 0 edits, no build, no restart.",
+    "post_promo_audit": "Remaining: jack-stand, car-ramps. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set and car-ramps promos."
   },
   "cycle_complete": true
 }
