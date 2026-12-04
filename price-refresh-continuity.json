@@ -1,39 +1,33 @@
 {
-  "cycle": 61,
-  "date": "2026-12-02",
-  "category_done": "battery-charger (5 cards checked, all 5 price-confirmed live, 4 sub-threshold, 1 promo-priced and deliberately not locked in)",
+  "cycle": 62,
+  "date": "2026-12-03",
+  "category_done": "oil-filter-wrench (5 cards checked, all 5 price-confirmed live via buybox_json, 4 at 0.00 percent, 1 at +9.81 percent sub-threshold, 0 edits)",
   "products_checked": [
-    "battery-charger/NOCO GENIUS5 (B07W8KJH44, stored $69.87): VERIFIED LIVE $69.87 via jina buybox_json, asin_confirmed true, in stock, 0.00 percent change. Skip, no edit. Rating on page now 4.6 (card says 4.7) and 21,507 ratings (card says 13,500).",
-    "battery-charger/Schumacher SC1281 (B07BLLRM8R, stored $89.99): VERIFIED LIVE $89.99 via jina buybox_json, asin_confirmed true, in stock, 0.00 percent. Skip, no edit. Page rating 4.5 vs card 4.6, 12,169 ratings vs card 9,800.",
-    "battery-charger/Battery Tender Plus 021-0128 (B00068XCQU, stored $58.95): NO EDIT. Live buybox $47.99 but the page prints '$47.99 with 19 percent savings / Typical price: $58.95', so this is a holiday markdown against a $58.95 typical price, and $58.95 is exactly what the card stores. Identity confirmed from the page title and brand link (Battery Tender 021-0128); the script's lp_asin guard returned false only because jina dropped the brand-store link param, not because the page was wrong. Recheck in January.",
-    "battery-charger/CTEK MXS 5.0 (B00CD44RQO, stored $95.99): VERIFIED LIVE $98.00 via firecrawl buybox_json, asin_confirmed true, in stock, +2.09 percent. Skip, no edit.",
-    "battery-charger/NOCO GENIUS2 (B07W6B987F, stored $49.95): VERIFIED LIVE $49.95 via jina buybox_json, asin_confirmed true, in stock, 0.00 percent. Skip, no edit. Page rating 4.6 vs card 4.7, 19,187 ratings vs card 11,200.",
-    "multimeter/Innova 3320 (B000EVYGZA, stored $35.38) POST-PROMO RECHECK: still $25.99 buybox, still wrapped in '27 percent savings / Typical price: $35.38 / List Price: $35.38', only 1 left in stock. Day 2 of the same markdown, so still a deal price, not a new normal. No edit. Push the recheck to mid-January after holiday pricing ends.",
-    "socket-set/Sunex 2569 Master (B00MPQ88RY, stored $101.79) REVERT WATCH: RESOLVED. Live buybox $145.19, sold and shipped by Amazon.com, no savings or typical-price markup on the buybox (the $180.85 and $184.58 figures on that page are comparison-table rows, not the buybox). The Black Friday promo is over. EDITED.",
-    "air-compressor/Stealth SAQ-11215 (B07N21XCFC, stored $419.99): NO EDIT. Live buybox $358.21 with 15 percent savings against List Price $419.97, so again a holiday markdown, and $419.99 matches list. Identity confirmed by page title (Stealth 12 Gallon Ultra Quiet) and the SAQ-11215 bullet. Recheck in January."
+    "oil-filter-wrench/OMT 10-Piece Oil Filter Socket Set (B0BJK5FSNR, stored $25.49): VERIFIED LIVE $27.99 via firecrawl buybox_json, asin_confirmed true, in stock, +9.81 percent. Skip (<10 percent), no edit. Closest miss of the cycle; $27.99 was a plain buybox price with no savings or typical-price markup, so this is drift upward, not a promo. Recheck next quarterly pass; one more dollar and it trips the 10 percent rule.",
+    "oil-filter-wrench/Lisle 50750 Oil Filter Pliers (B0002SR562, stored $29.20): VERIFIED LIVE $29.20 via jina buybox_json, asin_confirmed true, in stock, 0.00 percent. Skip, no edit. Page rating 4.8, 205 ratings vs card 4.8 and 201.",
+    "oil-filter-wrench/Lisle 63600 3/8 Drive (B0002SR4Q8, stored $12.99): VERIFIED LIVE $12.99 via jina buybox_json, asin_confirmed true, in stock, 0.00 percent. Skip, no edit. Rating 4.5, 4,292 ratings vs card 4,271.",
+    "oil-filter-wrench/GEARWRENCH 3288D 3-Jaw (B0002SR53A, stored $13.49): VERIFIED LIVE $13.49 via jina buybox_json, asin_confirmed true, in stock, 0.00 percent. Skip, no edit. Rating 4.6, 862 ratings vs card 839.",
+    "oil-filter-wrench/GEARWRENCH 3149 Strap Wrench (B0002SR4MM, stored $10.68): VERIFIED LIVE $10.68 via jina buybox_json, asin_confirmed true, in stock, 0.00 percent. Skip, no edit. Rating 4.6, 1,363 ratings vs card 1,356."
   ],
-  "edits": {
-    "data.mjs": "socket-set/Sunex 2569 Master price $101.79 -> $145.19 (line 182). One edit.",
-    "post_prose": "src/pages/posts/best-socket-set-review.astro: Sunex paragraph price $101.79 -> $145.19 so the review matches the card again.",
-    "build": "RAN: ./node_modules/.bin/astro build, 66 pages, clean. systemctl restart garagetoolsdb, service active. Live check https://garagetoolsdb.com/tools/socket-set returns 200 and renders $145.19 three times; the string 101.79 no longer exists anywhere in dist/. Post page also renders $145.19."
-  },
+  "edits": {},
   "issues": {
-    "parser_bug_fixed": "price_fetch.py parse() only matched the escaped markdown form of the buybox JSON (\\\"desktop_buybox_group_1\\\"). jina now returns it unescaped, so the buybox match failed and the parser fell through to the 'X with N percent savings' regex, which picked a price out of a comparison-table row further down the page. Sunex 2569 came back as $180.85 (a table row) when the buybox was $145.19. Fixed: both escaped and plain JSON forms are matched, buybox JSON always wins, and the savings-line fallback is now labelled savings_line_LOWCONF so it is never mistaken for a confirmed buybox price. If any earlier cycle recorded a price with price_src savings_line, treat it as suspect and refetch.",
-    "promo_season": "Three of eight cards today (Battery Tender, Innova, Stealth) show a markdown wrapped in 'percent savings / Typical price' or 'List Price'. Amazon holiday pricing runs through December, so do not lock those in. Recheck the whole promo list in January.",
-    "post_promo_audit_still_open": "Not yet rechecked this cycle: obd2-scanner, jack-stand, car-ramps. Socket-set and multimeter/Innova are now handled, air-compressor/Stealth checked today and still promo.",
-    "ratings_drift": "Battery-charger cards have stale ratings and review counts from Amazon (GENIUS5 4.7 vs live 4.6 and 13,500 vs 21,507; GENIUS2 4.6 and 19,187 vs 11,200; Schumacher 4.5 and 12,169 vs 9,800). Not touched because price-only rules forbid cosmetic edits. Worth one dedicated ratings sweep later.",
-    "KLEIN_PRICE_SUPPRESSED": "multimeter/Klein MM400 (B018EXZO8M) still unresolved from cycle 60: buybox replaced by a High price advisory. Retry on the next multimeter pass.",
+    "no_edits_this_cycle": "Zero edits, so ./node_modules/.bin/astro build and systemctl restart garagetoolsdb were deliberately SKIPPED. data.mjs is untouched.",
+    "near_threshold": "OMT 10-Piece B0BJK5FSNR sits at +9.81 percent ($25.49 -> $27.99). Below the 10 percent rule so it was not touched. Note it for the next oil-filter-wrench pass: it is the card most likely to flip to an EDIT.",
+    "promo_season": "Amazon holiday pricing still active through December. Do not lock in any price that appears with a 'percent savings / Typical price' or explicit List Price wrapper.",
+    "post_promo_audit_still_open": "Still not rechecked: obd2-scanner, jack-stand, car-ramps. Recommend taking obd2-scanner as the next 5-card category so the audit and the rotation move together.",
+    "KLEIN_PRICE_SUPPRESSED": "multimeter/Klein MM400 (B018EXZO8M) unresolved from cycle 60: buybox replaced by a High price advisory. Retry on the next multimeter pass.",
     "FLUKE_REASIN_URGENT": "multimeter/Fluke 117 B0006Z64Q0 is dead. Replace with B000O3LUEI (live $205.10, typical $241.29).",
     "KAIWEETS_REASIN": "multimeter/KAIWEETS HT118A B07J83SMVZ is dead. Replace with B08BL288LW (live $41.23, in stock).",
     "no_asin_cards": "Unchanged: jump-starter/TACKLIFE T8 Pro, socket-set/QUINN 132PC Kit, jack-stand/Daytona 3 Ton Pair still have empty asin.",
-    "dead_asin_backlog": "Still 15 cards, unchanged this cycle: ESCO B000I6W2A0, Daytona 6 Ton B09LGK5J7W, Torin B000C4CHPE (2 cards), breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, B0002NYWQ2, torque-wrench Pittsburgh B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F, car-ramps FloTool MAX B0117EESNC, multimeter KAIWEETS B07J83SMVZ, multimeter Fluke B0006Z64Q0.",
-    "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on the next jump-starter pass."
+    "dead_asin_backlog": "Still 15 cards, unchanged: ESCO B000I6W2A0, Daytona 6 Ton B09LGK5J7W, Torin B000C4CHPE (2 cards), breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, B0002NYWQ2, torque-wrench Pittsburgh B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F, car-ramps FloTool MAX B0117EESNC, multimeter KAIWEETS B07J83SMVZ, multimeter Fluke B0006Z64Q0.",
+    "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on the next jump-starter pass.",
+    "ratings_drift": "Whole-site ratings drift persists (cards carry older Amazon ratings and review counts; today every one of the 5 was slightly behind live). Price-only rules forbid cosmetic edits. One dedicated ratings sweep still needed."
   },
   "schedule": {
-    "next_category_recommend": "oil-filter-wrench (5 cards). Then brake-caliper-tool, bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
-    "verified_this_cycle": "8 ASINs fetched: battery-charger 5 of 5 price-confirmed (4 sub-threshold, 1 promo), plus Innova recheck (promo), Sunex revert (edited), Stealth (promo). 1 edit, build and restart completed and verified live.",
-    "post_promo_audit": "Due now: obd2-scanner, jack-stand, car-ramps. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus the rest of the socket-set and card-ramps promos.",
-    "sunex_revert_watch": "CLOSED. Sunex 2569 B00MPQ88RY reverted to $145.19 in card and post."
+    "next_category_recommend": "obd2-scanner (5 cards, also closes one leg of the post-promo audit). Then jack-stand, car-ramps, brake-caliper-tool, bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
+    "verified_this_cycle": "5 ASINs fetched, 5 of 5 price-confirmed via buybox_json, all asin_confirmed true and in stock. 0 edits, no build, no restart.",
+    "post_promo_audit": "Due: obd2-scanner, jack-stand, car-ramps. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set and car-ramps promos.",
+    "sunex_revert_watch": "CLOSED (cycle 61). Sunex 2569 B00MPQ88RY reverted to $145.19 in card and post."
   },
   "cycle_complete": true
 }
