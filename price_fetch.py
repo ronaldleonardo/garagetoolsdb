@@ -139,6 +139,20 @@ def parse(md, asin):
     anchor = bb.start() if bb else 0
     out["promo_price"] = "Typical price" in md[max(0, anchor - 900):anchor + 900]
 
+    # Deal badge (added 2026-12-05). The title block renders
+    #   "Limited time deal   $25.19 with 37 percent savings"
+    # ~14k chars BEFORE the buybox blob (B01G5EA74I render). "Limited time deal"
+    # on its own appears 9x per page (related-item carousels, sponsored rows), so
+    # a page-wide match false-positives; the carousels render "[List:$69.99]"
+    # instead of "with N percent savings". Tying the badge to the exact buybox
+    # price keeps them out. Without this, a -15.99% ANCEL reading ($29.99 stored
+    # vs a $25.19 deal) would have passed as a legitimate EDIT.
+    if "price" in out and not out["promo_price"]:
+        deal_pat = (r"Limited time deal\s*\$" +
+                    re.escape(f"{out['price']:.2f}") + r" with \d+ percent savings")
+        if re.search(deal_pat, md):
+            out["promo_price"] = True
+
     # ASIN guard.
     # Primary: the brand store link carries lp_asin, confirms the right PDP.
     # Secondary (added 2026-12-04): some listings have no brand-store link at all
