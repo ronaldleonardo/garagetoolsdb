@@ -176,6 +176,20 @@ def parse(md, asin):
 
     # Mobile PDP often says "Only 6 left in stock - order soon." instead of "In Stock".
     out["in_stock"] = ("In Stock" in md) or ("left in stock" in md)
+    # Detect a foreign egress render (added 2026-12-07). Firecrawl's server
+    # sometimes resolves the PDP to a NON-US delivery location and then prices
+    # an international third-party offer as if it were the US buybox:
+    #   2026-12-06 the-crew B084GP7X3P -> 'Deliver to Singapore', '$4.99 delivery
+    #     December 15 - January 25', seller A33BUW0UC6W05V, $13.07 (-12.58%).
+    #   2026-12-07 uno B07P6MZPK3 -> 'Deliver to Singapore', 'Delivery January
+    #     24 - 26', seller 'Dacar Direct', $17.00 (+43.82%).
+    # Both passed the lp_asin guard and were only caught by hand, because
+    # ship_block above only matches the "cannot be shipped..." message.
+    # A genuine US render prints the destination WITH a 5-digit ZIP
+    # ("Delivering to The Dalles 97058"); a foreign one prints a bare country.
+    _del = re.search(r"Deliver(?:ing)? to\s*([^\n\]\)]{0,40})", md)
+    if _del and not re.search(r"\b9\d{4}\b", _del.group(1)):
+        out["delivery_non_us"] = True
     out["ship_block"] = "cannot be shipped to your selected delivery location" in md
     out["is_prime"] = "Or Prime members get FREE delivery" in md
 
@@ -216,6 +230,7 @@ def main():
         needs_jina = (
             "price" not in p
             or p.get("ship_block")
+            or p.get("delivery_non_us")
             or p.get("price_src") != "buybox_json"
         )
         if md and needs_jina and src_route == "firecrawl":
@@ -249,6 +264,8 @@ def main():
             line += "  [WARN asin not confirmed]"
         if p.get("ship_block"):
             line += "  [WARN delivery-location ship block]"
+        if p.get("delivery_non_us"):
+            line += "  [WARN non-US delivery location]"
         if not p.get("in_stock"):
             line += "  [WARN not in stock]"
         print(line)
