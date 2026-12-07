@@ -1,35 +1,35 @@
 {
-  "cycle": 64,
-  "date": "2026-12-05",
-  "category_done": "jack-stand (5 cards checked, 0 live prices retrievable, 0 edits, 3 ASINs confirmed 404)",
+  "cycle": 65,
+  "date": "2026-12-06",
+  "category_done": "car-ramps (5 cards checked, 2 live prices retrieved, 0 edits, 2 out of stock, 1 ASIN 404-dead)",
   "products_checked": [
-    "jack-stand/Daytona 3 Ton Pair (no ASIN, stored $59.99): not fetchable, Harbor Freight house brand with an estimated price. No Amazon card possible as-is; leave alone or replace with an Amazon-sold 3-ton pair.",
-    "jack-stand/ESCO 10498 3 Ton (B000I6W2A0, stored $94.99): DEAD. jina returns HTTP 404 'Page Not Found / Dogs of Amazon' (611-byte error page). Not a rate limit: the same script fetched B01G5EA74I buybox_json in the same minute. No price, no edit. Re-ASIN required.",
-    "jack-stand/Torin Big Red 3 Ton T43002 (B000C4CHPE, stored $39.99): DEAD. HTTP 404 error page (611 bytes), retried twice across ~3 hours apart from a healthy fetch. Re-ASIN required.",
-    "jack-stand/Daytona 6 Ton Pair (B09LGK5J7W, stored $109.99): DEAD. HTTP 404 error page (612 bytes). Harbor Freight card, so Amazon ASIN was wrong from the start. Re-ASIN or drop from the category.",
-    "jack-stand/Torin Big Red 6 Ton (B000C4CHPE, stored $64.99): DEAD, and it is the SAME asin as the 3-ton Torin card above. Two different products, one ASIN, both 404. Data bug independent of price drift."
+    "car-ramps/RhinoGear RhinoRamps 11909 (B0117EETEK, stored $64.99): OUT OF STOCK. Amazon US PDP says 'Currently unavailable. We don't know when or if this item will be back in stock.' Verified twice, once via Firecrawl (Deliver to Singapore render) and once via jina (US render, 36 KB page, no buybox, no add-to-cart). No price, no edit. Re-ASIN or wait for restock.",
+    "car-ramps/FloTool RhinoRamps MAX 11912 (B0117EESNC, stored $79.99): DEAD. jina HTTP 200 wrapping a 611-byte 'Page Not Found / Dogs of Amazon' error page, Target URL returned error 404. Confirmed dead, not throttled. Re-ASIN required.",
+    "car-ramps/Black Widow PSR295 (B01N308YYO, stored $109.99): OUT OF STOCK. Same 'Currently unavailable' state on both routes (jina US render 41 KB, no buybox). Stored price left alone. Re-ASIN or wait.",
+    "car-ramps/MaxxHaul 50709 (B0BP5C3749, stored $132.99): live $132.99 via jina buybox_json, asin_confirmed true (final_url), in stock, rating 4.5. 0.00 percent, no edit.",
+    "car-ramps/Race Ramps RR-56 (B003WSZH9G, stored $335.54): live $316.21 via jina buybox_json, in stock, rating 4.7, -5.76 percent, sub-threshold, no edit. asin_confirmed false so treat the number as low-confidence, but it changes nothing today."
   ],
   "edits": {},
   "issues": {
-    "no_edits_this_cycle": "Zero edits, so ./node_modules/.bin/astro build and systemctl restart garagetoolsdb were deliberately SKIPPED. data.mjs is untouched.",
-    "jack_stand_category_dead": "All three jack-stand ASINs are 404-dead at Amazon, not throttled. Verified by direct jina probe: 611/612-byte 'Page Not Found' pages with HTTP 404 warning, against a healthy 243 KB PDP for B01G5EA74I minutes earlier. The category currently shows no verifiable live price at all.",
-    "re_asin_candidates_verified_2026-12-05": "Live US buybox, all in stock: Torin T43002A 3-ton pair B00026Z3E0 $32.39 (rating 4.7, promo flagged: Limited time deal, typical $35.99); ESCO 10497 3-ton pair B0B8T3978K $109.95 (rating 5.0 but only 15 reviews); B0BFD6Z8H7 $69.99 (rating 4.7, 924 ratings, ASIN guard unconfirmed so treat as candidate only); Torin T46002A 6-ton pair B00026Z3DQ $64.99 (rating 4.6), which matches the existing Torin 6-ton card price exactly, so it is a drop-in re-ASIN with no price change; BIG RED 6-ton pair B0BJV7H4YD $56.49 (rating 4.6, 273 ratings).",
-    "re_asin_decisions_waiting_on_user": "Scope rule says dead ASIN = flag, not edit. Needs a call on: ESCO card -> 10498 B0BFD6Z8H7 (unconfirmed guard) or 10497 pair B0B8T3978K; Torin 3-ton card -> B00026Z3E0; Torin 6-ton card -> B00026Z3DQ (price already matches); Daytona 6-ton card -> B0BJV7H4YD or drop the card since Daytona is Harbor Freight only.",
-    "script_hardened_2026-12-05": "price_fetch.py promo detection extended (script only, no site data): a 'Limited time deal $<exact buybox price> with N percent savings' match now sets promo_price. Needed because the badge sits ~14k chars before the buybox blob, outside the old 900-char 'Typical price' window, which would have let a -16.01 percent ANCEL reading through as a legitimate EDIT. Tested on three live pages: B01G5EA74I -> promo true (HOLD), B00026Z3E0 -> promo true (matches its real 'Limited time deal' badge), B00UJV3E12 -> promo false (has 'with 15 percent savings' but no badge, so no false positive).",
-    "ANCEL_promo_hold": "obd2-scanner/ANCEL AD310 B01G5EA74I re-fetched incidentally: live $25.19 vs stored $29.99 (-16.01 percent) but the page carries a Limited time deal badge against a typical price of $35.99. HOLD, no edit; recheck on the next obd2-scanner pass after the deal ends.",
-    "FOXWELL_reasin_now_due": "multimeter-adjacent: obd2-scanner/FOXWELL NT301 B00UJV3E12 is now a SECOND consecutive low-confidence pass. Live $59.59 read off the savings line only, asin_confirmed false, +6.51 percent (sub-threshold anyway). Yesterday's note said a repeat would trigger re-ASIN review, so consider that decision.",
-    "KLEIN_PRICE_SUPPRESSED": "multimeter/Klein MM400 (B018EXZO8M) unresolved from cycle 60: buybox replaced by a High price advisory. Retry on the next multimeter pass.",
-    "FLUKE_REASIN_URGENT": "multimeter/Fluke 117 B0006Z64Q0 is dead. Replace with B000O3LUEI (live $205.10, typical $241.29).",
-    "KAIWEETS_REASIN": "multimeter/KAIWEETS HT118A B07J83SMVZ is dead. Replace with B08BL288LW (live $41.23, in stock).",
-    "no_asin_cards": "Unchanged: jump-starter/TACKLIFE T8 Pro, socket-set/QUINN 132PC Kit, jack-stand/Daytona 3 Ton Pair still have empty asin.",
-    "dead_asin_backlog": "Now 14 cards (Torin B000C4CHPE still covers 2 of them). Cleared today's three jack-stand entries as 404-confirmed, i.e. they will not self-heal: ESCO B000I6W2A0, Daytona 6 Ton B09LGK5J7W, Torin B000C4CHPE (2 cards). Remaining: breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, B0002NYWQ2, torque-wrench Pittsburgh B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F, car-ramps FloTool MAX B0117EESNC, multimeter KAIWEETS B07J83SMVZ, multimeter Fluke B0006Z64Q0.",
-    "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on the next jump-starter pass.",
-    "ratings_drift": "Whole-site ratings drift persists, now including jack-stand candidates (Torin T43002A 4.7, Torin T46002A 4.6). Price-only rules forbid cosmetic edits. One dedicated ratings sweep still needed."
+    "no_edits_this_cycle": "Zero edits. ./node_modules/.bin/astro build and systemctl restart garagetoolsdb deliberately SKIPPED. data.mjs untouched.",
+    "car_ramps_category_badly_degraded": "3 of 5 car-ramp cards cannot be bought at Amazon today: RhinoGear 11909 and Black Widow PSR295 are 'Currently unavailable', FloTool MAX 11912 is 404-dead. Only MaxxHaul and Race Ramps are live. This is now the weakest category on the site and needs a re-ASIN pass, not a price pass.",
+    "re_asin_candidates_blocked": "Could not build a candidate list this cycle: Firecrawl /v1/scrape on amazon.com/s?k= returns a 491-byte stub and jina on the same search URL returns a 304-byte stub. Both search routes are walled, so replacement ASINs must come from a manual browse or a known-good ASIN handoff. None invented.",
+    "re_asin_decisions_waiting_on_user": "Carried forward plus new: car-ramps RhinoGear 11909 B0117EETEK (out of stock) and Black Widow PSR295 B01N308YYO (out of stock) -> wait or replace; FloTool MAX 11912 B0117EESNC (dead) -> replace. Plus the jack-stand set from cycle 64: ESCO B000I6W2A0, Daytona 6 Ton B09LGK5J7W, Torin B000C4CHPE (2 cards).",
+    "ratings_drift": "car-ramps RhinoGear 11909 now renders 4.1 against a stored 4.7; Black Widow PSR295 4.7 matches. Ratings drift sitewide still unresolved, price-only rules forbid cosmetic edits, one dedicated ratings sweep still needed.",
+    "race_ramps_low_confidence": "B003WSZH9G parsed from buybox_json but asin_confirmed false (no brand lp_asin, Final URL not matched). Price moved only -5.76 percent so nothing was edited; re-check on the next car-ramps pass.",
+    "ANCEL_promo_hold": "obd2-scanner/ANCEL AD310 B01G5EA74I still on HOLD (Limited time deal, $25.19 vs stored $29.99). Recheck after the deal ends.",
+    "KLEIN_PRICE_SUPPRESSED": "multimeter/Klein MM400 (B018EXZO8M) unresolved since cycle 60, buybox replaced by a High price advisory.",
+    "FLUKE_REASIN_URGENT": "multimeter/Fluke 117 B0006Z64Q0 dead -> B000O3LUEI (live $205.10) pending user call.",
+    "KAIWEETS_REASIN": "multimeter/KAIWEETS HT118A B07J83SMVZ dead -> B08BL288LW (live $41.23) pending user call.",
+    "FOXWELL_reasin_now_due": "obd2-scanner/FOXWELL NT301 B00UJV3E12: second consecutive low-confidence pass, re-ASIN review due.",
+    "no_asin_cards": "Unchanged: jump-starter/TACKLIFE T8 Pro, socket-set/QUINN 132PC Kit, jack-stand/Daytona 3 Ton Pair.",
+    "dead_asin_backlog": "13 cards. Car-ramps FloTool B0117EESNC is now 404-confirmed and will not self-heal. Remaining: breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, B0002NYWQ2, torque-wrench Pittsburgh B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F, multimeter KAIWEETS B07J83SMVZ, multimeter Fluke B0006Z64Q0.",
+    "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on the next jump-starter pass."
   },
   "schedule": {
-    "next_category_recommend": "car-ramps (last leg of the post-promo audit, and it carries a dead ASIN too), then brake-caliper-tool, bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
-    "verified_this_cycle": "3 ASINs probed twice, all HTTP 404 (dead, not throttled); 1 known-good ASIN used as a control (buybox_json, confirmed); 5 replacement candidates fetched live. 0 edits, no build, no restart.",
-    "post_promo_audit": "Remaining: car-ramps. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set and car-ramps promos."
+    "next_category_recommend": "brake-caliper-tool, then bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
+    "verified_this_cycle": "5 ASINs attempted. 2 fetched live and confirmed (B0BP5C3749 exact, B003WSZH9G -5.76 percent unconfirmed guard). 2 confirmed out of stock on two independent renders each. 1 confirmed 404 by direct jina probe. 0 edits, no build, no restart.",
+    "post_promo_audit": "COMPLETE (car-ramps was the last leg). Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set promos."
   },
   "cycle_complete": true
 }
