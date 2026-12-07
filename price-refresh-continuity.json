@@ -1,35 +1,42 @@
 {
-  "cycle": 65,
-  "date": "2026-12-06",
-  "category_done": "car-ramps (5 cards checked, 2 live prices retrieved, 0 edits, 2 out of stock, 1 ASIN 404-dead)",
+  "cycle": 66,
+  "date": "2026-12-07",
+  "category_done": "brake-caliper-tool (5 cards checked, 5 live prices confirmed, 3 edits, 0 out of stock, 0 dead)",
   "products_checked": [
-    "car-ramps/RhinoGear RhinoRamps 11909 (B0117EETEK, stored $64.99): OUT OF STOCK. Amazon US PDP says 'Currently unavailable. We don't know when or if this item will be back in stock.' Verified twice, once via Firecrawl (Deliver to Singapore render) and once via jina (US render, 36 KB page, no buybox, no add-to-cart). No price, no edit. Re-ASIN or wait for restock.",
-    "car-ramps/FloTool RhinoRamps MAX 11912 (B0117EESNC, stored $79.99): DEAD. jina HTTP 200 wrapping a 611-byte 'Page Not Found / Dogs of Amazon' error page, Target URL returned error 404. Confirmed dead, not throttled. Re-ASIN required.",
-    "car-ramps/Black Widow PSR295 (B01N308YYO, stored $109.99): OUT OF STOCK. Same 'Currently unavailable' state on both routes (jina US render 41 KB, no buybox). Stored price left alone. Re-ASIN or wait.",
-    "car-ramps/MaxxHaul 50709 (B0BP5C3749, stored $132.99): live $132.99 via jina buybox_json, asin_confirmed true (final_url), in stock, rating 4.5. 0.00 percent, no edit.",
-    "car-ramps/Race Ramps RR-56 (B003WSZH9G, stored $335.54): live $316.21 via jina buybox_json, in stock, rating 4.7, -5.76 percent, sub-threshold, no edit. asin_confirmed false so treat the number as low-confidence, but it changes nothing today."
+    "brake-caliper-tool/Orion Motor Tech 24pc (B01FW3U26G, stored $23.08): live $27.49 via firecrawl buybox_json, asin_confirmed true (brand_lp), in stock, no ship block, rating 4.7. +19.11 percent. EDITED to $27.49.",
+    "brake-caliper-tool/Lisle 29100 Quick Quad (B005GLQCKA, stored $58.78): live $62.78 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.5, reviews 1,442. +6.81 percent, sub-threshold, no edit.",
+    "brake-caliper-tool/8MILELAKE 24pc Wind Back (B0122Q83T4, stored $22.79): live $25.59 via firecrawl buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.7. +12.29 percent. EDITED to $25.59.",
+    "brake-caliper-tool/Lisle 25750 Dual Piston (B0002SQUTU, stored $46.78): live $46.78 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.7, reviews 3,223. 0.00 percent, no edit.",
+    "brake-caliper-tool/Lisle 28600 Disc Brake Piston (B0002SQUFY, stored $17.55): live $14.05 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.5, reviews 2,698. -19.94 percent. EDITED to $14.05."
   ],
-  "edits": {},
+  "edits": {
+    "B01FW3U26G": "$23.08 -> $27.49 (+19.11%)",
+    "B0122Q83T4": "$22.79 -> $25.59 (+12.29%)",
+    "B0002SQUFY": "$17.55 -> $14.05 (-19.94%)"
+  },
   "issues": {
-    "no_edits_this_cycle": "Zero edits. ./node_modules/.bin/astro build and systemctl restart garagetoolsdb deliberately SKIPPED. data.mjs untouched.",
-    "car_ramps_category_badly_degraded": "3 of 5 car-ramp cards cannot be bought at Amazon today: RhinoGear 11909 and Black Widow PSR295 are 'Currently unavailable', FloTool MAX 11912 is 404-dead. Only MaxxHaul and Race Ramps are live. This is now the weakest category on the site and needs a re-ASIN pass, not a price pass.",
-    "re_asin_candidates_blocked": "Could not build a candidate list this cycle: Firecrawl /v1/scrape on amazon.com/s?k= returns a 491-byte stub and jina on the same search URL returns a 304-byte stub. Both search routes are walled, so replacement ASINs must come from a manual browse or a known-good ASIN handoff. None invented.",
-    "re_asin_decisions_waiting_on_user": "Carried forward plus new: car-ramps RhinoGear 11909 B0117EETEK (out of stock) and Black Widow PSR295 B01N308YYO (out of stock) -> wait or replace; FloTool MAX 11912 B0117EESNC (dead) -> replace. Plus the jack-stand set from cycle 64: ESCO B000I6W2A0, Daytona 6 Ton B09LGK5J7W, Torin B000C4CHPE (2 cards).",
-    "ratings_drift": "car-ramps RhinoGear 11909 now renders 4.1 against a stored 4.7; Black Widow PSR295 4.7 matches. Ratings drift sitewide still unresolved, price-only rules forbid cosmetic edits, one dedicated ratings sweep still needed.",
-    "race_ramps_low_confidence": "B003WSZH9G parsed from buybox_json but asin_confirmed false (no brand lp_asin, Final URL not matched). Price moved only -5.76 percent so nothing was edited; re-check on the next car-ramps pass.",
+    "build_and_restart": "data.mjs edited 3 times -> ./node_modules/.bin/astro build ran clean (66 pages), systemctl restart garagetoolsdb returned active. Served page /tools/brake-caliper-tool on 127.0.0.1:8082 verified showing $27.49, $25.59, $14.05, $46.78, $58.78.",
+    "brake_caliper_category_clean": "First fully healthy category in several cycles: all 5 cards resolved, all asin_confirmed true, all in stock, no ship blocks, no promo pricing. Two kits drifted up double digits and one Lisle tool fell 20 percent.",
+    "lisle_28600_pros_text_stale": "The Lisle 28600 pros copy still reads 'A $17 cube'. Price is now $14.05. Cosmetic prose edit, deferred under the price-only rule; fix in a copy pass.",
+    "lisle_29100_watch": "B005GLQCKA at $62.78 is +6.81 percent over stored $58.78. Two more cycles of similar drift will cross the threshold on its own; no action needed now.",
+    "car_ramps_category_badly_degraded": "Carried forward: 3 of 5 car-ramp cards cannot be bought at Amazon. RhinoGear 11909 B0117EETEK and Black Widow PSR295 B01N308YYO are 'Currently unavailable', FloTool MAX 11912 B0117EESNC is 404-dead. Only MaxxHaul and Race Ramps are live. Needs a re-ASIN pass, not a price pass.",
+    "race_ramps_low_confidence": "car-ramps/Race Ramps RR-56 B003WSZH9G still needs a re-check on the next car-ramps pass (asin_confirmed was false, price -5.76 percent, nothing edited).",
+    "re_asin_candidates_blocked": "Unchanged: Firecrawl and jina on amazon.com/s?k= both return stub pages, so replacement ASINs must come from a manual browse or a known-good ASIN handoff. None invented.",
+    "re_asin_decisions_waiting_on_user": "Car-ramps RhinoGear 11909 B0117EETEK (out of stock) and Black Widow PSR295 B01N308YYO (out of stock) -> wait or replace; FloTool MAX 11912 B0117EESNC (dead) -> replace. Jack-stand set from cycle 64: ESCO B000I6W2A0, Daytona 6 Ton B09LGK5J7W, Torin B000C4CHPE (2 cards).",
+    "ratings_drift": "Sitewide ratings drift still unresolved and untouched by price-only rules. Brake-caliper-tool checked today matches stored ratings exactly, so the drift is not universal. One dedicated ratings sweep still needed.",
     "ANCEL_promo_hold": "obd2-scanner/ANCEL AD310 B01G5EA74I still on HOLD (Limited time deal, $25.19 vs stored $29.99). Recheck after the deal ends.",
-    "KLEIN_PRICE_SUPPRESSED": "multimeter/Klein MM400 (B018EXZO8M) unresolved since cycle 60, buybox replaced by a High price advisory.",
+    "KLEIN_PRICE_SUPPRESSED": "multimeter/Klein MM400 B018EXZO8M unresolved since cycle 60, buybox replaced by a High price advisory.",
     "FLUKE_REASIN_URGENT": "multimeter/Fluke 117 B0006Z64Q0 dead -> B000O3LUEI (live $205.10) pending user call.",
     "KAIWEETS_REASIN": "multimeter/KAIWEETS HT118A B07J83SMVZ dead -> B08BL288LW (live $41.23) pending user call.",
     "FOXWELL_reasin_now_due": "obd2-scanner/FOXWELL NT301 B00UJV3E12: second consecutive low-confidence pass, re-ASIN review due.",
     "no_asin_cards": "Unchanged: jump-starter/TACKLIFE T8 Pro, socket-set/QUINN 132PC Kit, jack-stand/Daytona 3 Ton Pair.",
-    "dead_asin_backlog": "13 cards. Car-ramps FloTool B0117EESNC is now 404-confirmed and will not self-heal. Remaining: breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, B0002NYWQ2, torque-wrench Pittsburgh B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F, multimeter KAIWEETS B07J83SMVZ, multimeter Fluke B0006Z64Q0.",
+    "dead_asin_backlog": "13 cards. Remaining after FloTool B0117EESNC: breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, B0002NYWQ2, torque-wrench Pittsburgh B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F, multimeter KAIWEETS B07J83SMVZ, multimeter Fluke B0006Z64Q0.",
     "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on the next jump-starter pass."
   },
   "schedule": {
-    "next_category_recommend": "brake-caliper-tool, then bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
-    "verified_this_cycle": "5 ASINs attempted. 2 fetched live and confirmed (B0BP5C3749 exact, B003WSZH9G -5.76 percent unconfirmed guard). 2 confirmed out of stock on two independent renders each. 1 confirmed 404 by direct jina probe. 0 edits, no build, no restart.",
-    "post_promo_audit": "COMPLETE (car-ramps was the last leg). Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set promos."
+    "next_category_recommend": "bolt-extractor-set, then screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
+    "verified_this_cycle": "5 ASINs attempted, 5 fetched live and asin_confirmed true, 5 in stock. 3 threshold edits applied, build + restart + served-page readback all confirmed.",
+    "post_promo_audit": "COMPLETE. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set promos."
   },
   "cycle_complete": true
 }
