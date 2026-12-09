@@ -1,29 +1,28 @@
 {
-  "cycle": 66,
-  "date": "2026-12-07",
-  "category_done": "brake-caliper-tool (5 cards checked, 5 live prices confirmed, 3 edits, 0 out of stock, 0 dead)",
+  "cycle": 67,
+  "date": "2026-12-08",
+  "category_done": "bolt-extractor-set (5 cards checked, 5 live prices confirmed, 2 edits, 0 dead, 1 not-in-stock flag)",
   "products_checked": [
-    "brake-caliper-tool/Orion Motor Tech 24pc (B01FW3U26G, stored $23.08): live $27.49 via firecrawl buybox_json, asin_confirmed true (brand_lp), in stock, no ship block, rating 4.7. +19.11 percent. EDITED to $27.49.",
-    "brake-caliper-tool/Lisle 29100 Quick Quad (B005GLQCKA, stored $58.78): live $62.78 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.5, reviews 1,442. +6.81 percent, sub-threshold, no edit.",
-    "brake-caliper-tool/8MILELAKE 24pc Wind Back (B0122Q83T4, stored $22.79): live $25.59 via firecrawl buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.7. +12.29 percent. EDITED to $25.59.",
-    "brake-caliper-tool/Lisle 25750 Dual Piston (B0002SQUTU, stored $46.78): live $46.78 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.7, reviews 3,223. 0.00 percent, no edit.",
-    "brake-caliper-tool/Lisle 28600 Disc Brake Piston (B0002SQUFY, stored $17.55): live $14.05 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.5, reviews 2,698. -19.94 percent. EDITED to $14.05."
+    "bolt-extractor-set/NEIKO 04204A 25pc (B01KN9YVWA, stored $36.99): live $36.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no ship block, rating 4.4, reviews 1,317. 0.00 percent, no edit.",
+    "bolt-extractor-set/IRWIN Hanson 11119 10pc (B0002NYBH8, stored $67.19): live $73.96 via jina buybox_json, asin_confirmed true (final_url), in stock, rating 4.4, reviews 2,757. +10.08 percent. EDITED to $73.96.",
+    "bolt-extractor-set/ARES 70016 (B01GKEBG9I, stored $21.56): live $21.56 via jina buybox_json, asin_confirmed true (brand_lp), price unchanged, rating 4.4, reviews 3,032. Page reported not in stock, so flagged rather than trusted long term. No edit (0.00 percent).",
+    "bolt-extractor-set/GEARWRENCH 84784 Bolt Biter 28pc (B07PNS5ZYQ, stored $147.62): live $164.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.7, reviews 567. +11.77 percent. EDITED to $164.99.",
+    "bolt-extractor-set/35-Pc Bolt Extractor Kit (B0D9S4DT1T, stored $46.97): live $46.97 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.6, reviews 1,911. 0.00 percent, no edit."
   ],
   "edits": {
-    "B01FW3U26G": "$23.08 -> $27.49 (+19.11%)",
-    "B0122Q83T4": "$22.79 -> $25.59 (+12.29%)",
-    "B0002SQUFY": "$17.55 -> $14.05 (-19.94%)"
+    "B0002NYBH8": "$67.19 -> $73.96 (+10.08%)",
+    "B07PNS5ZYQ": "$147.62 -> $164.99 (+11.77%)"
   },
   "issues": {
-    "build_and_restart": "data.mjs edited 3 times -> ./node_modules/.bin/astro build ran clean (66 pages), systemctl restart garagetoolsdb returned active. Served page /tools/brake-caliper-tool on 127.0.0.1:8082 verified showing $27.49, $25.59, $14.05, $46.78, $58.78.",
-    "brake_caliper_category_clean": "First fully healthy category in several cycles: all 5 cards resolved, all asin_confirmed true, all in stock, no ship blocks, no promo pricing. Two kits drifted up double digits and one Lisle tool fell 20 percent.",
-    "lisle_28600_pros_text_stale": "The Lisle 28600 pros copy still reads 'A $17 cube'. Price is now $14.05. Cosmetic prose edit, deferred under the price-only rule; fix in a copy pass.",
-    "lisle_29100_watch": "B005GLQCKA at $62.78 is +6.81 percent over stored $58.78. Two more cycles of similar drift will cross the threshold on its own; no action needed now.",
+    "build_and_restart": "data.mjs edited twice -> ./node_modules/.bin/astro build ran clean (66 pages), systemctl restart garagetoolsdb active. Served /tools/bolt-extractor-set on 127.0.0.1:8082 verified showing $73.96 and $164.99 alongside unchanged $36.99, $21.56, $46.97.",
+    "ares_70016_stock_flag": "bolt-extractor-set/ARES 70016 B01GKEBG9I resolved to the right ASIN and price is unchanged at $21.56, but the buybox reported not in stock. No price edit made. Re-check next bolt-extractor pass; if still unavailable, start a re-ASIN search.",
+    "bolt_extractor_category_healthy": "All 5 cards resolved with asin_confirmed true. No ship blocks, no promo pricing, no dead ASINs. Both edits are upward drift on the two pro-tier sets.",
+    "craftsman_pros_stale_price": "Not applicable this cycle; deferred copy notes from earlier cycles still stand (Lisle 28600 'a $17 cube' now $14.05).",
     "car_ramps_category_badly_degraded": "Carried forward: 3 of 5 car-ramp cards cannot be bought at Amazon. RhinoGear 11909 B0117EETEK and Black Widow PSR295 B01N308YYO are 'Currently unavailable', FloTool MAX 11912 B0117EESNC is 404-dead. Only MaxxHaul and Race Ramps are live. Needs a re-ASIN pass, not a price pass.",
     "race_ramps_low_confidence": "car-ramps/Race Ramps RR-56 B003WSZH9G still needs a re-check on the next car-ramps pass (asin_confirmed was false, price -5.76 percent, nothing edited).",
     "re_asin_candidates_blocked": "Unchanged: Firecrawl and jina on amazon.com/s?k= both return stub pages, so replacement ASINs must come from a manual browse or a known-good ASIN handoff. None invented.",
     "re_asin_decisions_waiting_on_user": "Car-ramps RhinoGear 11909 B0117EETEK (out of stock) and Black Widow PSR295 B01N308YYO (out of stock) -> wait or replace; FloTool MAX 11912 B0117EESNC (dead) -> replace. Jack-stand set from cycle 64: ESCO B000I6W2A0, Daytona 6 Ton B09LGK5J7W, Torin B000C4CHPE (2 cards).",
-    "ratings_drift": "Sitewide ratings drift still unresolved and untouched by price-only rules. Brake-caliper-tool checked today matches stored ratings exactly, so the drift is not universal. One dedicated ratings sweep still needed.",
+    "ratings_drift": "Sitewide ratings drift still unresolved and untouched by price-only rules. Bolt-extractor reviews matched stored counts closely (within ~25), ratings identical. One dedicated ratings sweep still needed.",
     "ANCEL_promo_hold": "obd2-scanner/ANCEL AD310 B01G5EA74I still on HOLD (Limited time deal, $25.19 vs stored $29.99). Recheck after the deal ends.",
     "KLEIN_PRICE_SUPPRESSED": "multimeter/Klein MM400 B018EXZO8M unresolved since cycle 60, buybox replaced by a High price advisory.",
     "FLUKE_REASIN_URGENT": "multimeter/Fluke 117 B0006Z64Q0 dead -> B000O3LUEI (live $205.10) pending user call.",
@@ -31,11 +30,12 @@
     "FOXWELL_reasin_now_due": "obd2-scanner/FOXWELL NT301 B00UJV3E12: second consecutive low-confidence pass, re-ASIN review due.",
     "no_asin_cards": "Unchanged: jump-starter/TACKLIFE T8 Pro, socket-set/QUINN 132PC Kit, jack-stand/Daytona 3 Ton Pair.",
     "dead_asin_backlog": "13 cards. Remaining after FloTool B0117EESNC: breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, B0002NYWQ2, torque-wrench Pittsburgh B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F, multimeter KAIWEETS B07J83SMVZ, multimeter Fluke B0006Z64Q0.",
-    "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on the next jump-starter pass."
+    "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on the next jump-starter pass.",
+    "lisle_29100_watch": "brake-caliper-tool/Lisle 29100 B005GLQCKA at $62.78 vs stored $58.78 (+6.81 percent) as of cycle 66; still under threshold, recheck next brake-caliper pass."
   },
   "schedule": {
-    "next_category_recommend": "bolt-extractor-set, then screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
-    "verified_this_cycle": "5 ASINs attempted, 5 fetched live and asin_confirmed true, 5 in stock. 3 threshold edits applied, build + restart + served-page readback all confirmed.",
+    "next_category_recommend": "screwdriver-set, then impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
+    "verified_this_cycle": "5 ASINs attempted, 5 fetched live and asin_confirmed true, 4 in stock (ARES not in stock). 2 threshold edits applied, build + restart + served-page readback all confirmed.",
     "post_promo_audit": "COMPLETE. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set promos."
   },
   "cycle_complete": true
