@@ -1,0 +1,91 @@
+B07ZJ1KMW2  [jina]  live $70.61  (buybox_json)  stored $71.40  -1.11%  skip (<10%)
+B0B39PHCVZ  [jina]  live $24.98  (buybox_json)  stored $24.98  +0.00%  skip (<10%)
+B000ABADXI  [jina]  live $64.99  (buybox_json)  stored $64.99  +0.00%  skip (<10%)
+B007BZ2AQY  [firecrawl]  live $100.62  (buybox_json)  stored $80.51  +24.98%  EDIT  [WARN non-US delivery location]
+B001ATOSNK  [jina]  live $138.98  (buybox_json)  stored $138.98  +0.00%  skip (<10%)
+
+{
+  "B07ZJ1KMW2": {
+    "asin": "B07ZJ1KMW2",
+    "price": 70.61,
+    "price_src": "buybox_json",
+    "promo_price": false,
+    "asin_confirmed": true,
+    "asin_confirmed_via": "brand_lp",
+    "in_stock": true,
+    "ship_block": false,
+    "is_prime": false,
+    "rating": "4.8",
+    "reviews": "246",
+    "route": "jina",
+    "stored": 71.4,
+    "pct_change": -1.11,
+    "action": "skip (<10%)"
+  },
+  "B0B39PHCVZ": {
+    "asin": "B0B39PHCVZ",
+    "price": 24.98,
+    "price_src": "buybox_json",
+    "promo_price": false,
+    "asin_confirmed": true,
+    "asin_confirmed_via": "brand_lp",
+    "in_stock": true,
+    "ship_block": false,
+    "is_prime": false,
+    "rating": "4.8",
+    "reviews": "2,111",
+    "route": "jina",
+    "stored": 24.98,
+    "pct_change": 0.0,
+    "action": "skip (<10%)"
+  },
+  "B000ABADXI": {
+    "asin": "B000ABADXI",
+    "price": 64.99,
+    "price_src": "buybox_json",
+    "promo_price": false,
+    "asin_confirmed": true,
+    "asin_confirmed_via": "brand_lp",
+    "in_stock": true,
+    "ship_block": false,
+    "is_prime": false,
+    "rating": "4.8",
+    "route": "jina",
+    "stored": 64.99,
+    "pct_change": 0.0,
+    "action": "skip (<10%)"
+  },
+  "B007BZ2AQY": {
+    "asin": "B007BZ2AQY",
+    "price": 100.62,
+    "price_src": "buybox_json",
+    "promo_price": false,
+    "asin_confirmed": true,
+    "asin_confirmed_via": "brand_lp",
+    "in_stock": true,
+    "delivery_non_us": true,
+    "ship_block": false,
+    "is_prime": false,
+    "rating": "4.8",
+    "route": "firecrawl",
+    "stored": 80.51,
+    "pct_change": 24.98,
+    "action": "EDIT"
+  },
+  "B001ATOSNK": {
+    "asin": "B001ATOSNK",
+    "price": 138.98,
+    "price_src": "buybox_json",
+    "promo_price": false,
+    "asin_confirmed": true,
+    "asin_confirmed_via": "brand_lp",
+    "in_stock": true,
+    "ship_block": false,
+    "is_prime": false,
+    "rating": "4.7",
+    "route": "jina",
+    "stored": 138.98,
+    "pct_change": 0.0,
+    "action": "skip (<10%)"
+  }
+}
