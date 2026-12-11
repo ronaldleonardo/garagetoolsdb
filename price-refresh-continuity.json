@@ -1,25 +1,28 @@
 {
-  "cycle": 68,
-  "date": "2026-12-09",
-  "category_done": "screwdriver-set (5 cards checked, 4 live prices confirmed, 0 edits, 0 dead, 1 price-suppressed/unverified)",
+  "cycle": 69,
+  "date": "2026-12-10",
+  "category_done": "impact-socket-set (5 cards checked, 5 live prices confirmed via jina buybox_json, 2 edits, 0 dead, 0 unverified)",
   "products_checked": [
-    "screwdriver-set/Vessel Megadora JAWSFIT 8-Piece (B07ZJ1KMW2, stored $71.40): live $70.61 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.8, reviews 246. -1.11 percent, no edit.",
-    "screwdriver-set/CRAFTSMAN CMHT65075N 8-Piece (B0B39PHCVZ, stored $24.98): live $24.98 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.8, reviews 2,111 (stored 1,993). 0.00 percent, no edit.",
-    "screwdriver-set/Klein Tools 85078 8-Piece (B000ABADXI, stored $64.99): live $64.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.8, reviews 913 unchanged. 0.00 percent, no edit.",
-    "screwdriver-set/Wera Kraftform Lasertip 14-Piece (B007BZ2AQY, stored $80.51): UNVERIFIED. Firecrawl render was a Singapore delivery page (AmazonGlobal $6.99 shipping, import charges) showing $100.62, so that price is invalid; jina render shows the buybox price suppressed ('Why don't we show the price?'), $100.62 only appears in the Frequently-bought-together row. asin_confirmed false on the jina render (no brand_lp, no Final URL header, no gallery th link). No edit.",
-    "screwdriver-set/Wiha 53398 MicroFinish 8-Piece (B001ATOSNK, stored $138.98): live $138.98 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.7, reviews 86. 0.00 percent, no edit."
+    "impact-socket-set/Sunex 2645 26-Piece (B002MW9UW8, stored $116.99): live $116.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.8. 0.00 percent, no edit.",
+    "impact-socket-set/CASOMAN 14-Piece 1/2 In Shallow (B091KXVFVC, stored $19.97): live $19.97 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.7, reviews 3,227 (stored 3,149). 0.00 percent, no edit.",
+    "impact-socket-set/CASOMAN 70-Piece Master (B093BJGT13, stored $135.97): live $122.37 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.7, reviews 5,902 (stored 5,817). -10.00 percent -> EDITED to $122.37.",
+    "impact-socket-set/Sunex 2646 26-Piece Deep (B002MW2CGO, stored $179.72): live $179.72 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.6, reviews 348 unchanged. 0.00 percent, no edit.",
+    "impact-socket-set/MIXPOWER 49-Piece 3/8 In Deep (B08JTS9RRJ, stored $35.97): live $39.97 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.7, reviews 1,357 (stored 1,342). +11.12 percent -> EDITED to $39.97."
   ],
-  "edits": {},
+  "edits": {
+    "impact-socket-set/CASOMAN 70-Piece Master Set B093BJGT13": "$135.97 -> $122.37 (-10.00 percent)",
+    "impact-socket-set/MIXPOWER 49-Piece 3/8 In Deep Set B08JTS9RRJ": "$35.97 -> $39.97 (+11.12 percent)"
+  },
   "issues": {
-    "build_and_restart": "No data.mjs edits this cycle, so no build and no restart. site untouched.",
+    "build_and_restart": "astro build via ./node_modules/.bin/astro build, 68 pages, exit 0; systemctl restart garagetoolsdb, service active. Verified live at http://127.0.0.1:8082/tools/impact-socket-set.html (200, both new prices present, old prices gone).",
+    "impact_socket_category_healthy": "All 5 cards resolved with asin_confirmed true, in stock, no ship blocks, no promo pricing, no dead ASINs. Net drift is small: two sets off by 10 to 11 percent (one down, one up).",
+    "ratings_drift": "Sitewide ratings drift still unresolved and untouched by price-only rules. This cycle saw small review-count drift on two cards (3,149->3,227 and 5,817->5,902). One dedicated ratings sweep still needed.",
     "ares_70016_stock_flag": "bolt-extractor-set/ARES 70016 B01GKEBG9I resolved to the right ASIN and price is unchanged at $21.56, but the buybox reported not in stock. No price edit made. Re-check next bolt-extractor pass; if still unavailable, start a re-ASIN search.",
-    "bolt_extractor_category_healthy": "All 5 cards resolved with asin_confirmed true. No ship blocks, no promo pricing, no dead ASINs. Both edits are upward drift on the two pro-tier sets.",
-    "craftsman_pros_stale_price": "screwdriver-set/CRAFTSMAN CMHT65075N: ratings count drifted 1,993 stored vs 2,111 live, price flat at $24.98. Ratings drift only, no price edit.",
+    "wera_price_suppressed": "screwdriver-set/Wera B007BZ2AQY: buybox price suppressed ('Why don't we show the price?' MAP block) and Firecrawl only renders a Singapore-delivery page for it ($100.62, invalid as a US price). Nothing confirmed. Re-check next screwdriver pass.",
     "car_ramps_category_badly_degraded": "Carried forward: 3 of 5 car-ramp cards cannot be bought at Amazon. RhinoGear 11909 B0117EETEK and Black Widow PSR295 B01N308YYO are 'Currently unavailable', FloTool MAX 11912 B0117EESNC is 404-dead. Only MaxxHaul and Race Ramps are live. Needs a re-ASIN pass, not a price pass.",
     "race_ramps_low_confidence": "car-ramps/Race Ramps RR-56 B003WSZH9G still needs a re-check on the next car-ramps pass (asin_confirmed was false, price -5.76 percent, nothing edited).",
     "re_asin_candidates_blocked": "Unchanged: Firecrawl and jina on amazon.com/s?k= both return stub pages, so replacement ASINs must come from a manual browse or a known-good ASIN handoff. None invented.",
     "re_asin_decisions_waiting_on_user": "Car-ramps RhinoGear 11909 B0117EETEK (out of stock) and Black Widow PSR295 B01N308YYO (out of stock) -> wait or replace; FloTool MAX 11912 B0117EESNC (dead) -> replace. Jack-stand set from cycle 64: ESCO B000I6W2A0, Daytona 6 Ton B09LGK5J7W, Torin B000C4CHPE (2 cards).",
-    "ratings_drift": "Sitewide ratings drift still unresolved and untouched by price-only rules. Bolt-extractor reviews matched stored counts closely (within ~25), ratings identical. One dedicated ratings sweep still needed.",
     "ANCEL_promo_hold": "obd2-scanner/ANCEL AD310 B01G5EA74I still on HOLD (Limited time deal, $25.19 vs stored $29.99). Recheck after the deal ends.",
     "KLEIN_PRICE_SUPPRESSED": "multimeter/Klein MM400 B018EXZO8M unresolved since cycle 60, buybox replaced by a High price advisory.",
     "FLUKE_REASIN_URGENT": "multimeter/Fluke 117 B0006Z64Q0 dead -> B000O3LUEI (live $205.10) pending user call.",
@@ -28,12 +31,11 @@
     "no_asin_cards": "Unchanged: jump-starter/TACKLIFE T8 Pro, socket-set/QUINN 132PC Kit, jack-stand/Daytona 3 Ton Pair.",
     "dead_asin_backlog": "13 cards. Remaining after FloTool B0117EESNC: breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, B0002NYWQ2, torque-wrench Pittsburgh B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F, multimeter KAIWEETS B07J83SMVZ, multimeter Fluke B0006Z64Q0.",
     "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on the next jump-starter pass.",
-    "lisle_29100_watch": "brake-caliper-tool/Lisle 29100 B005GLQCKA at $62.78 vs stored $58.78 (+6.81 percent) as of cycle 66; still under threshold, recheck next brake-caliper pass.",
-    "wera_price_suppressed": "screwdriver-set/Wera B007BZ2AQY: buybox price is suppressed ('Why don't we show the price?' MAP block) and Firecrawl only renders a Singapore-delivery page for it ($100.62 plus AmazonGlobal shipping, invalid as a US price). The FBT row implies the price has moved off $80.51, possibly to about $100, but nothing is confirmed. Re-check next screwdriver pass; if suppression persists, decide between keeping the stored price, a manual cart-check, or a re-ASIN."
+    "lisle_29100_watch": "brake-caliper-tool/Lisle 29100 B005GLQCKA at $62.78 vs stored $58.78 (+6.81 percent) as of cycle 66; still under threshold, recheck next brake-caliper pass."
   },
   "schedule": {
-    "next_category_recommend": "impact-socket-set, then wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
-    "verified_this_cycle": "5 ASINs attempted: 4 fetched live with asin_confirmed true and in stock, 0 threshold edits. Wera B007BZ2AQY unverified (non-US Firecrawl render + suppressed buybox on jina). No build, no restart.",
+    "next_category_recommend": "wrench-set, then tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
+    "verified_this_cycle": "5 ASINs fetched live, all asin_confirmed true and in stock, 2 threshold edits. Build and restart done and verified.",
     "post_promo_audit": "COMPLETE. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set promos."
   },
   "cycle_complete": true
