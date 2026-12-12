@@ -1,19 +1,23 @@
 {
-  "cycle": 70,
-  "date": "2026-12-11",
-  "category_done": "wrench-set (5 cards checked, 5 live prices confirmed via jina buybox_json, 0 edits, 0 dead, 0 unverified)",
+  "cycle": 71,
+  "date": "2026-12-12",
+  "category_done": "tire-inflator (5 cards checked, 5 live prices confirmed via jina buybox_json, 1 edit, 0 dead, 0 unverified)",
   "products_checked": [
-    "wrench-set/TEKTON WCB95302 34-Piece (B0CL13TWCC, stored $200.00): live $200.00 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.5 (stored 4.7). 0.00 percent, no edit.",
-    "wrench-set/GEARWRENCH 9416 16-Piece Ratcheting Metric (B0002NYD1W, stored $120.99): live $120.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.7, reviews 2,742 (stored 2,727). 0.00 percent, no edit.",
-    "wrench-set/CRAFTSMAN CMMT12080 32-Piece (B07KH6F8WL, stored $99.00): live $99.00 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.6, reviews 681 (stored 676). 0.00 percent, no edit.",
-    "wrench-set/DEWALT DWMT73810 8-Piece Metric (B00PQXNG0M, stored $33.72): live $31.23 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.8, reviews 1,913 (stored 1,905). -7.38 percent, under threshold, no edit.",
-    "wrench-set/Sunex 9930M 10-Piece Metric Stubby (B000PGTCDU, stored $30.09): live $30.09 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.8, reviews 1,166 (stored 1,161). 0.00 percent, no edit."
+    "tire-inflator/VIAIR EVC88P (B0D92XCJC2, stored $117.91): live $120.47 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.4 (stored 4.5), reviews 250 (stored 230). +2.17 percent, no edit.",
+    "tire-inflator/NOCO AIR10 (B0D2PM6R1R, stored $99.95): live $99.95 via jina buybox_json, asin_confirmed true (brand_lp), in stock, rating 4.6, reviews 564 (stored 533). 0.00 percent, no edit.",
+    "tire-inflator/DEWALT DCC020IB (B07H39S9JQ, stored $143.66): live $125.62 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo flag, rating 4.6, reviews 18,893 (stored 18,601). -12.56 percent, EDIT applied to data.mjs plus the 3 matching price mentions in posts/best-portable-tire-inflator-review.astro.",
+    "tire-inflator/Fanttik X10 Pro (B0G13YS92Q, stored $53.99): live $49.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, promo_price true, rating 4.6 (stored 4.7), reviews 264 (stored 176). -7.41 percent, under threshold and promo, no edit.",
+    "tire-inflator/AstroAI AIRUN H (B07QR4Q42L, stored $31.99): live $27.19 via jina buybox_json, asin_confirmed true (brand_lp), in stock, promo_price true, rating 4.5, reviews 107,805 (stored 107,033). -15.00 percent, HOLD (promo price), no edit."
   ],
-  "edits": {},
+  "edits": {
+    "data.mjs": "tire-inflator DEWALT DCC020IB B07H39S9JQ: $143.66 -> $125.62 (-12.56 percent, asin_confirmed true, non-promo).",
+    "post_astro": "src/pages/posts/best-portable-tire-inflator-review.astro: same DEWALT price updated in the comparison table row, the product section lede, and the closing price recap. Rating and review count left as written (out of scope).",
+    "build_and_restart": "astro build OK (68 pages), systemctl restart garagetoolsdb, service active. Verified live at 127.0.0.1:8082/tools/tire-inflator: card reads $125.62, zero occurrences of 143.66 in dist."
+  },
   "issues": {
-    "build_and_restart": "SKIPPED, no edits made to data.mjs this cycle.",
-    "wrench_set_category_healthy": "All 5 cards resolved via jina with asin_confirmed true, in stock, no ship blocks, no non-US delivery, no promo pricing, no dead ASINs. Only drift is DEWALT at -7.38 percent, under the 10 percent rule.",
-    "ratings_drift": "Still unresolved and outside price-only scope. This cycle: TEKTON rating 4.7 -> 4.5 (the one real discrepancy, worth fixing on a dedicated ratings sweep), plus small review-count drift on three cards (2,727->2,742, 676->681, 1,905->1,913, 1,161->1,166).",
+    "astroai_promo_hold": "tire-inflator/AstroAI AIRUN H B07QR4Q42L at $27.19 vs stored $31.99 (-15.00 percent) but page renders a Typical price / limited-time frame, so HOLD. Recheck after the deal ends; if it settles near $27, that is a real edit.",
+    "fanttik_promo": "tire-inflator/Fanttik X10 Pro B0G13YS92Q at $49.99 vs stored $53.99 (-7.41 percent) with promo_price true. Double reason not to edit (under threshold and promo).",
+    "ratings_drift": "Unresolved and outside price-only scope. This cycle: VIAIR 4.5 -> 4.4, Fanttik 4.7 -> 4.6; review counts moved on all five cards (230->250, 533->564, 18,601->18,893, 176->264, 107,033->107,805). Worth a dedicated ratings sweep.",
     "ares_70016_stock_flag": "bolt-extractor-set/ARES 70016 B01GKEBG9I last pass had right ASIN, price unchanged at $21.56, but not in stock. No edit made. Re-check next bolt-extractor pass; if still unavailable, start a re-ASIN search.",
     "wera_price_suppressed": "screwdriver-set/Wera B007BZ2AQY: buybox price suppressed (MAP block) and Firecrawl only renders a Singapore-delivery page. Nothing confirmed. Re-check next screwdriver pass.",
     "car_ramps_category_badly_degraded": "Carried forward: 3 of 5 car-ramp cards cannot be bought at Amazon. RhinoGear 11909 B0117EETEK and Black Widow PSR295 B01N308YYO are 'Currently unavailable', FloTool MAX 11912 B0117EESNC is 404-dead. Only MaxxHaul and Race Ramps are live. Needs a re-ASIN pass, not a price pass.",
@@ -31,8 +35,8 @@
     "lisle_29100_watch": "brake-caliper-tool/Lisle 29100 B005GLQCKA at $62.78 vs stored $58.78 (+6.81 percent) as of cycle 66; still under threshold, recheck next brake-caliper pass."
   },
   "schedule": {
-    "next_category_recommend": "tire-inflator, then brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
-    "verified_this_cycle": "5 ASINs fetched live, all asin_confirmed true and in stock, zero threshold edits, no build needed.",
+    "next_category_recommend": "brake-bleeder, then tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
+    "verified_this_cycle": "5 ASINs fetched live, all asin_confirmed true and in stock, 1 threshold edit applied, build and restart done.",
     "post_promo_audit": "COMPLETE. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set promos."
   },
   "cycle_complete": true
