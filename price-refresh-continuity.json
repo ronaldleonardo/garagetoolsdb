@@ -1,25 +1,27 @@
 {
-  "cycle": 72,
-  "date": "2026-12-13",
-  "category_done": "brake-bleeder (5 cards checked, 4 live prices confirmed, 1 no price / not in stock, 1 edit, 0 dead)",
+  "cycle": 73,
+  "date": "2026-12-14",
+  "category_done": "tap-and-die-set (5 cards checked, 5 live prices parsed, 0 dead, 2 edits)",
   "products_checked": [
-    "brake-bleeder/Mityvac MV8000 (B00265M9SS, stored $64.35): live $57.67 via jina buybox_json, asin_confirmed true (brand_lp), in stock, promo_price true, rating 4.2, reviews 3,303 (stored 3,287). -10.38 percent, HOLD (promo price), no edit.",
-    "brake-bleeder/Motive Products 0108 (B000TK9FE8, stored $72.05): NO PRICE after two attempts (firecrawl, then a fresh retry with a 45s gap). Page shows not in stock and a non-US delivery location. asin_confirmed true (brand_lp), rating 4.0. No edit, no invented price. Flag recheck next brake-bleeder pass.",
-    "brake-bleeder/Cal-Spec Tools Kit (B0GGQH744M, stored $22.89): live $22.89 via jina buybox_json, but asin_confirmed FALSE, so price treated as invalid for edits. 0.00 percent, no edit. Rating 4.8, reviews 177 (stored 127).",
-    "brake-bleeder/OMT One-Man Kit (B08H4N69BR, stored $21.99): live $23.99 via jina buybox_json, asin_confirmed true (final_url), in stock, rating 4.0, reviews 4,141. +9.10 percent, under threshold, no edit.",
-    "brake-bleeder/Mityvac MV6840 (B005MVBFM4, stored $389.13): live $443.72 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo, rating 4.6, reviews 638 (stored 639). +14.03 percent, EDIT applied to data.mjs plus the 3 price mentions in posts/best-brake-bleeder-kit-review.astro."
+    "tap-and-die-set/GEARWRENCH 3887 (B000HBDW48, stored $145.07): live $169.00 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo, rating 4.7, reviews 4,662 (stored 2,287). +16.50 percent, EDIT applied.",
+    "tap-and-die-set/OMT 80-Piece (B07SQQZFDC, stored $56.99): live $59.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo, rating 4.4, reviews 2,237 (stored 2,209). +5.26 percent, under threshold, no edit.",
+    "tap-and-die-set/toolant 81-Piece (B0GR946Q8Z, stored $76.99): live $65.44 via jina buybox_json, promo_price TRUE and asin_confirmed FALSE. -15.00 percent but both disqualifiers, HOLD, no edit.",
+    "tap-and-die-set/GudeKeen 40-Piece (B0G3XFM47R, stored $23.99): live $23.99 via jina buybox_json, asin_confirmed FALSE, rating 4.2, reviews 159 (stored 142). 0.00 percent, no edit.",
+    "tap-and-die-set/Century 95403 (B00HFLEAAI, stored $6.65): live $5.79 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo, rating 4.6, reviews 1,979 (stored 1,958). -12.93 percent, EDIT applied."
   ],
   "edits": {
-    "data.mjs": "brake-bleeder Mityvac MV6840 B005MVBFM4: $389.13 -> $443.72 (+14.03 percent, asin_confirmed true, non-promo, in stock).",
-    "post_astro": "src/pages/posts/best-brake-bleeder-kit-review.astro: same price updated in the comparison table row, the product section lede, and the closing price recap (3 occurrences).",
-    "build_and_restart": "astro build OK (68 pages), systemctl restart garagetoolsdb, service active. Verified: /tools/brake-bleeder renders $443.72, post page renders $443.72, zero 389.13 left in dist or live HTML."
+    "data.mjs": "GEARWRENCH 3887 B000HBDW48 $145.07 -> $169.00 (+16.50 percent); Century 95403 B00HFLEAAI $6.65 -> $5.79 (-12.93 percent). Both asin_confirmed true, in stock, non-promo.",
+    "post_astro": "src/pages/posts/best-tap-and-die-set-review.astro: GEARWRENCH price in the comparison table row, the intro lede, and the Best Overall section lede (3 occurrences); Century price in the table row, the One Tap Fix lede, and the hands-on paragraph (3 occurrences).",
+    "build_and_restart": "astro build OK (68 pages), systemctl restart garagetoolsdb, service active. Verified: /tools/tap-and-die-set renders $169.00 and $5.79, post page renders $169.00 x3 and $5.79 x3, zero 145.07 / 6.65 left in dist HTML or live HTML."
   },
   "issues": {
-    "astroai_promo_hold": "tire-inflator/AstroAI AIRUN H B07QR4Q42L at $27.19 vs stored $31.99 (-15.00 percent) but page renders a Typical price / limited-time frame, so HOLD. Recheck after the deal ends; if it settles near $27, that is a real edit.",
-    "fanttik_promo": "tire-inflator/Fanttik X10 Pro B0G13YS92Q at $49.99 vs stored $53.99 (-7.41 percent) with promo_price true. Double reason not to edit (under threshold and promo).",
-    "ratings_drift": "Unresolved and outside price-only scope. This cycle: MV8000 3,287 -> 3,303, Cal-Spec 127 -> 177, MV6840 639 -> 638. Worth a dedicated ratings sweep.",
-    "ares_70016_stock_flag": "bolt-extractor-set/ARES 70016 B01GKEBG9I last pass had right ASIN, price unchanged at $21.56, but not in stock. No edit made. Re-check next bolt-extractor pass; if still unavailable, start a re-ASIN search.",
-    "wera_price_suppressed": "screwdriver-set/Wera B007BZ2AQY: buybox price suppressed (MAP block) and Firecrawl only renders a Singapore-delivery page. Nothing confirmed. Re-check next screwdriver pass.",
+    "toolant_promo_and_unconfirmed": "tap-and-die-set/toolant 81-Piece B0GR946Q8Z: $65.44 vs stored $76.99 (-15.00 percent) but the page carries promo pricing AND asin_confirmed was false. Nothing touched. Recheck after the deal ends with a pass that confirms the ASIN.",
+    "gudekeen_asin_unconfirmed": "tap-and-die-set/GudeKeen 40-Piece B0G3XFM47R: live price matched stored exactly ($23.99) but asin_confirmed was false, so nothing was touched. Needs a confirming pass before any future edit.",
+    "gearwrench_review_drift": "tap-and-die-set/GEARWRENCH 3887 B000HBDW48 reviews 2,287 -> 4,662 (roughly doubled). Price-only scope, so the stored review count is now badly stale. Worth a ratings sweep.",
+    "astroai_promo_hold": "tire-inflator/AstroAI AIRUN H B07QR4Q42L at $27.19 vs stored $31.99 (-15.00 percent) but page renders a Typical price / limited-time frame, so HOLD. Recheck after the deal ends.",
+    "fanttik_promo": "tire-inflator/Fanttik X10 Pro B0G13YS92Q at $49.99 vs stored $53.99 (-7.41 percent) with promo_price true. Under threshold and promo, no edit.",
+    "ares_70016_stock_flag": "bolt-extractor-set/ARES 70016 B01GKEBG9I last pass had right ASIN, price unchanged at $21.56, but not in stock. Re-check next bolt-extractor pass; if still unavailable, start a re-ASIN search.",
+    "wera_price_suppressed": "screwdriver-set/Wera B007BZ2AQY: buybox price suppressed (MAP block) and Firecrawl only renders a Singapore-delivery page. Re-check next screwdriver pass.",
     "car_ramps_category_badly_degraded": "Carried forward: 3 of 5 car-ramp cards cannot be bought at Amazon. RhinoGear 11909 B0117EETEK and Black Widow PSR295 B01N308YYO are 'Currently unavailable', FloTool MAX 11912 B0117EESNC is 404-dead. Only MaxxHaul and Race Ramps are live. Needs a re-ASIN pass, not a price pass.",
     "race_ramps_low_confidence": "car-ramps/Race Ramps RR-56 B003WSZH9G still needs a re-check on the next car-ramps pass (asin_confirmed was false, price -5.76 percent, nothing edited).",
     "re_asin_candidates_blocked": "Unchanged: Firecrawl and jina on amazon.com/s?k= both return stub pages, so replacement ASINs must come from a manual browse or a known-good ASIN handoff. None invented.",
@@ -30,17 +32,18 @@
     "KAIWEETS_REASIN": "multimeter/KAIWEETS HT118A B07J83SMVZ dead -> B08BL288LW (live $41.23) pending user call.",
     "FOXWELL_reasin_now_due": "obd2-scanner/FOXWELL NT301 B00UJV3E12: second consecutive low-confidence pass, re-ASIN review due.",
     "no_asin_cards": "Unchanged: jump-starter/TACKLIFE T8 Pro, socket-set/QUINN 132PC Kit, jack-stand/Daytona 3 Ton Pair.",
-    "dead_asin_backlog": "13 cards. Remaining after FloTool B0117EESNC: breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, B0002NYWQ2, torque-wrench Pittsburgh B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F, multimeter KAIWEETS B07J83SMVZ, multimeter Fluke B0006Z64Q0.",
-    "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on the next jump-starter pass.",
+    "dead_asin_backlog": "12 cards left: breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, torque-wrench Pittsburgh B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F, multimeter KAIWEETS B07J83SMVZ, multimeter Fluke B0006Z64Q0, car-ramps FloTool B0117EESNC, plus B0002NYWQ2 duplicate cross-reference.",
+    "motive_0108_not_in_stock": "brake-bleeder/Motive Products 0108 B000TK9FE8: two attempts cycle 72, no price parsed, page reports not in stock plus a non-US delivery location. Recheck next brake-bleeder pass; if still unbuyable then start a re-ASIN decision.",
+    "cal_spec_asin_unconfirmed": "brake-bleeder/Cal-Spec Tools kit B0GGQH744M: live price matched stored ($22.89) but asin_confirmed was false, so nothing was touched. Needs a confirming pass.",
+    "mityvac_mv8000_promo_hold": "brake-bleeder/Mityvac MV8000 B00265M9SS at $57.67 vs stored $64.35 (-10.38 percent) but the page carries a promo frame, so HOLD. Recheck after the deal ends.",
     "lisle_29100_watch": "brake-caliper-tool/Lisle 29100 B005GLQCKA at $62.78 vs stored $58.78 (+6.81 percent) as of cycle 66; still under threshold, recheck next brake-caliper pass.",
-    "mityvac_mv8000_promo_hold": "brake-bleeder/Mityvac MV8000 B00265M9SS at $57.67 vs stored $64.35 (-10.38 percent) but the page carries a promo frame, so HOLD. Recheck after the deal ends; if it settles near $58 that is a real edit.",
-    "motive_0108_not_in_stock": "brake-bleeder/Motive Products 0108 B000TK9FE8: two attempts today, no price parsed, page reports not in stock plus a non-US delivery location (Firecrawl egress). ASIN is still the right one. Not unverified-price, not dead: recheck next brake-bleeder pass, and if it is still unbuyable then start a re-ASIN decision.",
-    "cal_spec_asin_unconfirmed": "brake-bleeder/Cal-Spec Tools kit B0GGQH744M: live price matched stored exactly ($22.89) but asin_confirmed was false, so nothing was touched. Needs a confirming pass (brand store page or manual browse) before any future edit.",
-    "next_up": "tap-and-die-set"
+    "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on the next jump-starter pass.",
+    "ratings_drift": "Unresolved and outside price-only scope. This cycle: GEARWRENCH 3887 2,287 -> 4,662, GudeKeen 142 -> 159, Century 1,958 -> 1,979, OMT 2,209 -> 2,237. Worth a dedicated ratings sweep.",
+    "next_up": "flare-nut-wrench"
   },
   "schedule": {
-    "next_category_recommend": "tap-and-die-set, then flare-nut-wrench, brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack.",
-    "verified_this_cycle": "5 ASINs attempted: 4 live prices parsed via jina, 1 no price (not in stock). 1 threshold edit applied, build and restart done.",
+    "next_category_recommend": "flare-nut-wrench, then brake-line-flaring-tool, hex-key-set, tire-plug-kit, floor-jack, impact-wrench, air-compressor.",
+    "verified_this_cycle": "5 of 5 ASINs gave a live price via jina (Firecrawl route yielded nothing usable today). 2 threshold edits applied, build and restart done.",
     "post_promo_audit": "COMPLETE. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set promos."
   },
   "cycle_complete": true
