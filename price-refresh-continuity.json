@@ -1,18 +1,18 @@
 {
-  "cycle": 74,
-  "date": "2026-12-15",
-  "category_done": "flare-nut-wrench (5 cards checked, 4 live prices parsed, 1 out-of-stock/unverified, 1 edit)",
+  "cycle": 75,
+  "date": "2026-12-16",
+  "category_done": "brake-line-flaring-tool (5 cards checked, 4 live prices parsed, 1 currently unavailable, 1 edit)",
   "products_checked": [
-    "flare-nut-wrench/GEARWRENCH 81911D (B000XQ5MJA, stored $137.24): live $103.14 via jina buybox_json, asin_confirmed true (brand_lp), in stock, promo_price TRUE. -24.85 percent, HOLD (promo), no edit.",
-    "flare-nut-wrench/OEMTOOLS 22064 (B07876M87B, stored $74.99): Firecrawl returned ship_block + not in stock and no price; jina render 44,940 chars, asin_confirmed true (final_url), no buybox price, in_stock false. Out of stock/unverified, no edit.",
-    "flare-nut-wrench/GEARWRENCH 81907 (B000K1OHBC, stored $96.89): live $96.89 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. 0.00 percent, no edit.",
-    "flare-nut-wrench/Der Erwachte 10-Piece (B0DM8GL7L5, stored $26.59): live $28.99 via jina buybox_json, asin_confirmed true (final_url), in stock, no promo. +9.03 percent, under threshold, no edit.",
-    "flare-nut-wrench/YIYEIE 5-Piece (B09MM7JMCQ, stored $19.79): live $21.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo, rating 4.4/reviews 874 (stored 4.5/350). +11.12 percent, EDIT applied."
+    "brake-line-flaring-tool/OTC 4503 (B000L7QZ0Q, stored $39.48): live $42.33 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. +7.22 percent, under threshold, no edit.",
+    "brake-line-flaring-tool/Titan 51535 (B06XPRVCPV, stored $44.99): live $44.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. 0.00 percent, no edit.",
+    "brake-line-flaring-tool/Lisle 33260 (B082P2483D, stored $69.78): live $69.78 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. 0.00 percent, no edit.",
+    "brake-line-flaring-tool/GEARWRENCH 41880D (B0015SBV5E, stored $129.11): live $111.25 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. -13.83 percent, EDIT applied.",
+    "brake-line-flaring-tool/Mastercool 71475 (B00063YR2I, stored $174.99): Firecrawl returned page with no price/not in stock; jina retries failed; direct curl -4 jina render (29,584 chars) resolved ASIN B00063YR2I and shows 'Currently unavailable'. Out of stock, no edit, flagged for re-ASIN decision."
   ],
   "edits": {
-    "data.mjs": "YIYEIE 5-Piece B09MM7JMCQ $19.79 -> $21.99 (+11.12 percent), asin_confirmed true, in stock, non-promo.",
-    "post_astro": "src/pages/posts/best-flare-nut-wrench-set-review.astro: YIYEIE price in comparison table row and Cheapest Metric lede (2 occurrences).",
-    "build_and_restart": "astro build OK (68 pages), systemctl restart garagetoolsdb, service active. Verified: /tools/flare-nut-wrench renders 21.99 x3, post page renders 21.99 x2, zero 19.79 in dist HTML or live HTML."
+    "data.mjs": "GEARWRENCH 41880D B0015SBV5E $129.11 -> $111.25 (-13.83 percent), asin_confirmed true, in stock, non-promo.",
+    "post_astro": "src/pages/posts/best-brake-line-flaring-tool-review.astro: GEARWRENCH price in comparison table row and section lede (2 occurrences).",
+    "build_and_restart": "astro build OK (70 pages), systemctl restart garagetoolsdb, service active. Verified: /tools/brake-line-flaring-tool renders 111.25 x3, post page renders 111.25 x2, zero 129.11 in dist HTML or live HTML."
   },
   "issues": {
     "gearwrench_81911d_promo_hold": "flare-nut-wrench/GEARWRENCH 81911D B000XQ5MJA: $103.14 vs stored $137.24 (-24.85 percent) but promo_price true, so HOLD. Recheck after the deal ends.",
@@ -40,11 +40,13 @@
     "mityvac_mv8000_promo_hold": "brake-bleeder/Mityvac MV8000 B00265M9SS $57.67 vs stored $64.35 (-10.38 percent) with promo frame, HOLD.",
     "lisle_29100_watch": "brake-caliper-tool/Lisle 29100 B005GLQCKA $62.78 vs stored $58.78 (+6.81 percent), under threshold, recheck next brake-caliper pass.",
     "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on next jump-starter pass.",
-    "next_up": "brake-line-flaring-tool"
+    "mastercool_71475_out_of_stock": "brake-line-flaring-tool/Mastercool 71475 B00063YR2I: 'Currently unavailable' on jina render (ASIN confirmed) and no price on Firecrawl. Recheck next brake-line pass; if still unbuyable, start re-ASIN decision.",
+    "brake_line_ratings_drift": "brake-line-flaring-tool ratings slightly stale: OTC 781 -> 782, Titan 2,624 -> 2,627, Lisle 852 -> 854. Price-only scope, untouched.",
+    "next_up": "hex-key-set"
   },
   "schedule": {
-    "next_category_recommend": "brake-line-flaring-tool, then hex-key-set, tire-plug-kit, floor-jack, impact-wrench, air-compressor.",
-    "verified_this_cycle": "4 of 5 ASINs gave a live price via jina (Firecrawl yielded nothing usable); 1 threshold edit applied, build and restart done; 1 out-of-stock/unverified.",
+    "next_category_recommend": "hex-key-set, then tire-plug-kit, floor-jack, impact-wrench, air-compressor.",
+    "verified_this_cycle": "4 of 5 ASINs gave a live price via jina (Firecrawl yielded nothing usable for Mastercool); 1 threshold edit applied, build and restart done; 1 currently unavailable.",
     "post_promo_audit": "COMPLETE. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set promos."
   },
   "cycle_complete": true
