@@ -1,5 +1,17 @@
 [
  {
+  "tool": "borescope-camera",
+  "status": "done",
+  "products": [
+   "borescope camera",
+   "endoscope camera",
+   "inspection camera",
+   "articulating borescope",
+   "phone borescope camera"
+  ],
+  "notes": "Reviews + new category 'borescope-camera' (Borescope Cameras, short: Scopes), published Dec 16, 2026. Angle: failure story + contradiction. Core: a borescope lens is fixed focus, so a blurry picture means the head is too close, not that the camera is cheap. Wrapper/rule: fit, then focus, then pixels. Value block: fixed lens with no focus ring or aperture, focus window (Aocath 1.5-5 in) listed as macro focus range, 640x480 on the $40 Klein vs 1920P claims on $18 listings, LED glare on bare aluminum, pause-then-photo instead of judging video, tape flag at 2 inches as a depth gauge, probe diameter as the fit spec (7.9-8mm passes a 12-14mm spark plug hole, 19mm does not), cable length (16.4 ft for drains, 3-5 ft for a car), phone vs standalone screen. Hidden door: camera looks straight ahead only, dual lens / joystick needed to see cylinder walls. Middle twist (contradiction): the $128.99 RIDGID CA-25 is the only camera in the test that physically cannot enter a spark plug hole (19mm head) yet has the best rating. Ritual 'The Test': printed card in a 5 in deep 4 in PVC section scored at 1/2/3/5 in, plus a junkyard 4-cylinder head ($28, Pick-n-Pull) with a washer in a random chamber, timed through the plug hole only, plus cylinder wall visibility. 5 products, prices live pulls 2026-12-16 via price_fetch.py (jina route on amazon.com/gp/aw/d/<ASIN>), US delivery: Aocath dual lens B0DGFBCH38 $34.99 4.3/2,359 (top; honest flaw: probe not heat resistant); PAPIBLU dual lens B0FC2HS5GZ $21.99 4.2/1,540 (budget, on a limited time deal at $17.99, stored price held at regular; honest flaw: QR code app install); Klein ET16 B08GL4465F $39.97 4.1/856 (best brand; honest flaw: 640x480 and Android app only); Teslong two-way articulating B0F2H49C2D $79.99 4.1/268 (best articulating; honest flaw: USB-C only, two hands, 5 ft); RIDGID 40043 Micro CA-25 B008H1EAOQ $128.99 4.6/329 (best standalone screen; honest flaw: 19mm head will not pass a spark plug hole). 5 new local SVG cards (aocath-borescope, papiblu-endoscope, klein-et16, teslong-borescope, ridgid-ca25), og:image points at hero-best-borescope-camera.jpg (1344x768, image_generate gemini-3-pro-image then sharp). Internal links to /tools/borescope-camera (x3), best-torque-wrench-review, best-work-light-review, best-obd2-scanner-review. 5 affiliate links in /s?k= format, 0 amzn.to, 0 /dp/. 0 em dashes, 0 AI words, rendered title 45 chars, meta 159 chars."
+ },
+ {
   "tool": "hose-clamp-pliers",
   "status": "done",
   "products": [
