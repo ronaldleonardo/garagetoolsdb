@@ -1,20 +1,23 @@
 {
-  "cycle": 75,
-  "date": "2026-12-16",
-  "category_done": "brake-line-flaring-tool (5 cards checked, 4 live prices parsed, 1 currently unavailable, 1 edit)",
+  "cycle": 76,
+  "date": "2026-12-17",
+  "category_done": "hex-key-set (5 cards checked, 4 live prices parsed, 1 asin unconfirmed, 2 edits)",
   "products_checked": [
-    "brake-line-flaring-tool/OTC 4503 (B000L7QZ0Q, stored $39.48): live $42.33 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. +7.22 percent, under threshold, no edit.",
-    "brake-line-flaring-tool/Titan 51535 (B06XPRVCPV, stored $44.99): live $44.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. 0.00 percent, no edit.",
-    "brake-line-flaring-tool/Lisle 33260 (B082P2483D, stored $69.78): live $69.78 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. 0.00 percent, no edit.",
-    "brake-line-flaring-tool/GEARWRENCH 41880D (B0015SBV5E, stored $129.11): live $111.25 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. -13.83 percent, EDIT applied.",
-    "brake-line-flaring-tool/Mastercool 71475 (B00063YR2I, stored $174.99): Firecrawl returned page with no price/not in stock; jina retries failed; direct curl -4 jina render (29,584 chars) resolved ASIN B00063YR2I and shows 'Currently unavailable'. Out of stock, no edit, flagged for re-ASIN decision."
+    "hex-key-set/Bondhus 20199 (B00012Y38W, stored $22.99): live $26.18 via jina buybox_json, asin_confirmed true (final_url), in stock, no promo. Verified on a second independent jina fetch (same $26.18). +13.88 percent, EDIT applied.",
+    "hex-key-set/Bondhus 69600 (B00FBFI6T6, stored $42.17): firecrawl $42.42 non-US delivery, jina $42.41 asin_confirmed false. Both within 1 percent of stored, no edit; flagged for a confirming pass.",
+    "hex-key-set/Amazon Basics 26-Piece (B0776C2D6H, stored $12.32): live $10.88 via jina buybox_json, asin_confirmed true (brand_lp), in stock, promo_price true. -11.69 percent, HOLD (promo price), no edit.",
+    "hex-key-set/Klein 70542 (B0CV9JD3FM, stored $23.68): firecrawl failed; jina $14.98 buybox_json, asin_confirmed true (brand_lp), promo_price true, in_stock false. -36.74 percent, HOLD (promo + stock flag), no edit.",
+    "hex-key-set/NEIKO 10079A (B0BFBXS31P, stored $50.39): firecrawl $43.80 reported delivery_non_us; independent jina fetch resolved to US (Delivering to The Dalles 97058), same $43.80, asin_confirmed true (brand_lp), in stock, no promo. -13.08 percent, EDIT applied."
   ],
   "edits": {
-    "data.mjs": "GEARWRENCH 41880D B0015SBV5E $129.11 -> $111.25 (-13.83 percent), asin_confirmed true, in stock, non-promo.",
-    "post_astro": "src/pages/posts/best-brake-line-flaring-tool-review.astro: GEARWRENCH price in comparison table row and section lede (2 occurrences).",
-    "build_and_restart": "astro build OK (70 pages), systemctl restart garagetoolsdb, service active. Verified: /tools/brake-line-flaring-tool renders 111.25 x3, post page renders 111.25 x2, zero 129.11 in dist HTML or live HTML."
+    "data.mjs": "Bondhus 20199 B00012Y38W $22.99 -> $26.18 (+13.88 percent); NEIKO 10079A B0BFBXS31P $50.39 -> $43.80 (-13.08 percent). Both asin_confirmed true, in stock, non-promo.",
+    "post_astro": "src/pages/posts/best-hex-key-set-review.astro: Bondhus 20199 comparison table row, section lede, intro 'about $23' -> 'about $26', closing 'was $22.99' -> 'was $26.18' (4 occurrences); NEIKO 10079A comparison table row and section lede (2 occurrences).",
+    "build_and_restart": "astro build OK (70 pages), systemctl restart garagetoolsdb, service active. Verified: /tools/hex-key-set renders 26.18 x4 and 43.80 x2, post page renders 26.18 x3 and 43.80 x2, zero 22.99 or 50.39 in live HTML."
   },
   "issues": {
+    "bondhus_69600_asin_unconfirmed": "hex-key-set/Bondhus 69600 B00FBFI6T6: firecrawl non-US render and jina render both price it about $42.41-$42.42 (stored $42.17, under threshold) but asin_confirmed false; needs a confirming pass next hex-key cycle.",
+    "amazon_basics_hex_promo_hold": "hex-key-set/Amazon Basics 26-Piece B0776C2D6H at $10.88 vs stored $12.32 (-11.69 percent) with promo_price true, HOLD; recheck after the deal ends.",
+    "klein_70542_promo_and_stock": "hex-key-set/Klein 70542 B0CV9JD3FM at $14.98 vs stored $23.68 (-36.74 percent), asin_confirmed true, but promo_price true and in_stock false on jina render. HOLD; recheck next hex-key pass for both deal end and stock.",
     "gearwrench_81911d_promo_hold": "flare-nut-wrench/GEARWRENCH 81911D B000XQ5MJA: $103.14 vs stored $137.24 (-24.85 percent) but promo_price true, so HOLD. Recheck after the deal ends.",
     "oemtools_22064_out_of_stock": "flare-nut-wrench/OEMTOOLS 22064 B07876M87B: no live price, in_stock false (Firecrawl ship block, jina no buybox price). Recheck next flare-nut pass; if still unbuyable, start re-ASIN decision.",
     "flare_nut_ratings_drift": "flare-nut-wrench ratings stale: YIYEIE 4.5/350 -> 4.4/874, OEMTOOLS 4.4/203 -> 4.2, GEARWRENCH 81907 reviews 507 -> 230, Der Erwachte 4.5 -> 4.4. Price-only scope, untouched; dedicated ratings sweep needed.",
@@ -42,11 +45,11 @@
     "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on next jump-starter pass.",
     "mastercool_71475_out_of_stock": "brake-line-flaring-tool/Mastercool 71475 B00063YR2I: 'Currently unavailable' on jina render (ASIN confirmed) and no price on Firecrawl. Recheck next brake-line pass; if still unbuyable, start re-ASIN decision.",
     "brake_line_ratings_drift": "brake-line-flaring-tool ratings slightly stale: OTC 781 -> 782, Titan 2,624 -> 2,627, Lisle 852 -> 854. Price-only scope, untouched.",
-    "next_up": "hex-key-set"
+    "next_up": "tire-plug-kit"
   },
   "schedule": {
-    "next_category_recommend": "hex-key-set, then tire-plug-kit, floor-jack, impact-wrench, air-compressor.",
-    "verified_this_cycle": "4 of 5 ASINs gave a live price via jina (Firecrawl yielded nothing usable for Mastercool); 1 threshold edit applied, build and restart done; 1 currently unavailable.",
+    "next_category_recommend": "tire-plug-kit, then floor-jack, impact-wrench, air-compressor, then remaining categories.",
+    "verified_this_cycle": "4 of 5 ASINs gave a usable live price (Bondhus 69600 unconfirmed, Klein promo/stock hold); 2 threshold edits applied, build and restart done.",
     "post_promo_audit": "COMPLETE. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set promos."
   },
   "cycle_complete": true
