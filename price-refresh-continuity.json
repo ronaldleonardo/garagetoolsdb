@@ -1,20 +1,22 @@
 {
-  "cycle": 76,
-  "date": "2026-12-17",
-  "category_done": "hex-key-set (5 cards checked, 4 live prices parsed, 1 asin unconfirmed, 2 edits)",
+  "cycle": 77,
+  "date": "2026-12-18",
+  "category_done": "tire-plug-kit (5 cards checked, 4 live prices parsed, 1 buybox missing on variant page, 2 edits)",
   "products_checked": [
-    "hex-key-set/Bondhus 20199 (B00012Y38W, stored $22.99): live $26.18 via jina buybox_json, asin_confirmed true (final_url), in stock, no promo. Verified on a second independent jina fetch (same $26.18). +13.88 percent, EDIT applied.",
-    "hex-key-set/Bondhus 69600 (B00FBFI6T6, stored $42.17): firecrawl $42.42 non-US delivery, jina $42.41 asin_confirmed false. Both within 1 percent of stored, no edit; flagged for a confirming pass.",
-    "hex-key-set/Amazon Basics 26-Piece (B0776C2D6H, stored $12.32): live $10.88 via jina buybox_json, asin_confirmed true (brand_lp), in stock, promo_price true. -11.69 percent, HOLD (promo price), no edit.",
-    "hex-key-set/Klein 70542 (B0CV9JD3FM, stored $23.68): firecrawl failed; jina $14.98 buybox_json, asin_confirmed true (brand_lp), promo_price true, in_stock false. -36.74 percent, HOLD (promo + stock flag), no edit.",
-    "hex-key-set/NEIKO 10079A (B0BFBXS31P, stored $50.39): firecrawl $43.80 reported delivery_non_us; independent jina fetch resolved to US (Delivering to The Dalles 97058), same $43.80, asin_confirmed true (brand_lp), in stock, no promo. -13.08 percent, EDIT applied."
+    "tire-plug-kit/Boulder Tools Heavy Duty (B01E635PGA, stored $29.99): live $29.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. 0.00 percent, no edit.",
+    "tire-plug-kit/Slime 1034-A (B000ET525K, stored $11.28): firecrawl render non-US with no price; jina US render (The Dalles 97058) is a variant listing with no buybox price, only '18 options from $11.28' which matches stored. Unverified buybox, no edit.",
+    "tire-plug-kit/CKAuto 36-Piece (B08ZNNWNN5, stored $19.99): live $16.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, promo_price true. -15.01 percent, HOLD (promo), no edit.",
+    "tire-plug-kit/Stop & Go 1020 (B0068FX3M8, stored $19.96): live $22.96 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. Confirmed on a second independent jina pass (same $22.96). +15.03 percent, EDIT applied.",
+    "tire-plug-kit/Stop & Go 1085 Deluxe (B00ZPITSKK, stored $53.96): live $45.87 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. Second pass firecrawl priced $45.87 too (non-US render, same number). -14.99 percent, EDIT applied."
   ],
   "edits": {
-    "data.mjs": "Bondhus 20199 B00012Y38W $22.99 -> $26.18 (+13.88 percent); NEIKO 10079A B0BFBXS31P $50.39 -> $43.80 (-13.08 percent). Both asin_confirmed true, in stock, non-promo.",
-    "post_astro": "src/pages/posts/best-hex-key-set-review.astro: Bondhus 20199 comparison table row, section lede, intro 'about $23' -> 'about $26', closing 'was $22.99' -> 'was $26.18' (4 occurrences); NEIKO 10079A comparison table row and section lede (2 occurrences).",
-    "build_and_restart": "astro build OK (70 pages), systemctl restart garagetoolsdb, service active. Verified: /tools/hex-key-set renders 26.18 x4 and 43.80 x2, post page renders 26.18 x3 and 43.80 x2, zero 22.99 or 50.39 in live HTML."
+    "data.mjs": "Stop & Go 1020 B0068FX3M8 $19.96 -> $22.96 (+15.03 percent); Stop & Go 1085 B00ZPITSKK $53.96 -> $45.87 (-14.99 percent). Both asin_confirmed true, in stock, non-promo.",
+    "post_astro": "src/pages/posts/best-tire-plug-kit-review.astro: table rows for both kits; section ledes $19.96 -> $22.96 and $53.96 -> $45.87; Twist paragraph and Test paragraph $53.96 -> $45.87; heading 'the $54 Mushroom Plugger' -> 'the $46 Mushroom Plugger'; 'almost five times more' -> 'almost four times more' (45.87/11.28 = 4.07x).",
+    "build_and_restart": "astro build OK (70 pages), systemctl restart garagetoolsdb, service active. Verified on 127.0.0.1:8082: /tools/tire-plug-kit renders 22.96 x3 and 45.87 x3, /posts/best-tire-plug-kit-review renders 22.96 x2 and 45.87 x4, zero 19.96 or 53.96 in live HTML."
   },
   "issues": {
+    "slime_1034a_no_buybox": "tire-plug-kit/Slime 1034-A B000ET525K: firecrawl render non-US with no price; jina US render only shows a variant list ('18 options from $11.28', matches stored) with no buybox price. Unverified, no edit. Recheck next tire-plug pass.",
+    "ckauto_promo_hold": "tire-plug-kit/CKAuto B08ZNNWNN5 at $16.99 vs stored $19.99 (-15.01 percent) with promo_price true, HOLD; recheck after the deal ends.",
     "bondhus_69600_asin_unconfirmed": "hex-key-set/Bondhus 69600 B00FBFI6T6: firecrawl non-US render and jina render both price it about $42.41-$42.42 (stored $42.17, under threshold) but asin_confirmed false; needs a confirming pass next hex-key cycle.",
     "amazon_basics_hex_promo_hold": "hex-key-set/Amazon Basics 26-Piece B0776C2D6H at $10.88 vs stored $12.32 (-11.69 percent) with promo_price true, HOLD; recheck after the deal ends.",
     "klein_70542_promo_and_stock": "hex-key-set/Klein 70542 B0CV9JD3FM at $14.98 vs stored $23.68 (-36.74 percent), asin_confirmed true, but promo_price true and in_stock false on jina render. HOLD; recheck next hex-key pass for both deal end and stock.",
@@ -45,11 +47,11 @@
     "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on next jump-starter pass.",
     "mastercool_71475_out_of_stock": "brake-line-flaring-tool/Mastercool 71475 B00063YR2I: 'Currently unavailable' on jina render (ASIN confirmed) and no price on Firecrawl. Recheck next brake-line pass; if still unbuyable, start re-ASIN decision.",
     "brake_line_ratings_drift": "brake-line-flaring-tool ratings slightly stale: OTC 781 -> 782, Titan 2,624 -> 2,627, Lisle 852 -> 854. Price-only scope, untouched.",
-    "next_up": "tire-plug-kit"
+    "next_up": "floor-jack"
   },
   "schedule": {
-    "next_category_recommend": "tire-plug-kit, then floor-jack, impact-wrench, air-compressor, then remaining categories.",
-    "verified_this_cycle": "4 of 5 ASINs gave a usable live price (Bondhus 69600 unconfirmed, Klein promo/stock hold); 2 threshold edits applied, build and restart done.",
+    "next_category_recommend": "floor-jack, then impact-wrench, air-compressor, then remaining categories.",
+    "verified_this_cycle": "4 of 5 ASINs gave a usable live price (Slime 1034-A variant page with no buybox); 2 threshold edits applied, build and restart done.",
     "post_promo_audit": "COMPLETE. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set promos."
   },
   "cycle_complete": true
