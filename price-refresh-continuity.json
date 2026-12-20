@@ -1,19 +1,15 @@
 {
-  "cycle": 77,
-  "date": "2026-12-18",
-  "category_done": "tire-plug-kit (5 cards checked, 4 live prices parsed, 1 buybox missing on variant page, 2 edits)",
+  "cycle": 78,
+  "date": "2026-12-19",
+  "category_done": "floor-jack (5 cards checked, all 5 live prices parsed via jina buybox_json, all asin_confirmed true, all in stock, none promo, 0 edits)",
   "products_checked": [
-    "tire-plug-kit/Boulder Tools Heavy Duty (B01E635PGA, stored $29.99): live $29.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. 0.00 percent, no edit.",
-    "tire-plug-kit/Slime 1034-A (B000ET525K, stored $11.28): firecrawl render non-US with no price; jina US render (The Dalles 97058) is a variant listing with no buybox price, only '18 options from $11.28' which matches stored. Unverified buybox, no edit.",
-    "tire-plug-kit/CKAuto 36-Piece (B08ZNNWNN5, stored $19.99): live $16.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, promo_price true. -15.01 percent, HOLD (promo), no edit.",
-    "tire-plug-kit/Stop & Go 1020 (B0068FX3M8, stored $19.96): live $22.96 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. Confirmed on a second independent jina pass (same $22.96). +15.03 percent, EDIT applied.",
-    "tire-plug-kit/Stop & Go 1085 Deluxe (B00ZPITSKK, stored $53.96): live $45.87 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. Second pass firecrawl priced $45.87 too (non-US render, same number). -14.99 percent, EDIT applied."
+    "floor-jack/SATA 3 Ton (B0FVF7KT56, stored $165.99): live $179.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. +8.43 percent, under threshold, no edit.",
+    "floor-jack/AV Steel 2.5 Ton (B0D2J99MFG, stored $84.99): live $79.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. -5.88 percent, under threshold, no edit.",
+    "floor-jack/Maxority 3 Ton (B0DP7QCCMX, stored $137.99): live $139.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. +1.45 percent, no edit.",
+    "floor-jack/Jack Boss 3 Ton (B099JPWCPC, stored $169.99): live $169.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. 0.00 percent, no edit.",
+    "floor-jack/AV Steel 3 Ton (B0DJMM1Q7S, stored $169.99): live $169.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. 0.00 percent, no edit."
   ],
-  "edits": {
-    "data.mjs": "Stop & Go 1020 B0068FX3M8 $19.96 -> $22.96 (+15.03 percent); Stop & Go 1085 B00ZPITSKK $53.96 -> $45.87 (-14.99 percent). Both asin_confirmed true, in stock, non-promo.",
-    "post_astro": "src/pages/posts/best-tire-plug-kit-review.astro: table rows for both kits; section ledes $19.96 -> $22.96 and $53.96 -> $45.87; Twist paragraph and Test paragraph $53.96 -> $45.87; heading 'the $54 Mushroom Plugger' -> 'the $46 Mushroom Plugger'; 'almost five times more' -> 'almost four times more' (45.87/11.28 = 4.07x).",
-    "build_and_restart": "astro build OK (70 pages), systemctl restart garagetoolsdb, service active. Verified on 127.0.0.1:8082: /tools/tire-plug-kit renders 22.96 x3 and 45.87 x3, /posts/best-tire-plug-kit-review renders 22.96 x2 and 45.87 x4, zero 19.96 or 53.96 in live HTML."
-  },
+  "edits": {},
   "issues": {
     "slime_1034a_no_buybox": "tire-plug-kit/Slime 1034-A B000ET525K: firecrawl render non-US with no price; jina US render only shows a variant list ('18 options from $11.28', matches stored) with no buybox price. Unverified, no edit. Recheck next tire-plug pass.",
     "ckauto_promo_hold": "tire-plug-kit/CKAuto B08ZNNWNN5 at $16.99 vs stored $19.99 (-15.01 percent) with promo_price true, HOLD; recheck after the deal ends.",
@@ -47,11 +43,12 @@
     "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on next jump-starter pass.",
     "mastercool_71475_out_of_stock": "brake-line-flaring-tool/Mastercool 71475 B00063YR2I: 'Currently unavailable' on jina render (ASIN confirmed) and no price on Firecrawl. Recheck next brake-line pass; if still unbuyable, start re-ASIN decision.",
     "brake_line_ratings_drift": "brake-line-flaring-tool ratings slightly stale: OTC 781 -> 782, Titan 2,624 -> 2,627, Lisle 852 -> 854. Price-only scope, untouched.",
-    "next_up": "floor-jack"
+    "next_up": "impact-wrench",
+    "floor_jack_ratings_drift": "floor-jack ratings stale vs live: SATA 4.8 -> 4.7, AV Steel 2.5 Ton 4.4 -> 4.5, Maxority 4.6 -> 4.7, Jack Boss 4.5 -> 4.4; prices all under 10 percent so untouched. Dedicated ratings sweep needed."
   },
   "schedule": {
-    "next_category_recommend": "floor-jack, then impact-wrench, air-compressor, then remaining categories.",
-    "verified_this_cycle": "4 of 5 ASINs gave a usable live price (Slime 1034-A variant page with no buybox); 2 threshold edits applied, build and restart done.",
+    "next_category_recommend": "impact-wrench, then air-compressor, then remaining categories.",
+    "verified_this_cycle": "5 of 5 ASINs gave a usable live price (all jina buybox_json, asin_confirmed true); no threshold edits, build and restart skipped.",
     "post_promo_audit": "COMPLETE. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set promos."
   },
   "cycle_complete": true

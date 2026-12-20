@@ -642,7 +642,7 @@ export const tools = {
   "strut-compressor": {
     name: "Strut Compressors",
     short: "Struts",
-    desc: "A spring compressor holds a loaded coil, not a spring. Seat both hooks on the full wire, keep them opposite each other, and stop half an inch after the top mount lifts.",
+    desc: "A spring compressor holds a loaded coil, not a spring. Seat both hooks on the full wire, keep them opposite, and stop when the top mount lifts.",
     slug: "strut-compressor",
     products: [
       { name: "OEMTOOLS 25550 MacPherson 10.75 Inch", price: "$34.99", rating: "4.6", reviews: "963", images: ["/images/oemtools-25550.svg"], asin: "B000CMDPLM", specs: ["10.75 inch opening", "Forged hooks", "Hardened center screw", "Heat-treated forcing screw", "Built-in detent pins", "Safety latches"], badge: "top", label: "Best Overall", pros: "Forged hooks and a hardened screw with the best rating record here. The pair that fits most driveway springs and forgives a careful hand." },

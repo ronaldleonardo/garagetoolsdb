@@ -1,0 +1,88 @@
+B0FVF7KT56  [jina]  live $179.99  (buybox_json)  stored $165.99  +8.43%  skip (<10%)
+B0D2J99MFG  [jina]  live $79.99  (buybox_json)  stored $84.99  -5.88%  skip (<10%)
+B0DP7QCCMX  [jina]  live $139.99  (buybox_json)  stored $137.99  +1.45%  skip (<10%)
+B099JPWCPC  [jina]  live $169.99  (buybox_json)  stored $169.99  +0.00%  skip (<10%)
+B0DJMM1Q7S  [jina]  live $169.99  (buybox_json)  stored $169.99  +0.00%  skip (<10%)
+
+{
+  "B0FVF7KT56": {
+    "asin": "B0FVF7KT56",
+    "price": 179.99,
+    "price_src": "buybox_json",
+    "promo_price": false,
+    "asin_confirmed": true,
+    "asin_confirmed_via": "brand_lp",
+    "in_stock": true,
+    "ship_block": false,
+    "is_prime": false,
+    "rating": "4.7",
+    "route": "jina",
+    "stored": 165.99,
+    "pct_change": 8.43,
+    "action": "skip (<10%)"
+  },
+  "B0D2J99MFG": {
+    "asin": "B0D2J99MFG",
+    "price": 79.99,
+    "price_src": "buybox_json",
+    "promo_price": false,
+    "asin_confirmed": true,
+    "asin_confirmed_via": "brand_lp",
+    "in_stock": true,
+    "ship_block": false,
+    "is_prime": false,
+    "rating": "4.5",
+    "route": "jina",
+    "stored": 84.99,
+    "pct_change": -5.88,
+    "action": "skip (<10%)"
+  },
+  "B0DP7QCCMX": {
+    "asin": "B0DP7QCCMX",
+    "price": 139.99,
+    "price_src": "buybox_json",
+    "promo_price": false,
+    "asin_confirmed": true,
+    "asin_confirmed_via": "brand_lp",
+    "in_stock": true,
+    "ship_block": false,
+    "is_prime": false,
+    "rating": "4.7",
+    "route": "jina",
+    "stored": 137.99,
+    "pct_change": 1.45,
+    "action": "skip (<10%)"
+  },
+  "B099JPWCPC": {
+    "asin": "B099JPWCPC",
+    "price": 169.99,
+    "price_src": "buybox_json",
+    "promo_price": false,
+    "asin_confirmed": true,
+    "asin_confirmed_via": "brand_lp",
+    "in_stock": true,
+    "ship_block": false,
+    "is_prime": false,
+    "rating": "4.4",
+    "route": "jina",
+    "stored": 169.99,
+    "pct_change": 0.0,
+    "action": "skip (<10%)"
+  },
+  "B0DJMM1Q7S": {
+    "asin": "B0DJMM1Q7S",
+    "price": 169.99,
+    "price_src": "buybox_json",
+    "promo_price": false,
+    "asin_confirmed": true,
+    "asin_confirmed_via": "brand_lp",
+    "in_stock": true,
+    "ship_block": false,
+    "is_prime": false,
+    "rating": "4.6",
+    "route": "jina",
+    "stored": 169.99,
+    "pct_change": 0.0,
+    "action": "skip (<10%)"
+  }
+}
