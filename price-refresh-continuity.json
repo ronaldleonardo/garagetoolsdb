@@ -1,13 +1,13 @@
 {
-  "cycle": 78,
-  "date": "2026-12-19",
-  "category_done": "floor-jack (5 cards checked, all 5 live prices parsed via jina buybox_json, all asin_confirmed true, all in stock, none promo, 0 edits)",
+  "cycle": 79,
+  "date": "2026-12-20",
+  "category_done": "impact-wrench (5 cards checked: 2 live prices parsed via jina buybox_json with asin_confirmed true, 1 firecrawl-only ship-block render with no price, 2 dead ASINs failing all retries; 0 edits)",
   "products_checked": [
-    "floor-jack/SATA 3 Ton (B0FVF7KT56, stored $165.99): live $179.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. +8.43 percent, under threshold, no edit.",
-    "floor-jack/AV Steel 2.5 Ton (B0D2J99MFG, stored $84.99): live $79.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. -5.88 percent, under threshold, no edit.",
-    "floor-jack/Maxority 3 Ton (B0DP7QCCMX, stored $137.99): live $139.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. +1.45 percent, no edit.",
-    "floor-jack/Jack Boss 3 Ton (B099JPWCPC, stored $169.99): live $169.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. 0.00 percent, no edit.",
-    "floor-jack/AV Steel 3 Ton (B0DJMM1Q7S, stored $169.99): live $169.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. 0.00 percent, no edit."
+    "impact-wrench/Astro Nano 1/2-inch (B00VTQIURE, stored $132.48): live $120.95 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. -8.70 percent, under threshold, no edit.",
+    "impact-wrench/Ingersoll Rand 2235TiMAX (B00LV9Y1FE, stored $229.48): live $231.66 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. +0.95 percent, no edit.",
+    "impact-wrench/DEWALT DCF899B (B00WJA1J68, stored $239.99): UNVERIFIED. Firecrawl mobile PDP resolves to the right ASIN (brand_lp) but shows the non-US delivery ship block and no buybox; jina is on the Continue-shopping wall for this ASIN (413-byte stub, retried 4x). No price, no edit.",
+    "impact-wrench/Milwaukee M18 1/2-inch (B08P4NX77N, stored $277.89): FETCH FAILED on firecrawl and jina. Already on dead_asin_backlog; re-ASIN decision pending.",
+    "impact-wrench/Ryobi P262 1/2-inch (B07Q3B6Q1F, stored $99.00): FETCH FAILED on firecrawl and jina. Already on dead_asin_backlog; re-ASIN decision pending."
   ],
   "edits": {},
   "issues": {
@@ -43,13 +43,16 @@
     "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on next jump-starter pass.",
     "mastercool_71475_out_of_stock": "brake-line-flaring-tool/Mastercool 71475 B00063YR2I: 'Currently unavailable' on jina render (ASIN confirmed) and no price on Firecrawl. Recheck next brake-line pass; if still unbuyable, start re-ASIN decision.",
     "brake_line_ratings_drift": "brake-line-flaring-tool ratings slightly stale: OTC 781 -> 782, Titan 2,624 -> 2,627, Lisle 852 -> 854. Price-only scope, untouched.",
-    "next_up": "impact-wrench",
-    "floor_jack_ratings_drift": "floor-jack ratings stale vs live: SATA 4.8 -> 4.7, AV Steel 2.5 Ton 4.4 -> 4.5, Maxority 4.6 -> 4.7, Jack Boss 4.5 -> 4.4; prices all under 10 percent so untouched. Dedicated ratings sweep needed."
+    "floor_jack_ratings_drift": "floor-jack ratings stale vs live: SATA 4.8 -> 4.7, AV Steel 2.5 Ton 4.4 -> 4.5, Maxority 4.6 -> 4.7, Jack Boss 4.5 -> 4.4; prices all under 10 percent so untouched. Dedicated ratings sweep needed.",
+    "dewalt_dcf899b_unverified": "impact-wrench/DEWALT DCF899B B00WJA1J68: firecrawl mobile render is ship-blocked with no buybox (location=US param did not help; /dp is a 344-byte stub) and jina stays on the Continue-shopping wall for this ASIN. Stored $239.99 unverified; recheck next impact-wrench pass.",
+    "impact_wrench_ratings_drift": "impact-wrench ratings stale vs live: Astro Nano 4.5 -> 4.6; prices under 10 percent, untouched. Dedicated ratings sweep still needed.",
+    "impact_wrench_two_dead_asins": "impact-wrench has 2 of 5 cards with dead ASINs: Milwaukee B08P4NX77N and Ryobi B07Q3B6Q1F both fail all fetch routes. Needs re-ASIN pass (candidates cannot be sourced via /s?k=; needs manual browse).",
+    "next_up": "air-compressor"
   },
   "schedule": {
-    "next_category_recommend": "impact-wrench, then air-compressor, then remaining categories.",
-    "verified_this_cycle": "5 of 5 ASINs gave a usable live price (all jina buybox_json, asin_confirmed true); no threshold edits, build and restart skipped.",
-    "post_promo_audit": "COMPLETE. Pushed to January: battery-charger/Battery Tender B00068XCQU, multimeter/Innova B000EVYGZA, air-compressor/Stealth B07N21XCFC, plus remaining socket-set promos."
+    "next_category_recommend": "air-compressor, then remaining categories.",
+    "verified_this_cycle": "2 of 5 ASINs gave a usable live price (jina buybox_json, asin_confirmed true); 1 unverified (ship block), 2 dead ASINs; no threshold edits so build and restart skipped.",
+    "post_promo_audit": ""
   },
   "cycle_complete": true
 }
