@@ -1,28 +1,15 @@
 {
-  "cycle": 80,
-  "date": "2026-12-21",
-  "category_done": "air-compressor (5 cards checked: 3 live prices via jina buybox_json with asin_confirmed true, 2 ship-blocked with no price after Firecrawl + jina and a second retry; 2 edits)",
+  "cycle": 81,
+  "date": "2026-12-22",
+  "category_done": "multimeter (5 cards checked; 1 live price with asin_confirmed true under threshold, 1 promo with asin_confirmed false, 1 price-suppressed/not-in-stock, 2 dead ASINs failing all fetch routes; 0 edits)",
   "products_checked": [
-    "air-compressor/California Air Tools 10020C (B0188XBTLY, stored $412.50): live $399.00 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. -3.27 percent, under threshold, no edit.",
-    "air-compressor/Stealth SAQ-11215 (B07N21XCFC, stored $419.99): live $358.21 via jina buybox_json, asin_confirmed true (final_url), in stock, no promo. -14.71 percent, EDIT to $358.21.",
-    "air-compressor/Porter-Cable C2002 (B000O5RO1Y, stored $149.99): UNVERIFIED. Firecrawl mobile PDP shows delivery-location ship block and no price; jina fallback gave no price; retried after 60s gap, same result. asin_confirmed true, in_stock false. No edit.",
-    "air-compressor/Makita MAC5200 Big Bore (B0001Q2VPU, stored $469.99): UNVERIFIED. Same ship-block render as Porter-Cable, no price on Firecrawl or jina, retried after 60s gap. asin_confirmed true, in_stock false. No edit.",
-    "air-compressor/VIAIR 400P (B000X9B32M, stored $276.68): live $219.95 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. -20.50 percent, EDIT to $219.95."
+    "multimeter/Klein Tools MM400 (B018EXZO8M, stored $54.97): UNVERIFIED. Firecrawl mobile PDP returns no price and in_stock false; asin_confirmed true. Same MAP-suppression render since cycle 60. Retried once after 120s gap, identical. No edit.",
+    "multimeter/KAIWEETS HT118A (B07J83SMVZ, stored $42.99): UNVERIFIED, ASIN DEAD. Firecrawl failed, jina fallback failed; retried after 120s gap, failed again. No edit.",
+    "multimeter/Fluke 117 (B0006Z64Q0, stored $249.99): UNVERIFIED, ASIN DEAD. Firecrawl failed, jina fallback failed; retried after 120s gap, failed again. No edit.",
+    "multimeter/AstroAI AM33D (B01ISAMUA6, stored $14.39): live $14.99 via firecrawl buybox_json, asin_confirmed true (brand_lp), in stock, no promo. +4.17 percent, under threshold, no edit.",
+    "multimeter/Innova 3320 (B000EVYGZA, stored $35.38): live $25.99 via jina buybox_json, promo_price true, asin_confirmed false. -26.54 percent but invalid on both counts, HOLD. No edit."
   ],
-  "edits": {
-    "B07N21XCFC": {
-      "name": "Stealth SAQ-11215",
-      "from": 419.99,
-      "to": 358.21,
-      "pct": -14.71
-    },
-    "B000X9B32M": {
-      "name": "VIAIR 400P",
-      "from": 276.68,
-      "to": 219.95,
-      "pct": -20.5
-    }
-  },
+  "edits": {},
   "issues": {
     "air_compressor_two_unverified": "air-compressor/Porter-Cable C2002 B000O5RO1Y (stored $149.99) and Makita MAC5200 Big Bore B0001Q2VPU (stored $469.99): Firecrawl mobile render shows delivery-location ship block and no price; jina fallback showed no price; retried after a 60s gap with the same result. asin_confirmed true, in_stock false. Stored prices untouched; recheck next air-compressor pass and if still unbuyable start a re-ASIN/availability decision.",
     "air_compressor_ratings_drift": "air-compressor ratings stale vs live: Porter-Cable C2002 4.7 -> 4.3, Makita MAC5200 4.8 -> 4.5, Stealth SAQ-11215 4.5 -> 4.4, VIAIR 400P 4.7 -> 4.8 and reviews 8,600 -> 1,291. Price-only scope, untouched; dedicated ratings sweep needed.",
@@ -45,9 +32,9 @@
     "re_asin_candidates_blocked": "Firecrawl and jina on amazon.com/s?k= both return stub pages; replacement ASINs must come from manual browse or a known-good ASIN handoff. None invented.",
     "re_asin_decisions_waiting_on_user": "Car-ramps RhinoGear 11909 B0117EETEK and Black Widow PSR295 B01N308YYO (out of stock) -> wait or replace; FloTool MAX 11912 B0117EESNC (dead) -> replace. Jack-stand set from cycle 64: ESCO B000I6W2A0, Daytona 6 Ton B09LGK5J7W, Torin B000C4CHPE (2 cards).",
     "ANCEL_promo_hold": "obd2-scanner/ANCEL AD310 B01G5EA74I on HOLD (Limited time deal, $25.19 vs stored $29.99). Recheck after deal ends.",
-    "KLEIN_PRICE_SUPPRESSED": "multimeter/Klein MM400 B018EXZO8M unresolved since cycle 60, buybox replaced by High price advisory.",
-    "FLUKE_REASIN_URGENT": "multimeter/Fluke 117 B0006Z64Q0 dead -> B000O3LUEI (live $205.10) pending user call.",
-    "KAIWEETS_REASIN": "multimeter/KAIWEETS HT118A B07J83SMVZ dead -> B08BL288LW (live $41.23) pending user call.",
+    "KLEIN_PRICE_SUPPRESSED": "multimeter/Klein MM400 B018EXZO8M unresolved since cycle 60, buybox replaced by High price advisory. Confirmed again cycle 81: no price, in_stock false, asin_confirmed true. Re-ASIN/availability decision due.",
+    "FLUKE_REASIN_URGENT": "multimeter/Fluke 117 B0006Z64Q0 dead (all fetch routes fail, confirmed again cycle 81) -> B000O3LUEI (live $205.10) pending user call.",
+    "KAIWEETS_REASIN": "multimeter/KAIWEETS HT118A B07J83SMVZ dead (all fetch routes fail, confirmed again cycle 81) -> B08BL288LW (live $41.23) pending user call.",
     "FOXWELL_reasin_now_due": "obd2-scanner/FOXWELL NT301 B00UJV3E12: second consecutive low-confidence pass, re-ASIN review due.",
     "no_asin_cards": "jump-starter/TACKLIFE T8 Pro, socket-set/QUINN 132PC Kit, jack-stand/Daytona 3 Ton Pair still have no ASIN.",
     "dead_asin_backlog": "12 cards left: breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, torque-wrench Pittsburgh B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F, multimeter KAIWEETS B07J83SMVZ, multimeter Fluke B0006Z64Q0, car-ramps FloTool B0117EESNC, plus B0002NYWQ2 duplicate cross-reference.",
@@ -62,11 +49,14 @@
     "dewalt_dcf899b_unverified": "impact-wrench/DEWALT DCF899B B00WJA1J68: firecrawl mobile render is ship-blocked with no buybox and jina stays on the Continue-shopping wall for this ASIN. Stored $239.99 unverified; recheck next impact-wrench pass.",
     "impact_wrench_ratings_drift": "impact-wrench ratings stale vs live: Astro Nano 4.5 -> 4.6; prices under 10 percent, untouched. Dedicated ratings sweep still needed.",
     "impact_wrench_two_dead_asins": "impact-wrench has 2 of 5 cards with dead ASINs: Milwaukee B08P4NX77N and Ryobi B07Q3B6Q1F both fail all fetch routes. Needs re-ASIN pass (candidates cannot be sourced via /s?k=; needs manual browse).",
-    "next_up": "multimeter"
+    "next_up": "battery-charger (ASINs: B07W8KJH44 $69.87, B07BLLRM8R $89.99, B00068XCQU $58.95, B00CD44RQO $95.99, B07W6B987F $49.95)",
+    "multimeter_klein_price_suppressed": "multimeter/Klein MM400 B018EXZO8M: firecrawl returns no price with in_stock false (MAP-suppressed buybox), asin_confirmed true, retried after 120s with the same render. Unresolved since cycle 60 (now cycle 81). Price untouched at $54.97; if still suppressed next multimeter pass, needs a re-ASIN/availability decision.",
+    "innova_3320_promo_unconfirmed": "multimeter/Innova 3320 B000EVYGZA: jina render $25.99 vs stored $35.38 (-26.54 percent) but promo_price true and asin_confirmed false, so HOLD. Recheck next multimeter pass.",
+    "multimeter_ratings_drift": "multimeter ratings drift vs live: Klein MM400 4.6 -> 4.8, AstroAI AM33D 4.6 -> 4.5. Price-only scope, untouched; dedicated ratings sweep needed."
   },
   "schedule": {
-    "next_category_recommend": "multimeter, then remaining categories.",
-    "verified_this_cycle": "3 of 5 ASINs gave a usable live price with asin_confirmed true (jina buybox_json); 2 unverified (Porter-Cable C2002, Makita MAC5200 ship-blocked, in_stock false). 2 edits applied (Stealth SAQ-11215, VIAIR 400P); astro build + systemctl restart garagetoolsdb done; served page shows $358.21 and $219.95.",
+    "next_category_recommend": "battery-charger, then oil-filter-wrench, brake-caliper-tool, bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
+    "verified_this_cycle": "1 of 5 ASINs gave a usable live price with asin_confirmed true (AstroAI AM33D $14.99, +4.17 percent, under threshold). Innova 3320 price invalid (promo + asin_confirmed false). Klein MM400 price-suppressed, in_stock false. KAIWEETS and Fluke ASINs dead on both routes after a 120s retry. 0 edits; no build, no restart (data.mjs untouched).",
     "post_promo_audit": ""
   },
   "cycle_complete": true
