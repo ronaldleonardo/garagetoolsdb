@@ -153,6 +153,18 @@ def parse(md, asin):
         if re.search(deal_pat, md):
             out["promo_price"] = True
 
+    # Mobile layout gap (added 2026-12-21): on some /gp/aw/d renders the
+    # "Typical price" block sits ~3.5k chars BEFORE the buybox blob, outside
+    # the 900-char window above. Ticket to Ride B0F8PKN4B7 read buybox $31.99
+    # ('$31.99 with 20 percent savings', 'Typical price: $39.99') and the
+    # script reported promo_price false -> an EDIT would have locked a
+    # timeboxed deal. Tie Typical price to this exact price's savings line.
+    if "price" in out and not out["promo_price"]:
+        typ_pat = (r"\$" + re.escape(f"{out['price']:.2f}") +
+                   r" with \d+ percent savings[\s\S]{0,400}?Typical price")
+        if re.search(typ_pat, md):
+            out["promo_price"] = True
+
     # ASIN guard.
     # Primary: the brand store link carries lp_asin, confirms the right PDP.
     # Secondary (added 2026-12-04): some listings have no brand-store link at all

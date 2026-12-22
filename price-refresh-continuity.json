@@ -1,16 +1,31 @@
 {
-  "cycle": 79,
-  "date": "2026-12-20",
-  "category_done": "impact-wrench (5 cards checked: 2 live prices parsed via jina buybox_json with asin_confirmed true, 1 firecrawl-only ship-block render with no price, 2 dead ASINs failing all retries; 0 edits)",
+  "cycle": 80,
+  "date": "2026-12-21",
+  "category_done": "air-compressor (5 cards checked: 3 live prices via jina buybox_json with asin_confirmed true, 2 ship-blocked with no price after Firecrawl + jina and a second retry; 2 edits)",
   "products_checked": [
-    "impact-wrench/Astro Nano 1/2-inch (B00VTQIURE, stored $132.48): live $120.95 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. -8.70 percent, under threshold, no edit.",
-    "impact-wrench/Ingersoll Rand 2235TiMAX (B00LV9Y1FE, stored $229.48): live $231.66 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. +0.95 percent, no edit.",
-    "impact-wrench/DEWALT DCF899B (B00WJA1J68, stored $239.99): UNVERIFIED. Firecrawl mobile PDP resolves to the right ASIN (brand_lp) but shows the non-US delivery ship block and no buybox; jina is on the Continue-shopping wall for this ASIN (413-byte stub, retried 4x). No price, no edit.",
-    "impact-wrench/Milwaukee M18 1/2-inch (B08P4NX77N, stored $277.89): FETCH FAILED on firecrawl and jina. Already on dead_asin_backlog; re-ASIN decision pending.",
-    "impact-wrench/Ryobi P262 1/2-inch (B07Q3B6Q1F, stored $99.00): FETCH FAILED on firecrawl and jina. Already on dead_asin_backlog; re-ASIN decision pending."
+    "air-compressor/California Air Tools 10020C (B0188XBTLY, stored $412.50): live $399.00 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. -3.27 percent, under threshold, no edit.",
+    "air-compressor/Stealth SAQ-11215 (B07N21XCFC, stored $419.99): live $358.21 via jina buybox_json, asin_confirmed true (final_url), in stock, no promo. -14.71 percent, EDIT to $358.21.",
+    "air-compressor/Porter-Cable C2002 (B000O5RO1Y, stored $149.99): UNVERIFIED. Firecrawl mobile PDP shows delivery-location ship block and no price; jina fallback gave no price; retried after 60s gap, same result. asin_confirmed true, in_stock false. No edit.",
+    "air-compressor/Makita MAC5200 Big Bore (B0001Q2VPU, stored $469.99): UNVERIFIED. Same ship-block render as Porter-Cable, no price on Firecrawl or jina, retried after 60s gap. asin_confirmed true, in_stock false. No edit.",
+    "air-compressor/VIAIR 400P (B000X9B32M, stored $276.68): live $219.95 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. -20.50 percent, EDIT to $219.95."
   ],
-  "edits": {},
+  "edits": {
+    "B07N21XCFC": {
+      "name": "Stealth SAQ-11215",
+      "from": 419.99,
+      "to": 358.21,
+      "pct": -14.71
+    },
+    "B000X9B32M": {
+      "name": "VIAIR 400P",
+      "from": 276.68,
+      "to": 219.95,
+      "pct": -20.5
+    }
+  },
   "issues": {
+    "air_compressor_two_unverified": "air-compressor/Porter-Cable C2002 B000O5RO1Y (stored $149.99) and Makita MAC5200 Big Bore B0001Q2VPU (stored $469.99): Firecrawl mobile render shows delivery-location ship block and no price; jina fallback showed no price; retried after a 60s gap with the same result. asin_confirmed true, in_stock false. Stored prices untouched; recheck next air-compressor pass and if still unbuyable start a re-ASIN/availability decision.",
+    "air_compressor_ratings_drift": "air-compressor ratings stale vs live: Porter-Cable C2002 4.7 -> 4.3, Makita MAC5200 4.8 -> 4.5, Stealth SAQ-11215 4.5 -> 4.4, VIAIR 400P 4.7 -> 4.8 and reviews 8,600 -> 1,291. Price-only scope, untouched; dedicated ratings sweep needed.",
     "slime_1034a_no_buybox": "tire-plug-kit/Slime 1034-A B000ET525K: firecrawl render non-US with no price; jina US render only shows a variant list ('18 options from $11.28', matches stored) with no buybox price. Unverified, no edit. Recheck next tire-plug pass.",
     "ckauto_promo_hold": "tire-plug-kit/CKAuto B08ZNNWNN5 at $16.99 vs stored $19.99 (-15.01 percent) with promo_price true, HOLD; recheck after the deal ends.",
     "bondhus_69600_asin_unconfirmed": "hex-key-set/Bondhus 69600 B00FBFI6T6: firecrawl non-US render and jina render both price it about $42.41-$42.42 (stored $42.17, under threshold) but asin_confirmed false; needs a confirming pass next hex-key cycle.",
@@ -44,14 +59,14 @@
     "mastercool_71475_out_of_stock": "brake-line-flaring-tool/Mastercool 71475 B00063YR2I: 'Currently unavailable' on jina render (ASIN confirmed) and no price on Firecrawl. Recheck next brake-line pass; if still unbuyable, start re-ASIN decision.",
     "brake_line_ratings_drift": "brake-line-flaring-tool ratings slightly stale: OTC 781 -> 782, Titan 2,624 -> 2,627, Lisle 852 -> 854. Price-only scope, untouched.",
     "floor_jack_ratings_drift": "floor-jack ratings stale vs live: SATA 4.8 -> 4.7, AV Steel 2.5 Ton 4.4 -> 4.5, Maxority 4.6 -> 4.7, Jack Boss 4.5 -> 4.4; prices all under 10 percent so untouched. Dedicated ratings sweep needed.",
-    "dewalt_dcf899b_unverified": "impact-wrench/DEWALT DCF899B B00WJA1J68: firecrawl mobile render is ship-blocked with no buybox (location=US param did not help; /dp is a 344-byte stub) and jina stays on the Continue-shopping wall for this ASIN. Stored $239.99 unverified; recheck next impact-wrench pass.",
+    "dewalt_dcf899b_unverified": "impact-wrench/DEWALT DCF899B B00WJA1J68: firecrawl mobile render is ship-blocked with no buybox and jina stays on the Continue-shopping wall for this ASIN. Stored $239.99 unverified; recheck next impact-wrench pass.",
     "impact_wrench_ratings_drift": "impact-wrench ratings stale vs live: Astro Nano 4.5 -> 4.6; prices under 10 percent, untouched. Dedicated ratings sweep still needed.",
     "impact_wrench_two_dead_asins": "impact-wrench has 2 of 5 cards with dead ASINs: Milwaukee B08P4NX77N and Ryobi B07Q3B6Q1F both fail all fetch routes. Needs re-ASIN pass (candidates cannot be sourced via /s?k=; needs manual browse).",
-    "next_up": "air-compressor"
+    "next_up": "multimeter"
   },
   "schedule": {
-    "next_category_recommend": "air-compressor, then remaining categories.",
-    "verified_this_cycle": "2 of 5 ASINs gave a usable live price (jina buybox_json, asin_confirmed true); 1 unverified (ship block), 2 dead ASINs; no threshold edits so build and restart skipped.",
+    "next_category_recommend": "multimeter, then remaining categories.",
+    "verified_this_cycle": "3 of 5 ASINs gave a usable live price with asin_confirmed true (jina buybox_json); 2 unverified (Porter-Cable C2002, Makita MAC5200 ship-blocked, in_stock false). 2 edits applied (Stealth SAQ-11215, VIAIR 400P); astro build + systemctl restart garagetoolsdb done; served page shows $358.21 and $219.95.",
     "post_promo_audit": ""
   },
   "cycle_complete": true
