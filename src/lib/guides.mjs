@@ -105,4 +105,24 @@ Tire inflator: about 2 CFM.</p>
 <h3>Ratchet tooth count matters more than you think</h3>
 <p>A 72-tooth ratchet needs 5 degrees of swing to click. A 36-tooth needs 10. Under a dash or beside a shock tower, that difference decides whether the job takes one hand and a minute, or two hands and swearing. The 110-piece and 192-piece sets on this page both run 72-tooth ratchets.</p>
 `,
+"compression-test-kit": `
+<h2>How to read a compression test without fooling yourself</h2>
+<p>A compression gauge does not tell you if your engine is healthy. It tells you if one cylinder is different from the other three. That is a smaller claim and a much more useful one, because a gauge that is off by 9 psi is still a perfect comparison tool.</p>
+
+<h3>Warm engine, open throttle, all plugs out</h3>
+<p>Run the car to normal temperature first. Piston rings do not seal cold and oil has not reached the top of the bore. Pull all four plugs, unplug the coils, and hold the throttle wide open while you crank. On most cars the pedal to the floor also cuts the injectors, which is exactly what you want.</p>
+<p>Give every cylinder the same number of strokes. The needle climbs for four to six strokes and then stops. Eight strokes is plenty. A cylinder cranked twice and a cylinder cranked ten times are not comparable numbers.</p>
+
+<h3>Compare, do not read</h3>
+<p>Write the four numbers in a row. If they sit within 10% of the highest, compression is not your problem. If one cylinder is low, squirt a capful of engine oil into it, crank it a few turns without the gauge, and retest. Pressure that comes up means worn rings. Pressure that stays put means a valve or the head gasket.</p>
+<p>The absolute number matters less than the spread. A 9.5 to 1 engine usually lands between 150 and 190 psi, but altitude, cam timing, and a tired battery move that window. Your four cylinders, taken with the same hose in the same hour, do not move.</p>
+
+<h3>Check the thread before you check the price</h3>
+<p>M14 x 1.25 covers most cars and light trucks. M18 x 1.5 is older Ford and Chrysler plus some motorcycles and ATVs. M12 x 1.25 is the Ford 3 valve 4.6, 5.4, and 6.8 Triton, and those plugs sit deep, so the adapter has to be long reach. M10 x 1.0 is small engines.</p>
+<p>A kit with only 14mm and 18mm covers most driveways. If you own a Ford 3 valve or a chainsaw, buy the kit that has the extra sizes in the box, or budget ten dollars each for the adapters.</p>
+
+<h3>The O-ring is the part that fails</h3>
+<p>The threads hold the adapter down. The rubber O-ring seals it. A dry or cracked O-ring reads low while the adapter still feels tight, and that is how a healthy engine gets a head gasket diagnosis it does not need. Wipe the O-ring with clean oil, hand tighten the adapter, and keep a few spares in the case.</p>
+<p>A long hose adds volume above the piston, and more volume means less pressure. That is not a defect, it is the gas law. It is also why you should never compare your number to one you found on a forum.</p>
+`,
 };

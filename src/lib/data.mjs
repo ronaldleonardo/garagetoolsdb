@@ -677,6 +677,20 @@ export const tools = {
       { name: "Teslong USB-C Two-Way Articulating Borescope", price: "$79.99", rating: "4.1", reviews: "268", images: ["/images/teslong-borescope.svg"], asin: "B0F2H49C2D", specs: ["180 degree joystick", "5 ft semi-rigid gooseneck", "1.0MP, 1080p video", "8 LEDs, 3 brightness levels", "USB-C, iPhone 15+", "App needs no account"], badge: "best", label: "Best Articulating", pros: "The only camera here that can look back up a bore at a valve seat or a cylinder wall. Joystick sits under your thumb." },
       { name: "RIDGID 40043 Micro CA-25", price: "$128.99", rating: "4.6", reviews: "329", images: ["/images/ridgid-ca25.svg"], asin: "B008H1EAOQ", specs: ["Own hand-held screen", "720p video", "4 ft cable", "3/4 inch aluminum head", "4 adjustable LEDs", "4 AA batteries"], badge: "best", label: "Best Standalone Screen", pros: "No phone, no app, no charging cable. Bright even image and a 4.6 rating. Built for drains and wall cavities, not spark plug holes." }
     ]
+  },
+  "compression-test-kit": {
+    name: "Compression Testers",
+    short: "Compression",
+    desc: "A compression gauge only has to be consistent, not accurate. Compare your cylinders to each other, not to a number on a forum. Fit, seal, then compare.",
+    slug: "compression-test-kit",
+    products: [
+      { name: "OTC 5606 Compression Tester Kit", price: "$107.99", rating: "4.7", reviews: "926", images: ["/images/otc-5606.svg"], asin: "B000R5CPAQ", specs: ["2-1/2 inch gauge, zero adjust", "26 inch flex hose, quick coupler", "14mm and 18mm adapters", "Fits flat and tapered plug seats", "Nickel plated finish", "Storage case"], badge: "top", label: "Best Overall", pros: "The kit that lasts. Zero adjust screw, quick coupler, nickel plated adapters and a case that keeps them together." },
+      { name: "Mityvac MV5530 Engine Compression Test Kit", price: "$99.99", rating: "4.7", reviews: "785", images: ["/images/mityvac-mv5530.svg"], asin: "B0002WSC0G", specs: ["2-3/4 inch Bourdon tube gauge", "0-300 psi", "Manual pressure release", "Quick-disconnect coupler", "Car, marine and small engine adapters", "Schrader valve in the adapters"], badge: "best", label: "Best Shop Grade", pros: "The smoothest gauge of the five and a manual release valve. Built for a shop that uses it every weekend." },
+      { name: "BETOOLL HW0130 Compression Tester Kit", price: "$19.99", rating: "4.5", reviews: "8,818", images: ["/images/betooll-hw0130.svg"], asin: "B00SKSAB8U", specs: ["0-300 psi gauge", "17.7 inch hose", "10, 12, 14, 18mm adapters", "Two rubber cone ends", "Storage case", "8 pieces"], badge: "budget", label: "Best Budget", pros: "Twenty dollars and four thread sizes, including the 12mm Ford 3 valve and 10mm small engine plugs. Read highest in the test." },
+      { name: "Lisle 20250 Compression Tester", price: "$28.52", rating: "4.7", reviews: "183", images: ["/images/lisle-20250.svg"], asin: "B0009OMYH4", specs: ["0-300 psi and 0-2100 kPa", "14mm and 18mm threads", "Detachable hose with stop valve", "No case, no extras", "10mm and 12mm adapters sold separately", "Lisle, an Iowa tool maker since 1903"], badge: "value", label: "Best Simple", pros: "One gauge, one hose, nothing to lose. The tool a working mechanic throws in a drawer for twenty years." },
+      { name: "AZUNO Digital Compression Tester", price: "$27.99", rating: "4.4", reviews: "1,782", images: ["/images/azuno-digital.svg"], asin: "B098LNQXXC", specs: ["Digital gauge, 10 to 200 psi", "0.1 psi resolution", "Four adapters", "16 inch hose, quick coupler", "Side bleeder valve", "Backlit screen"], badge: "best", label: "Best Digital", pros: "A backlit digital readout takes the parallax out of reading a needle in an engine bay at dusk." }
+    ]
   }
 };
+
 
