@@ -1,13 +1,13 @@
 {
-  "cycle": 81,
-  "date": "2026-12-22",
-  "category_done": "multimeter (5 cards checked; 1 live price with asin_confirmed true under threshold, 1 promo with asin_confirmed false, 1 price-suppressed/not-in-stock, 2 dead ASINs failing all fetch routes; 0 edits)",
+  "cycle": 82,
+  "date": "2026-12-23",
+  "category_done": "battery-charger (5 cards checked; 4 live US prices asin_confirmed true all under 10%, 1 promo/unconfirmed hold; 0 edits)",
   "products_checked": [
-    "multimeter/Klein Tools MM400 (B018EXZO8M, stored $54.97): UNVERIFIED. Firecrawl mobile PDP returns no price and in_stock false; asin_confirmed true. Same MAP-suppression render since cycle 60. Retried once after 120s gap, identical. No edit.",
-    "multimeter/KAIWEETS HT118A (B07J83SMVZ, stored $42.99): UNVERIFIED, ASIN DEAD. Firecrawl failed, jina fallback failed; retried after 120s gap, failed again. No edit.",
-    "multimeter/Fluke 117 (B0006Z64Q0, stored $249.99): UNVERIFIED, ASIN DEAD. Firecrawl failed, jina fallback failed; retried after 120s gap, failed again. No edit.",
-    "multimeter/AstroAI AM33D (B01ISAMUA6, stored $14.39): live $14.99 via firecrawl buybox_json, asin_confirmed true (brand_lp), in stock, no promo. +4.17 percent, under threshold, no edit.",
-    "multimeter/Innova 3320 (B000EVYGZA, stored $35.38): live $25.99 via jina buybox_json, promo_price true, asin_confirmed false. -26.54 percent but invalid on both counts, HOLD. No edit."
+    "battery-charger/NOCO GENIUS5 (B07W8KJH44, stored $69.87): live $69.95 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. +0.11 percent, under threshold, no edit.",
+    "battery-charger/Schumacher SC1281 (B07BLLRM8R, stored $89.99): live $89.99 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. 0.00 percent, no edit.",
+    "battery-charger/Battery Tender Plus 021-0128 (B00068XCQU, stored $58.95): live $47.99 via jina buybox_json, -18.59 percent BUT promo_price true and asin_confirmed false on two passes. HOLD, no edit.",
+    "battery-charger/CTEK MXS 5.0 (B00CD44RQO, stored $95.99): live $103.99 via jina buybox_json, asin_confirmed true (final_url), in stock, no promo (Prime). +8.33 percent, under threshold, no edit.",
+    "battery-charger/NOCO GENIUS2 (B07W6B987F, stored $49.95): live $49.95 via jina buybox_json, asin_confirmed true (brand_lp), in stock, no promo. 0.00 percent, no edit."
   ],
   "edits": {},
   "issues": {
@@ -49,14 +49,17 @@
     "dewalt_dcf899b_unverified": "impact-wrench/DEWALT DCF899B B00WJA1J68: firecrawl mobile render is ship-blocked with no buybox and jina stays on the Continue-shopping wall for this ASIN. Stored $239.99 unverified; recheck next impact-wrench pass.",
     "impact_wrench_ratings_drift": "impact-wrench ratings stale vs live: Astro Nano 4.5 -> 4.6; prices under 10 percent, untouched. Dedicated ratings sweep still needed.",
     "impact_wrench_two_dead_asins": "impact-wrench has 2 of 5 cards with dead ASINs: Milwaukee B08P4NX77N and Ryobi B07Q3B6Q1F both fail all fetch routes. Needs re-ASIN pass (candidates cannot be sourced via /s?k=; needs manual browse).",
-    "next_up": "battery-charger (ASINs: B07W8KJH44 $69.87, B07BLLRM8R $89.99, B00068XCQU $58.95, B00CD44RQO $95.99, B07W6B987F $49.95)",
+    "next_up": "oil-filter-wrench (ASINs: B0BJK5FSNR $25.49, B0002SR562 $29.20, B0002SR4Q8 $12.99, B0002SR53A $13.49, B0002SR4MM $10.68)",
     "multimeter_klein_price_suppressed": "multimeter/Klein MM400 B018EXZO8M: firecrawl returns no price with in_stock false (MAP-suppressed buybox), asin_confirmed true, retried after 120s with the same render. Unresolved since cycle 60 (now cycle 81). Price untouched at $54.97; if still suppressed next multimeter pass, needs a re-ASIN/availability decision.",
     "innova_3320_promo_unconfirmed": "multimeter/Innova 3320 B000EVYGZA: jina render $25.99 vs stored $35.38 (-26.54 percent) but promo_price true and asin_confirmed false, so HOLD. Recheck next multimeter pass.",
-    "multimeter_ratings_drift": "multimeter ratings drift vs live: Klein MM400 4.6 -> 4.8, AstroAI AM33D 4.6 -> 4.5. Price-only scope, untouched; dedicated ratings sweep needed."
+    "multimeter_ratings_drift": "multimeter ratings drift vs live: Klein MM400 4.6 -> 4.8, AstroAI AM33D 4.6 -> 4.5. Price-only scope, untouched; dedicated ratings sweep needed.",
+    "battery_tender_0210128_promo_unconfirmed": "battery-charger/Battery Tender Plus 021-0128 B00068XCQU: live $47.99 vs stored $58.95 (-18.59 percent) but promo_price true and asin_confirmed false on two jina passes (cycle 82). HOLD; recheck next battery-charger pass after the deal ends and confirm ASIN.",
+    "battery_charger_ratings_drift": "battery-charger ratings stale vs live: NOCO GENIUS5 4.7 -> 4.6 (reviews 13,500 -> 21,646), Schumacher SC1281 4.6 -> 4.5 (9,800 -> 12,181), Battery Tender 4.8 -> 4.7, CTEK MXS 5.0 4.7 -> 4.4, NOCO GENIUS2 4.7 -> 4.6 (11,200 -> 19,262). Price-only scope, untouched; dedicated ratings sweep needed.",
+    "ctek_mxs5_price_climb": "battery-charger/CTEK MXS 5.0 B00CD44RQO: $103.99 vs stored $95.99 (+8.33 percent), under threshold so no edit; recheck next battery-charger pass (close to trigger)."
   },
   "schedule": {
-    "next_category_recommend": "battery-charger, then oil-filter-wrench, brake-caliper-tool, bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
-    "verified_this_cycle": "1 of 5 ASINs gave a usable live price with asin_confirmed true (AstroAI AM33D $14.99, +4.17 percent, under threshold). Innova 3320 price invalid (promo + asin_confirmed false). Klein MM400 price-suppressed, in_stock false. KAIWEETS and Fluke ASINs dead on both routes after a 120s retry. 0 edits; no build, no restart (data.mjs untouched).",
+    "next_category_recommend": "oil-filter-wrench, then brake-caliper-tool, bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
+    "verified_this_cycle": "4 of 5 ASINs gave usable live US prices with asin_confirmed true, all under 10 percent (GENIUS5 +0.11%, SC1281 0.00%, CTEK +8.33%, GENIUS2 0.00%). Battery Tender 021-0128 at $47.99 (-18.59%) is promo-priced and asin_confirmed false on two passes, HOLD. 0 edits; no build, no restart (data.mjs untouched).",
     "post_promo_audit": ""
   },
   "cycle_complete": true
