@@ -252,6 +252,13 @@ def main():
                 if "price" in jp:
                     p = jp
                     src_route = "jina"
+        if md and "price" in p and (p.get("delivery_non_us") or float(p["price"]) > 50000):
+            # 2026-12-25 B0122Q83T4: firecrawl non-US render emitted priceAmount
+            # 442472.09 (garbage) and the jina retry returned no price, so the
+            # bogus number survived as an EDIT candidate. Never trust money from
+            # a non-US render or a 6-figure buybox on these tools.
+            p.pop("price", None)
+            p["price_src"] = "dropped_untrusted"
         if not md:
             results[asin] = {"asin": asin, "error": "fetch failed on all retries"}
             print(f"{asin}  FETCH FAILED")
