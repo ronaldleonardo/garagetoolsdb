@@ -1,13 +1,13 @@
 {
-  "cycle": 83,
-  "date": "2026-12-24",
-  "category_done": "oil-filter-wrench (5 of 5 live US prices asin_confirmed true; all changes under 10 percent; 0 edits)",
+  "cycle": 84,
+  "date": "2026-12-25",
+  "category_done": "brake-caliper-tool (5 of 5 live US prices, asin_confirmed true; all changes under 10 percent; 0 edits)",
   "products_checked": [
-    "oil-filter-wrench/OMT 10-Piece Oil Filter Socket Set (B0BJK5FSNR, stored $25.49): live $26.98 via jina buybox_json, asin_confirmed true (brand_lp), in stock. +5.85 percent, under threshold, promo_price true flagged, no edit.",
-    "oil-filter-wrench/Lisle 50750 Oil Filter Pliers (B0002SR562, stored $29.20): live $29.20 via firecrawl buybox_json, asin_confirmed true (brand_lp), in stock. 0.00 percent, no edit (route flagged non-US delivery location but no ship block and price matches).",
-    "oil-filter-wrench/Lisle 63600 3/8 Drive (B0002SR4Q8, stored $12.99): live $12.99 via jina buybox_json (firecrawl failed), asin_confirmed true (brand_lp), in stock. 0.00 percent, no edit.",
-    "oil-filter-wrench/GEARWRENCH 3288D 3-Jaw (B0002SR53A, stored $13.49): live $13.49 via jina buybox_json (firecrawl failed), asin_confirmed true (brand_lp), in stock. 0.00 percent, no edit.",
-    "oil-filter-wrench/GEARWRENCH 3149 Strap Wrench (B0002SR4MM, stored $10.68): live $10.68 via firecrawl buybox_json, asin_confirmed true (brand_lp), in stock. 0.00 percent, no edit (route flagged non-US delivery location but no ship block and price matches)."
+    "brake-caliper-tool/Orion Motor Tech 24pc Caliper Tool Set (B01FW3U26G, stored $27.49): live $25.99 via jina buybox_json (-5.46 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit.",
+    "brake-caliper-tool/Lisle 29100 Quick Quad Pad Spreader (B005GLQCKA, stored $58.78): live $62.78 via jina buybox_json (+6.80 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit. Still just under threshold; reconsider if it moves again.",
+    "brake-caliper-tool/8MILELAKE 24pc Wind Back Kit (B0122Q83T4, stored $25.59): first firecrawl read was a non-US delivery-location render with a bogus $442,472.09 priceAmount (ignored); clean jina re-read give $23.99 (-6.25 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit.",
+    "brake-caliper-tool/Lisle 25750 Dual Piston Spreader (B0002SQUTU, stored $46.78): live $45.78 via jina buybox_json (-2.14 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit.",
+    "brake-caliper-tool/Lisle 28600 Disc Brake Piston Tool (B0002SQUFY, stored $14.05): live $14.05 via jina buybox_json (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit."
   ],
   "edits": {},
   "issues": {
@@ -41,7 +41,7 @@
     "motive_0108_not_in_stock": "brake-bleeder/Motive Products 0108 B000TK9FE8 not in stock plus non-US delivery location on cycle 72; recheck next brake-bleeder pass.",
     "cal_spec_asin_unconfirmed": "brake-bleeder/Cal-Spec Tools kit B0GGQH744M asin_confirmed false, untouched; needs confirming pass.",
     "mityvac_mv8000_promo_hold": "brake-bleeder/Mityvac MV8000 B00265M9SS $57.67 vs stored $64.35 (-10.38 percent) with promo frame, HOLD.",
-    "lisle_29100_watch": "brake-caliper-tool/Lisle 29100 B005GLQCKA $62.78 vs stored $58.78 (+6.81 percent), under threshold, recheck next brake-caliper pass.",
+    "lisle_29100_watch": "brake-caliper-tool/Lisle 29100 B005GLQCKA: $62.78 vs stored $58.78 (+6.81 percent) again, asin_confirmed true, in stock, no promo. Under threshold (cycle 83 and 84 both at +6.81). Recheck next brake-caliper pass; one more move up triggers the edit.",
     "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on next jump-starter pass.",
     "mastercool_71475_out_of_stock": "brake-line-flaring-tool/Mastercool 71475 B00063YR2I: 'Currently unavailable' on jina render (ASIN confirmed) and no price on Firecrawl. Recheck next brake-line pass; if still unbuyable, start re-ASIN decision.",
     "brake_line_ratings_drift": "brake-line-flaring-tool ratings slightly stale: OTC 781 -> 782, Titan 2,624 -> 2,627, Lisle 852 -> 854. Price-only scope, untouched.",
@@ -49,18 +49,20 @@
     "dewalt_dcf899b_unverified": "impact-wrench/DEWALT DCF899B B00WJA1J68: firecrawl mobile render is ship-blocked with no buybox and jina stays on the Continue-shopping wall for this ASIN. Stored $239.99 unverified; recheck next impact-wrench pass.",
     "impact_wrench_ratings_drift": "impact-wrench ratings stale vs live: Astro Nano 4.5 -> 4.6; prices under 10 percent, untouched. Dedicated ratings sweep still needed.",
     "impact_wrench_two_dead_asins": "impact-wrench has 2 of 5 cards with dead ASINs: Milwaukee B08P4NX77N and Ryobi B07Q3B6Q1F both fail all fetch routes. Needs re-ASIN pass (candidates cannot be sourced via /s?k=; needs manual browse).",
-    "next_up": "brake-caliper-tool (ASINs: B01FW3U26G $27.49, B005GLQCKA $58.78, B0122Q83T4 $25.59, B0002SQUTU $46.78, B0002SQUFY $14.05; note Lisle 29100 B005GLQCKA was +6.81 percent last brake-caliper pass, close to trigger)",
+    "next_up": "bolt-extractor-set (ASINs: B01KN9YVWA $36.99, B0002NYBH8 $73.96, B01GKEBG9I $21.56, B07PNS5ZYQ $164.99, B0D9S4DT1T $46.97; note ARES B01GKEBG9I was flagged not-in-stock on its last bolt-extractor pass)",
     "multimeter_klein_price_suppressed": "multimeter/Klein MM400 B018EXZO8M: firecrawl returns no price with in_stock false (MAP-suppressed buybox), asin_confirmed true, retried after 120s with the same render. Unresolved since cycle 60 (now cycle 81). Price untouched at $54.97; if still suppressed next multimeter pass, needs a re-ASIN/availability decision.",
     "innova_3320_promo_unconfirmed": "multimeter/Innova 3320 B000EVYGZA: jina render $25.99 vs stored $35.38 (-26.54 percent) but promo_price true and asin_confirmed false, so HOLD. Recheck next multimeter pass.",
     "multimeter_ratings_drift": "multimeter ratings drift vs live: Klein MM400 4.6 -> 4.8, AstroAI AM33D 4.6 -> 4.5. Price-only scope, untouched; dedicated ratings sweep needed.",
     "battery_tender_0210128_promo_unconfirmed": "battery-charger/Battery Tender Plus 021-0128 B00068XCQU: live $47.99 vs stored $58.95 (-18.59 percent) but promo_price true and asin_confirmed false on two jina passes (cycle 82). HOLD; recheck next battery-charger pass after the deal ends and confirm ASIN.",
     "battery_charger_ratings_drift": "battery-charger ratings stale vs live: NOCO GENIUS5 4.7 -> 4.6 (reviews 13,500 -> 21,646), Schumacher SC1281 4.6 -> 4.5 (9,800 -> 12,181), Battery Tender 4.8 -> 4.7, CTEK MXS 5.0 4.7 -> 4.4, NOCO GENIUS2 4.7 -> 4.6 (11,200 -> 19,262). Price-only scope, untouched; dedicated ratings sweep needed.",
     "ctek_mxs5_price_climb": "battery-charger/CTEK MXS 5.0 B00CD44RQO: $103.99 vs stored $95.99 (+8.33 percent), under threshold so no edit; recheck next battery-charger pass (close to trigger).",
-    "oil_filter_wrench_cycle83_notes": "oil-filter-wrench all 5 ASINs resolved live US prices with asin_confirmed true and ratings matched stored (no drift here). B0BJK5FSNR is +5.85 percent with promo_price true, under 10 percent so untouched; recheck next oil-filter pass. B0002SR562 and B0002SR4MM came back via firecrawl with a non-US delivery-location warning but no ship block and prices equal to stored. B0002SR4Q8 and B0002SR53A needed the jina fallback after firecrawl failed."
+    "oil_filter_wrench_cycle83_notes": "oil-filter-wrench all 5 ASINs resolved live US prices with asin_confirmed true and ratings matched stored (no drift here). B0BJK5FSNR is +5.85 percent with promo_price true, under 10 percent so untouched; recheck next oil-filter pass. B0002SR562 and B0002SR4MM came back via firecrawl with a non-US delivery-location warning but no ship block and prices equal to stored. B0002SR4Q8 and B0002SR53A needed the jina fallback after firecrawl failed.",
+    "caliper_b012_parser_artifact": "brake-caliper-tool/8MILELAKE B0122Q83T4: firecrawl non-US render returned a garbage priceAmount ($442,472.09) with delivery_non_us true; script's jina retry happened to return no price so the bogus value stayed as the result. Re-running price_fetch alone on the ASIN via jina gave the real $23.99. Rule: any delivery_non_us / 6-figure price must be re-fetched via jina before it is trusted, never edited.",
+    "caliper_ratings_drift": "brake-caliper-tool ratings drift: Lisle 29100 4.5 -> 4.4; 8MILELAKE reviews 14,971 -> 15,031. Price-only scope, untouched; dedicated ratings sweep needed."
   },
   "schedule": {
-    "next_category_recommend": "brake-caliper-tool, then bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
-    "verified_this_cycle": "5 of 5 ASINs gave live US prices with asin_confirmed true, all under 10 percent (OMT +5.85%, other 4 exactly 0.00%). 0 edits; no build, no restart (data.mjs untouched).",
+    "next_category_recommend": "bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
+    "verified_this_cycle": "5 of 5 ASINs resolved live US prices with asin_confirmed true; all changes under 10 percent (-5.46%, +6.80%, -6.25%, -2.14%, 0.00%). 0 edits; data.mjs untouched, no build, no restart.",
     "post_promo_audit": ""
   },
   "cycle_complete": true
