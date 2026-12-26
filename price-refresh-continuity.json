@@ -1,13 +1,13 @@
 {
-  "cycle": 84,
-  "date": "2026-12-25",
-  "category_done": "brake-caliper-tool (5 of 5 live US prices, asin_confirmed true; all changes under 10 percent; 0 edits)",
+  "cycle": 85,
+  "date": "2026-12-26",
+  "category_done": "bolt-extractor-set (5 of 5 live US prices via jina, asin_confirmed true; all changes under 10 percent so 0 edits; ARES 70016 still not in stock)",
   "products_checked": [
-    "brake-caliper-tool/Orion Motor Tech 24pc Caliper Tool Set (B01FW3U26G, stored $27.49): live $25.99 via jina buybox_json (-5.46 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit.",
-    "brake-caliper-tool/Lisle 29100 Quick Quad Pad Spreader (B005GLQCKA, stored $58.78): live $62.78 via jina buybox_json (+6.80 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit. Still just under threshold; reconsider if it moves again.",
-    "brake-caliper-tool/8MILELAKE 24pc Wind Back Kit (B0122Q83T4, stored $25.59): first firecrawl read was a non-US delivery-location render with a bogus $442,472.09 priceAmount (ignored); clean jina re-read give $23.99 (-6.25 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit.",
-    "brake-caliper-tool/Lisle 25750 Dual Piston Spreader (B0002SQUTU, stored $46.78): live $45.78 via jina buybox_json (-2.14 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit.",
-    "brake-caliper-tool/Lisle 28600 Disc Brake Piston Tool (B0002SQUFY, stored $14.05): live $14.05 via jina buybox_json (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit."
+    "bolt-extractor-set/NEIKO 04204A B01KN9YVWA (stored $36.99): live $40.19 via jina buybox_json (+8.65 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit. Close to threshold; recheck next bolt-extractor pass.",
+    "bolt-extractor-set/IRWIN Hanson 11119 B0002NYBH8 (stored $73.96): live $80.48 via jina buybox_json (+8.82 percent), asin_confirmed true (final_url), in stock, no promo, no edit. Close to threshold; recheck next pass.",
+    "bolt-extractor-set/ARES 70016 B01GKEBG9I (stored $21.56): live $21.56 via jina buybox_json (0.00 percent), asin_confirmed true (brand_lp), in_stock false (second consecutive bolt-extractor pass), no promo, no edit. Flagged for re-ASIN decision.",
+    "bolt-extractor-set/GEARWRENCH 84784 Bolt Biter B07PNS5ZYQ (stored $164.99): live $179.99 via jina buybox_json (+9.09 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit. Nearest to the 10 percent trigger; recheck next pass.",
+    "bolt-extractor-set/35-Pc Bolt Extractor Kit B0D9S4DT1T (stored $46.97): live $46.97 via jina buybox_json (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit."
   ],
   "edits": {},
   "issues": {
@@ -25,7 +25,6 @@
     "gudekeen_asin_unconfirmed": "tap-and-die-set/GudeKeen 40-Piece B0G3XFM47R: asin_confirmed false, untouched; needs confirming pass.",
     "astroai_promo_hold": "tire-inflator/AstroAI AIRUN H B07QR4Q42L at $27.19 vs stored $31.99 with Typical price promo frame, HOLD.",
     "fanttik_promo": "tire-inflator/Fanttik X10 Pro B0G13YS92Q at $49.99 vs stored $53.99 (-7.41 percent), promo, no edit.",
-    "ares_70016_stock_flag": "bolt-extractor-set/ARES 70016 B01GKEBG9I not in stock on last pass; recheck next bolt-extractor pass, if still unavailable start re-ASIN search.",
     "wera_price_suppressed": "screwdriver-set/Wera B007BZ2AQY buybox price suppressed (MAP block) and Firecrawl Singapore-delivery render; recheck next screwdriver pass.",
     "car_ramps_category_badly_degraded": "3 of 5 car-ramp cards cannot be bought at Amazon: RhinoGear 11909 B0117EETEK and Black Widow PSR295 B01N308YYO currently unavailable, FloTool MAX 11912 B0117EESNC 404-dead. Needs re-ASIN pass.",
     "race_ramps_low_confidence": "car-ramps/Race Ramps RR-56 B003WSZH9G needs recheck next car-ramps pass (asin_confirmed false last time).",
@@ -49,7 +48,7 @@
     "dewalt_dcf899b_unverified": "impact-wrench/DEWALT DCF899B B00WJA1J68: firecrawl mobile render is ship-blocked with no buybox and jina stays on the Continue-shopping wall for this ASIN. Stored $239.99 unverified; recheck next impact-wrench pass.",
     "impact_wrench_ratings_drift": "impact-wrench ratings stale vs live: Astro Nano 4.5 -> 4.6; prices under 10 percent, untouched. Dedicated ratings sweep still needed.",
     "impact_wrench_two_dead_asins": "impact-wrench has 2 of 5 cards with dead ASINs: Milwaukee B08P4NX77N and Ryobi B07Q3B6Q1F both fail all fetch routes. Needs re-ASIN pass (candidates cannot be sourced via /s?k=; needs manual browse).",
-    "next_up": "bolt-extractor-set (ASINs: B01KN9YVWA $36.99, B0002NYBH8 $73.96, B01GKEBG9I $21.56, B07PNS5ZYQ $164.99, B0D9S4DT1T $46.97; note ARES B01GKEBG9I was flagged not-in-stock on its last bolt-extractor pass)",
+    "next_up": "screwdriver-set (ASINs: B07ZJ1KMW2 $71.40, B0B39PHCVZ $24.98, B000ABADXI $64.99, B007BZ2AQY $80.51, B001ATOSNK $138.98; note Wera B007BZ2AQY MAP-suppressed buybox last screwdriver pass)",
     "multimeter_klein_price_suppressed": "multimeter/Klein MM400 B018EXZO8M: firecrawl returns no price with in_stock false (MAP-suppressed buybox), asin_confirmed true, retried after 120s with the same render. Unresolved since cycle 60 (now cycle 81). Price untouched at $54.97; if still suppressed next multimeter pass, needs a re-ASIN/availability decision.",
     "innova_3320_promo_unconfirmed": "multimeter/Innova 3320 B000EVYGZA: jina render $25.99 vs stored $35.38 (-26.54 percent) but promo_price true and asin_confirmed false, so HOLD. Recheck next multimeter pass.",
     "multimeter_ratings_drift": "multimeter ratings drift vs live: Klein MM400 4.6 -> 4.8, AstroAI AM33D 4.6 -> 4.5. Price-only scope, untouched; dedicated ratings sweep needed.",
@@ -58,11 +57,13 @@
     "ctek_mxs5_price_climb": "battery-charger/CTEK MXS 5.0 B00CD44RQO: $103.99 vs stored $95.99 (+8.33 percent), under threshold so no edit; recheck next battery-charger pass (close to trigger).",
     "oil_filter_wrench_cycle83_notes": "oil-filter-wrench all 5 ASINs resolved live US prices with asin_confirmed true and ratings matched stored (no drift here). B0BJK5FSNR is +5.85 percent with promo_price true, under 10 percent so untouched; recheck next oil-filter pass. B0002SR562 and B0002SR4MM came back via firecrawl with a non-US delivery-location warning but no ship block and prices equal to stored. B0002SR4Q8 and B0002SR53A needed the jina fallback after firecrawl failed.",
     "caliper_b012_parser_artifact": "brake-caliper-tool/8MILELAKE B0122Q83T4: firecrawl non-US render returned a garbage priceAmount ($442,472.09) with delivery_non_us true; script's jina retry happened to return no price so the bogus value stayed as the result. Re-running price_fetch alone on the ASIN via jina gave the real $23.99. Rule: any delivery_non_us / 6-figure price must be re-fetched via jina before it is trusted, never edited.",
-    "caliper_ratings_drift": "brake-caliper-tool ratings drift: Lisle 29100 4.5 -> 4.4; 8MILELAKE reviews 14,971 -> 15,031. Price-only scope, untouched; dedicated ratings sweep needed."
+    "caliper_ratings_drift": "brake-caliper-tool ratings drift: Lisle 29100 4.5 -> 4.4; 8MILELAKE reviews 14,971 -> 15,031. Price-only scope, untouched; dedicated ratings sweep needed.",
+    "ares_70016_reasin_due": "bolt-extractor-set/ARES 70016 B01GKEBG9I: second consecutive bolt-extractor pass with in_stock false (cycle 85 live $21.56 asin_confirmed true), so re-ASIN/availability decision is due. No replacement sourced (search routes blocked); needs manual browse or known-good ASIN.",
+    "bolt_extractor_cycle85_notes": "bolt-extractor-set all 5 resolved via jina fallback (firecrawl gave no usable buybox); ratings matched stored. Three near-threshold: NEIKO B01KN9YVWA +8.65, IRWIN B0002NYBH8 +8.82, GEARWRENCH B07PNS5ZYQ +9.09; under 10 percent so untouched, recheck next bolt-extractor pass. ARES B01GKEBG9I not in stock (price unchanged). B0D9S4DT1T unchanged."
   },
   "schedule": {
-    "next_category_recommend": "bolt-extractor-set, screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
-    "verified_this_cycle": "5 of 5 ASINs resolved live US prices with asin_confirmed true; all changes under 10 percent (-5.46%, +6.80%, -6.25%, -2.14%, 0.00%). 0 edits; data.mjs untouched, no build, no restart.",
+    "next_category_recommend": "screwdriver-set, impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
+    "verified_this_cycle": "5 of 5 ASINs resolved live US prices via jina with asin_confirmed true; all changes under 10 percent (+8.65%, +8.82%, 0.00% not-in-stock, +9.09%, 0.00%). 0 edits; data.mjs untouched, no build, no restart.",
     "post_promo_audit": ""
   },
   "cycle_complete": true
