@@ -70,7 +70,7 @@ export const tools = {
   "floor-jack": {
     name: "Floor Jacks",
     short: "Jacks",
-    desc: "Lift your car safely for oil changes, brake jobs, and undercarriage work. From compact to heavy-duty.",
+    desc: "A $165.99 SATA 3-ton against an $84.99 AV Steel. Which floor jack slides under a low car without scraping, and the one thing to check before you crawl under.",
     slug: "floor-jack",
     products: [
       {
@@ -138,7 +138,7 @@ export const tools = {
   "socket-set": {
     name: "Socket Sets",
     short: "Sockets",
-    desc: "The foundation of any toolbox. From basic kits to master mechanic sets.",
+    desc: "A $115.58 GEARWRENCH 110PC set against a $54.00 TEKTON rail. Why a set with no skipped sizes beats a 192-piece kit, and which drive size you really need.",
     slug: "socket-set",
     products: [
       {
@@ -206,7 +206,7 @@ export const tools = {
   "torque-wrench": {
     name: "Torque Wrenches",
     short: "Torque",
-    desc: "Precision tightening that matters. From beam-style classics to digital wrenches for critical fasteners.",
+    desc: "Five 1/2-inch torque wrenches from $19.99 to $156.12, ranked by what they hold. The $54.99 TEKTON clicks accurate at 80 ft-lb. Picks for lugs vs engine bolts.",
     slug: "torque-wrench",
     products: [
       {
@@ -274,7 +274,7 @@ export const tools = {
   "jump-starter": {
     name: "Jump Starters",
     short: "Jumpers",
-    desc: "Portable power for dead batteries. Compact lithium units that start cars, trucks, and charge your devices.",
+    desc: "NOCO Boost Plus at $99.95 against a $75.96 GOOLOO. Real cranking amps, the 6L engine limit, and why the cheapest pack will not start a cold diesel in winter.",
     slug: "jump-starter",
     products: [
       {
@@ -342,7 +342,7 @@ export const tools = {
   "impact-wrench": {
     name: "Impact Wrenches",
     short: "Wrenches",
-    desc: "Remove stubborn bolts and lug nuts with ease. From cordless to pneumatic.",
+    desc: "Milwaukee M18 at $277.89 against a $99.00 Ryobi and three others. Which 1/2-inch impact actually breaks a rusted lug nut, and which is overkill for your car.",
     slug: "impact-wrench",
     products: [
       { name: "Milwaukee M18 1/2-inch", price: "$277.89", rating: "4.7", reviews: "6,800", images: ["/images/milwaukee-impact.jpg"], asin: "B08P4NX77N", specs: ["1/2-inch drive", "1400 ft-lbs breakaway", "Brushless", "Friction ring anvil", "LED light", "6.4 lb"], badge: "top", label: "Best Overall", pros: "The standard for cordless impacts. Handles any bolt on any car." },
@@ -355,7 +355,7 @@ export const tools = {
   "ratchet-set": {
     name: "Ratchet Sets",
     short: "Ratchets",
-    desc: "The tool you reach for most. From compact 1/4 drive to heavy-duty 1/2 inch.",
+    desc: "TEKTON flex head at $41.27, Snap-on at $149.00, Pittsburgh at $12.99. The 3/8-inch ratchet you will actually reach for, and when the cheap one is fine.",
     slug: "ratchet-set",
     products: [
       { name: "TEKTON 3/8-inch Flex Head", price: "$41.27", rating: "4.6", reviews: "9,500", images: ["/images/tekton-ratchet.jpg"], asin: "B07J2NHZLH", specs: ["3/8-inch drive", "Flex head", "90 tooth", "Cr-V steel", "Quick release"], badge: "top", label: "Best Overall", pros: "Flex head at a price that beats everyone." },
@@ -369,7 +369,7 @@ export const tools = {
   "breaker-bar": {
     name: "Breaker Bars",
     short: "Bars",
-    desc: "The bar you grab when a bolt will not move. Longer handle, solid steel, no moving parts. The tool you grab when a ratchet won't budge it.",
+    desc: "TEKTON 24-inch at $55.00 against a $39.99 GEARWRENCH. The bar for the bolt your ratchet will not move. 1/2 and 3/4-inch drive picks from $18.99 to $89.99.",
     slug: "breaker-bar",
     products: [
       { name: "TEKTON 1/2-inch Breaker Bar", price: "$55.00", rating: "4.7", reviews: "7,300", images: ["/images/tekton-breaker.jpg"], asin: "B07GH97P36", specs: ["1/2-inch drive", "24-inch length", "Cr-V steel", "Knurled grip", "Hole for a cheater bar"], badge: "top", label: "Best Overall", pros: "Best balance of length, strength, and price for home mechanics." },
@@ -408,7 +408,7 @@ export const tools = {
   "work-light": {
     name: "Work Lights",
     short: "Lights",
-    desc: "See what you are working on. From USB rechargeable under-hood bars to floodlights that light the whole garage. Brightness is only half the story.",
+    desc: "A $144.97 Milwaukee flood against a $30.58 USB bar that sticks to the hood. Which work light stays where you put it, and why lumen counts lie about coverage.",
     slug: "work-light",
     products: [
       { name: "Milwaukee M18 ROVER Compact Flood", price: "$144.97", rating: "4.7", reviews: "2,100", images: ["/images/milwaukee-rover-light.svg"], asin: "B08YS6CXG6", specs: ["4000 max lumens", "3 brightness modes", "Corded or battery", "0-120 deg tilt", "Stable wide base"], badge: "top", label: "Best Overall", pros: "The best balance of power, position range, and build for anyone already on M18 batteries." },
