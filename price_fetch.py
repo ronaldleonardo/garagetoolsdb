@@ -108,17 +108,35 @@ def parse(md, asin):
         if bb:
             break
     if bb:
-        win = md[bb.start():bb.start() + 700]
-        m2 = re.search(r'\\*"priceAmount\\*":\s*([\d.]+)', win) or \
-             re.search(r'"priceAmount":\s*([\d.]+)', win)
-        m3 = re.search(r'\\*"displayPrice\\*":\s*\\*"\$([\d,]+\.\d\d)', win) or \
-             re.search(r'"displayPrice":\s*"\$([\d,]+\.\d\d)"', win)
-        if m2:
-            out["price"] = float(m2.group(1))
+        win = md[bb.start():bb.start() + 3000]
+        # The blob can be an ARRAY of buying options (verified 2026-12-26 TH
+        # XS1500 Pro: [{PRIME_SAVINGS_UPSELL $89.99}, {NEW $99.99}]). Always
+        # prefer the NEW entry; the first priceAmount is often the Prime-only
+        # upsell price. Older single-object blobs have no buyingOptionType and
+        # fall through to the first priceAmount as before.
+        entries = []
+        for e in re.findall(r'\{[^{}]*\}', win):
+            e2 = e.replace('\\"', '"')
+            pa = re.search(r'"priceAmount"\s*:\s*([\d.]+)', e2)
+            bt = re.search(r'"buyingOptionType"\s*:\s*"([A-Z_]+)', e2)
+            if pa:
+                entries.append((bt.group(1) if bt else None, float(pa.group(1))))
+        chosen = next((pr for bt, pr in entries if bt == "NEW"), None)
+        if chosen is not None:
+            out["price"] = chosen
             out["price_src"] = "buybox_json"
-        elif m3:
-            out["price"] = float(m3.group(1).replace(",", ""))
-            out["price_src"] = "buybox_json"
+            out["buybox_option"] = "NEW"
+        else:
+            m2 = re.search(r'\\*"priceAmount\\*":\s*([\d.]+)', win) or \
+                 re.search(r'"priceAmount":\s*([\d.]+)', win)
+            m3 = re.search(r'\\*"displayPrice\\*":\s*\\*"\$([\d,]+\.\d\d)', win) or \
+                 re.search(r'"displayPrice":\s*"\$([\d,]+\.\d\d)"', win)
+            if m2:
+                out["price"] = float(m2.group(1))
+                out["price_src"] = "buybox_json"
+            elif m3:
+                out["price"] = float(m3.group(1).replace(",", ""))
+                out["price_src"] = "buybox_json"
     if "price" not in out:
         # 2. fallback: "X with N percent savings" - lowest confidence, flag it
         m = re.search(r'\$([\d,]+\.\d\d) with \d+ percent savings', md)
