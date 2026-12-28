@@ -2,7 +2,7 @@ export const tools = {
   "obd2-scanner": {
     name: "OBD2 Scanners",
     short: "Scanners",
-    desc: "Diagnose engine codes, read live data, and reset check engine lights. From basic code readers to professional bi-directional tools.",
+    desc: "Diagnose engine codes, read live data, and reset check engine lights. From basic code readers to professional bi-directional tools. Most only read engine codes.",
     slug: "obd2-scanner",
     products: [
       {
@@ -382,7 +382,7 @@ export const tools = {
   "jack-stand": {
     name: "Jack Stands",
     short: "Stands",
-    desc: "Hold your car up safely while you work underneath. From budget ratcheting pairs to pro pin-style stands for trucks and SUVs.",
+    desc: "Hold your car up safely while you work underneath. From budget ratcheting pairs to pro pin-style stands for trucks and SUVs. Check the weight rating and pin.",
     slug: "jack-stand",
     products: [
       { name: "Daytona 3 Ton Pair", price: "$59.99", rating: "4.7", reviews: "2,300", images: ["/images/daytona-stand.svg"], asin: "", specs: ["3 ton each", "Pin + ratchet double lock", "11-16.75 inch range", "Wide steel base", "ASME PASE certified"], badge: "top", label: "Best Overall", pros: "Double-locking design with a safety pin. Harbor Freight brand (no Amazon ASIN), price estimated." },
@@ -395,7 +395,7 @@ export const tools = {
   "car-ramps": {
     name: "Car Ramps",
     short: "Ramps",
-    desc: "Drive up, get under, change the oil. No pump, no stands, no deflate. A stable set of plastic or foam ramps beats a jack for most under-car jobs.",
+    desc: "Drive up, get under, change the oil. No pump, no stands, no deflate. A stable set of plastic or foam ramps beats a jack for most under-car jobs. Watch the lip.",
     slug: "car-ramps",
     products: [
       { name: "RhinoGear RhinoRamps 11909", price: "$64.99", rating: "4.7", reviews: "9,800", images: ["/images/rhinoramps-11909.svg"], asin: "B0117EETEK", specs: ["12,000 lb GVW pair", "Resin plastic", "17 degree incline", "Rubber front grip", "Nest for storage"], badge: "top", label: "Best Overall", pros: "The default I send everyone to. Cheap, light, stable, and swallows a sedan to a half-ton truck." },
@@ -434,7 +434,7 @@ export const tools = {
   "multimeter": {
     name: "Multimeters",
     short: "Meters",
-    desc: "Find the short, the draw, and the dead battery. From a $16 auto-ranging meter that does the job to a True RMS meter for electronics work.",
+    desc: "Find the short, the draw, and the dead battery. From a $16 auto-ranging meter that does the job to a True RMS meter for electronics work. True RMS costs more.",
     slug: "multimeter",
     products: [
       { name: "Klein Tools MM400", price: "$54.97", rating: "4.6", reviews: "4,100", images: ["/images/klein-mm400.svg"], asin: "B018EXZO8M", specs: ["Auto-ranging", "600V AC/DC", "Capacitance & freq", "Diode & continuity", "Temperature probe", "CAT III 600V"], badge: "top", label: "Best Overall", pros: "The meter I reach for. Auto-ranging, rugged, trusted by electricians." },
@@ -447,7 +447,7 @@ export const tools = {
   "battery-charger": {
     name: "Battery Chargers",
     short: "Chargers",
-    desc: "Charge a dead battery and keep a car alive through winter. From $30 smart maintainers that float a battery for months to 100A engine-start units.",
+    desc: "Charge a dead battery and keep a car alive through winter. From $30 smart maintainers that float a battery for months to 100A engine-start units. Amps matter.",
     slug: "battery-charger",
     products: [
       { name: "NOCO GENIUS5", price: "$69.87", rating: "4.7", reviews: "13,500", images: ["/images/noco-genius5.svg"], asin: "B07W8KJH44", specs: ["5A charge", "6V & 12V", "Auto maintain", "Desulfation", "Temperature comp", "LiFePO4 support"], badge: "top", label: "Best Overall", pros: "The smart charger I plug in and forget. 5A, auto voltage, handles lead-acid and lithium." },
@@ -473,7 +473,7 @@ export const tools = {
   "brake-caliper-tool": {
     name: "Brake Caliper Tools",
     short: "Calipers",
-    desc: "Get a brake caliper piston back so new pads fit. Floating front calipers push straight in, rear calipers with a parking brake inside need to rotate.",
+    desc: "Get a brake caliper piston back so new pads fit. Floating front calipers push straight in, rear calipers with a parking brake inside need to rotate. Turn slow.",
     slug: "brake-caliper-tool",
     products: [
       { name: "Orion Motor Tech 24pc Caliper Tool Set", price: "$27.49", rating: "4.7", reviews: "21,137", images: ["/images/omt-caliper-24pc.svg"], asin: "B01FW3U26G", specs: ["24 pieces", "Push and wind back", "Reversible thrust bolts", "17 disc adapters", "Calipers hangers included"], badge: "top", label: "Best Overall", pros: "The cheap kit that pushes AND rotates the piston. Handles sliding front calipers and rear park-brake calipers out of one case." },
@@ -512,7 +512,7 @@ export const tools = {
   "impact-socket-set": {
     name: "Impact Socket Sets",
     short: "Impact Sockets",
-    desc: "A chrome hand socket is not built to be hit. Impact sockets are thicker walled and cut 6-point so the load lands on the flats, not on the corners.",
+    desc: "A chrome hand socket is not built to be hit. Impact sockets are thicker walled and cut 6-point so the load lands on the flats, not on the corners. Cr-Mo only.",
     slug: "impact-socket-set",
     products: [
       { name: "Sunex 2645 26-Piece Metric Set", price: "$116.99", rating: "4.8", reviews: "1,469", images: ["/images/sunex-2645-impact.svg"], asin: "B002MW9UW8", specs: ["1/2 inch drive", "26-piece metric", "10mm to 36mm", "Cr-Mo alloy steel", "Radius corner design", "Heavy duty case"], badge: "top", label: "Best Overall", pros: "Ten to 36mm in one case, which covers everything from a brake caliper bolt to a 36mm axle nut, in the tough Cr-Mo steel the job actually needs." },
@@ -564,7 +564,7 @@ export const tools = {
   "tap-and-die-set": {
     name: "Tap and Die Sets",
     short: "T&D Sets",
-    desc: "A tap cuts threads inside a hole. A die cuts threads on a rod. Buy the wrong set and the tap snaps off in the hole, which is a bolt you cannot grab.",
+    desc: "A tap cuts threads inside a hole. A die cuts threads on a rod. Buy the wrong set and the tap snaps off in the hole, which is a bolt you cannot grab. Buy HSS.",
     slug: "tap-and-die-set",
     products: [
       { name: "GEARWRENCH 3887 77-Piece Ratcheting Tap and Die Set", price: "$169.00", rating: "4.7", reviews: "2,287", images: ["/images/gearwrench-3887.svg"], asin: "B000HBDW48", specs: ["77 pieces", "SAE + metric", "Ratcheting T-handle", "Sizes to 1/2 in and M12", "Taps, dies, adapters", "Blow-molded case"], badge: "top", label: "Best Overall", pros: "The ratcheting handle is the whole reason it costs more. You thread in a quarter turn, reset the handle, and go again without taking the tap out of the hole. SAE and metric in one case, with the adapters that let the ratchet reach a bolt hole in a tight bay." },
@@ -616,7 +616,7 @@ export const tools = {
   "hex-key-set": {
     name: "Hex Keys",
     short: "Hex Keys",
-    desc: "A hex key fails for one of two reasons: the ball end was used to break a tight bolt loose, or the key was one size off. Break with the square end.",
+    desc: "A hex key fails for one of two reasons: the ball end was used to break a tight bolt loose, or the key was one size off. Break with the square end. Not the ball.",
     slug: "hex-key-set",
     products: [
       { name: "Bondhus 20199 Balldriver L-Wrench Double Pack", price: "$26.18", rating: "4.9", reviews: "4,891", images: ["/images/bondhus-20199.svg"], asin: "B00012Y38W", specs: ["Metric 1.5 to 10mm", "SAE 0.050 to 3/8 in", "Ball end long arm", "Plain end short arm", "Protanium steel", "Made in USA"], badge: "top", label: "Best Overall", pros: "Metric and SAE in one purchase, both with the ball on the long arm and a plain end on the short arm. Made in the USA and the set I keep going back to." },
@@ -629,7 +629,7 @@ export const tools = {
   "tire-plug-kit": {
     name: "Tire Plug Kits",
     short: "Plug Kits",
-    desc: "A plug is a plug, not a patch. Ream the hole, seat the string, leave a tail, and get it patched from the inside when you can.",
+    desc: "A plug is a plug, not a patch. Ream the hole, seat the string, leave a tail, and get it patched from the inside when you can. A plug buys about a week.",
     slug: "tire-plug-kit",
     products: [
       { name: "Boulder Tools Heavy Duty Tire Repair Kit", price: "$29.99", rating: "4.7", reviews: "6,989", images: ["/images/boulder-tools-tire-kit.svg"], asin: "B01E635PGA", specs: ["30 rope plugs", "T-handle reamer and plugger", "Rubber cement", "Pencil tire gauge", "Hard storage case", "Cars, trucks, ATVs, RVs"], badge: "top", label: "Best Overall", pros: "Everything a roadside plug needs in one hard case, including a reamer with real teeth and strings long enough to fold inside a deep tread." },
@@ -642,7 +642,7 @@ export const tools = {
   "strut-compressor": {
     name: "Strut Compressors",
     short: "Struts",
-    desc: "A spring compressor holds a loaded coil, not a spring. Seat both hooks on the full wire, keep them opposite, and stop when the top mount lifts.",
+    desc: "A spring compressor holds a loaded coil, not a spring. Seat both hooks on the full wire, keep them opposite, and stop when the top mount lifts. Count the turns.",
     slug: "strut-compressor",
     products: [
       { name: "OEMTOOLS 25550 MacPherson 10.75 Inch", price: "$34.99", rating: "4.6", reviews: "963", images: ["/images/oemtools-25550.svg"], asin: "B000CMDPLM", specs: ["10.75 inch opening", "Forged hooks", "Hardened center screw", "Heat-treated forcing screw", "Built-in detent pins", "Safety latches"], badge: "top", label: "Best Overall", pros: "Forged hooks and a hardened screw with the best rating record here. The pair that fits most driveway springs and forgives a careful hand." },
@@ -655,7 +655,7 @@ export const tools = {
   "hose-clamp-pliers": {
     name: "Hose Clamp Pliers",
     short: "Clamp Pliers",
-    desc: "A hose clamp plier has one job: hold the clamp open so both hands can work the hose. Buy for the lock first, reach second, jaw shape third.",
+    desc: "A hose clamp plier has one job: hold the clamp open so both hands can work the hose. Buy for the lock first, reach second, jaw shape third. Get the reach right.",
     slug: "hose-clamp-pliers",
     products: [
       { name: "Astro Pneumatic 9409A Hose Clamp Pliers", price: "$34.99", rating: "4.5", reviews: "2,391", images: ["/images/astro-9409a.svg"], asin: "B003D3N7YW", specs: ["Cable type, 2 ft reach", "11/16 to 2-1/2 inch range", "Double gear lock lever", "Adjustable cable", "11.2 ounces", "Jaws hold the clamp open"], badge: "top", label: "Best Overall", pros: "Two feet of cable to reach behind the engine, plus a ratchet lock that keeps the clamp open while both hands work the hose." },
