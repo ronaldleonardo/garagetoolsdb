@@ -1,26 +1,20 @@
 {
-  "cycle": 86,
-  "date": "2026-12-27",
-  "category_done": "screwdriver-set (5 of 5 live US prices via jina, asin_confirmed true; 2 edits over 10 percent: Vessel $71.40 -> $79.38 and Wera $80.51 -> $100.62; build + restart done)",
+  "cycle": 87,
+  "date": "2026-12-28",
+  "category_done": "impact-socket-set (5 of 5 live prices on jina; asin_confirmed true on 4 of 5; 1 edit over 10 percent: CASOMAN 70-Piece $122.37 -> $135.97; build + restart done)",
   "products_checked": [
-    "screwdriver-set/Vessel Megadora JAWSFIT 8-Piece B07ZJ1KMW2 (stored $71.40): live $79.38 via jina buybox_json NEW (+11.18 percent), asin_confirmed true (brand_lp), in stock, no promo. EDIT applied; confirmed stable on a second independent jina fetch.",
-    "screwdriver-set/CRAFTSMAN CMHT65075N 8-Piece B0B39PHCVZ (stored $24.98): live $23.59 via jina buybox_json NEW (-5.56 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit.",
-    "screwdriver-set/Klein Tools 85078 8-Piece B000ABADXI (stored $64.99): live $64.99 via jina buybox_json NEW (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit.",
-    "screwdriver-set/Wera Kraftform Lasertip 14-Piece B007BZ2AQY (stored $80.51): live $100.62 via jina buybox_json NEW (+24.98 percent), asin_confirmed true (brand_lp), in stock, no promo. EDIT applied; buybox no longer MAP-suppressed (last screwdriver pass it was) and re-fetched twice at $100.62.",
-    "screwdriver-set/Wiha 53398 MicroFinish 8-Piece B001ATOSNK (stored $138.98): live $138.98 via jina buybox_json NEW (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit."
+    "impact-socket-set/Sunex 2645 26-Piece B002MW9UW8 (stored $116.99): live $113.48 via jina buybox_json NEW (-3.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit.",
+    "impact-socket-set/CASOMAN 14-Piece 1/2 In Shallow B091KXVFVC (stored $19.97): live $19.97 via jina buybox_json NEW (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit.",
+    "impact-socket-set/CASOMAN 70-Piece Master B093BJGT13 (stored $122.37): live $135.97 via jina buybox_json NEW (+11.11 percent), asin_confirmed true (brand_lp), in stock, no promo. EDIT applied.",
+    "impact-socket-set/Sunex 2646 26-Piece Deep B002MW2CGO (stored $179.72): live $179.73 via jina buybox_json NEW (+0.01 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit.",
+    "impact-socket-set/MIXPOWER 49-Piece 3/8 In Deep B08JTS9RRJ (stored $39.97): firecrawl failed, jina returned $35.97 (-10.01 percent) but asin_confirmed false on two separate fetches; rating/reviews also came back 4.8/185 vs stored 4.7/1,342 so the page likely resolved off the ASIN. Treated as invalid, NO edit."
   ],
   "edits": {
-    "B07ZJ1KMW2": {
-      "name": "Vessel Megadora JAWSFIT 8-Piece Set",
-      "old": "$71.40",
-      "new": "$79.38",
-      "pct": 11.18
-    },
-    "B007BZ2AQY": {
-      "name": "Wera Kraftform Lasertip 14-Piece Set",
-      "old": "$80.51",
-      "new": "$100.62",
-      "pct": 24.98
+    "B093BJGT13": {
+      "name": "CASOMAN 70-Piece Master Set",
+      "old": "$122.37",
+      "new": "$135.97",
+      "pct": 11.11
     }
   },
   "issues": {
@@ -60,7 +54,6 @@
     "dewalt_dcf899b_unverified": "impact-wrench/DEWALT DCF899B B00WJA1J68: firecrawl mobile render is ship-blocked with no buybox and jina stays on the Continue-shopping wall for this ASIN. Stored $239.99 unverified; recheck next impact-wrench pass.",
     "impact_wrench_ratings_drift": "impact-wrench ratings stale vs live: Astro Nano 4.5 -> 4.6; prices under 10 percent, untouched. Dedicated ratings sweep still needed.",
     "impact_wrench_two_dead_asins": "impact-wrench has 2 of 5 cards with dead ASINs: Milwaukee B08P4NX77N and Ryobi B07Q3B6Q1F both fail all fetch routes. Needs re-ASIN pass (candidates cannot be sourced via /s?k=; needs manual browse).",
-    "next_up": "impact-socket-set (ASINs: B002MW9UW8 $116.99 Sunex 2645, B091KXVFVC $19.97 CASOMAN 14-pc, B093BJGT13 $122.37 CASOMAN 70-pc, B002MW2CGO $179.72 Sunex 2646, B08JTS9RRJ $39.97 MIXPOWER 49-pc)",
     "multimeter_klein_price_suppressed": "multimeter/Klein MM400 B018EXZO8M: firecrawl returns no price with in_stock false (MAP-suppressed buybox), asin_confirmed true, retried after 120s with the same render. Unresolved since cycle 60 (now cycle 81). Price untouched at $54.97; if still suppressed next multimeter pass, needs a re-ASIN/availability decision.",
     "innova_3320_promo_unconfirmed": "multimeter/Innova 3320 B000EVYGZA: jina render $25.99 vs stored $35.38 (-26.54 percent) but promo_price true and asin_confirmed false, so HOLD. Recheck next multimeter pass.",
     "multimeter_ratings_drift": "multimeter ratings drift vs live: Klein MM400 4.6 -> 4.8, AstroAI AM33D 4.6 -> 4.5. Price-only scope, untouched; dedicated ratings sweep needed.",
@@ -72,11 +65,13 @@
     "caliper_ratings_drift": "brake-caliper-tool ratings drift: Lisle 29100 4.5 -> 4.4; 8MILELAKE reviews 14,971 -> 15,031. Price-only scope, untouched; dedicated ratings sweep needed.",
     "ares_70016_reasin_due": "bolt-extractor-set/ARES 70016 B01GKEBG9I: second consecutive bolt-extractor pass with in_stock false (cycle 85 live $21.56 asin_confirmed true), so re-ASIN/availability decision is due. No replacement sourced (search routes blocked); needs manual browse or known-good ASIN.",
     "bolt_extractor_cycle85_notes": "bolt-extractor-set all 5 resolved via jina fallback (firecrawl gave no usable buybox); ratings matched stored. Three near-threshold: NEIKO B01KN9YVWA +8.65, IRWIN B0002NYBH8 +8.82, GEARWRENCH B07PNS5ZYQ +9.09; under 10 percent so untouched, recheck next bolt-extractor pass. ARES B01GKEBG9I not in stock (price unchanged). B0D9S4DT1T unchanged.",
-    "screwdriver_cycle86_notes": "screwdriver-set all 5 resolved live US prices via jina (firecrawl degraded), asin_confirmed true, all in stock, no promos. Wera B007BZ2AQY buybox resolved this pass after being MAP-suppressed on the previous screwdriver pass; +24.98 percent edit applied. Ratings matched stored (Vessel 4.8, CRAFTSMAN 4.8, Klein 4.8, Wera 4.8, Wiha 4.7), no drift here. Removed the stale wera_price_suppressed watch item for this pass."
+    "screwdriver_cycle86_notes": "screwdriver-set all 5 resolved live US prices via jina (firecrawl degraded), asin_confirmed true, all in stock, no promos. Wera B007BZ2AQY buybox resolved this pass after being MAP-suppressed on the previous screwdriver pass; +24.98 percent edit applied. Ratings matched stored (Vessel 4.8, CRAFTSMAN 4.8, Klein 4.8, Wera 4.8, Wiha 4.7), no drift here. Removed the stale wera_price_suppressed watch item for this pass.",
+    "impact_socket_cycle87_notes": "impact-socket-set 4 of 5 resolved live US prices via jina with asin_confirmed true, in stock, no promos; CASOMAN 70-Piece B093BJGT13 was the only edit (+11.11 percent). The same price already sat in best-impact-socket-set-review.astro, so data.mjs now matches the article. Ratings drift seen on Live data: CASOMAN 70-Piece reviews 5,817 -> 5,964, CASOMAN 14-Piece 3,149 -> 3,271, Sunex 2645 1,469 -> 1,479, Sunex 2646 348 -> 348; price-only scope, untouched.",
+    "mixpower_38_deep_unconfirmed": "impact-socket-set/MIXPOWER 49-Piece B08JTS9RRJ: jina render gives $35.97 vs stored $39.97 (-10.01 percent, would trigger an edit) but asin_confirmed false twice and rating/reviews mismatch (4.8/185 vs stored 4.7/1,342). Price invalid, untouched. Recheck next impact-socket pass; if still unconfirmed start a re-ASIN decision."
   },
   "schedule": {
-    "next_category_recommend": "impact-socket-set, wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
-    "verified_this_cycle": "5 of 5 ASINs resolved live US prices via jina with asin_confirmed true; 2 edits over threshold (+11.18%, +24.98%); 3 under threshold (-5.56%, 0.00%, 0.00%). astro build + systemctl restart garagetoolsdb done; live /tools/screwdriver-set serves the new prices.",
+    "next_category_recommend": "wrench-set, tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
+    "verified_this_cycle": "5 of 5 ASINs priced on jina; 4 asin_confirmed true; 1 edit over threshold (+11.11%); astro build + systemctl restart garagetoolsdb done; /tools/impact-socket-set serves $135.97 (HTTP 200).",
     "post_promo_audit": ""
   },
   "cycle_complete": true
