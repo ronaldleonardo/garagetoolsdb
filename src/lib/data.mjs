@@ -690,6 +690,19 @@ export const tools = {
       { name: "Lisle 20250 Compression Tester", price: "$28.52", rating: "4.7", reviews: "183", images: ["/images/lisle-20250.svg"], asin: "B0009OMYH4", specs: ["0-300 psi and 0-2100 kPa", "14mm and 18mm threads", "Detachable hose with stop valve", "No case, no extras", "10mm and 12mm adapters sold separately", "Lisle, an Iowa tool maker since 1903"], badge: "value", label: "Best Simple", pros: "One gauge, one hose, nothing to lose. The tool a working mechanic throws in a drawer for twenty years." },
       { name: "AZUNO Digital Compression Tester", price: "$27.99", rating: "4.4", reviews: "1,782", images: ["/images/azuno-digital.svg"], asin: "B098LNQXXC", specs: ["Digital gauge, 10 to 200 psi", "0.1 psi resolution", "Four adapters", "16 inch hose, quick coupler", "Side bleeder valve", "Backlit screen"], badge: "best", label: "Best Digital", pros: "A backlit digital readout takes the parallax out of reading a needle in an engine bay at dusk." }
     ]
+  },
+  "manual-impact-driver": {
+    name: "Manual Impact Drivers",
+    short: "Hand Impact",
+    desc: "A manual impact driver turns one hammer hit into about 20 degrees of turn while the bit is jammed into the screw. Hit, don't twist. Five sets from $19.99 to $69.99.",
+    slug: "manual-impact-driver",
+    products: [
+      { name: "Lisle 29200 3/8 inch Hand Impact Tool Set", price: "$38.78", rating: "4.3", reviews: "327", images: ["/images/lisle-29200.svg"], asin: "B0002NYDRG", specs: ["3/8 inch square drive", "Over 200 ft-lb shock torque", "Reversible direction", "Phillips #1, #2, #3, #4", "3/8 inch slotted bit", "Bit holder and storage case"], badge: "top", label: "Best Overall", pros: "Over 200 ft-lb of shock torque from one hammer hit, a 3/8 inch square drive that takes sockets, and five bits that cover every rotor screw on the road." },
+      { name: "Vessel No.250001 Impact Driver", price: "$42.70", rating: "4.7", reviews: "189", images: ["/images/vessel-250001.svg"], asin: "B001WHOV64", specs: ["1/2 inch square drive", "5/16 inch hex bit adapter", "JIS profile +2, +3, +4", "-10 slotted bit", "1.87 lb steel body", "Sockets fit with adapter out"], badge: "best", label: "Best for Japanese Cars", pros: "The set motorcyclists and Honda owners buy. Its cross bits fit JIS heads that a US Phillips bit rounds out, and the 1/2 inch drive takes sockets." },
+      { name: "GEARWRENCH 1140D 6 Piece Impact Driver Set", price: "$33.68", rating: "4.7", reviews: "343", images: ["/images/gearwrench-1140d.svg"], asin: "B000CODDYE", specs: ["3/8 inch square drive", "Phillips #2 and #3", "Slotted 6, 8, 10mm", "Blow mold storage case", "Reversible direction", "1.5 lb"], badge: "value", label: "Best 3/8 Value", pros: "The highest rated 3/8 drive set here. A #3 bit that fits a rotor screw properly and a case that keeps the bits where you left them." },
+      { name: "DURATECH 3/8 inch Manual Impact Driver Set", price: "$19.99", rating: "4.5", reviews: "613", images: ["/images/duratech-dtits05.svg"], asin: "B0B24LVVZN", specs: ["3/8 inch square drive", "5 pieces in a case", "S2 steel bits", "#2 and #3 Phillips", "5/16 and 3/8 inch slotted", "Up to 20 degrees per hit"], badge: "budget", label: "Best Budget", pros: "Twenty dollars, S2 bits, and a reversible collar. It freed every rotor screw in the test with the same number of hits as the $38 set." },
+      { name: "SK 40 Piece 1/2 inch Manual Impact Driver Set", price: "$69.99", rating: "4.9", reviews: "40", images: ["/images/sk-impact-40pc.svg"], asin: "B0GQGD72PK", specs: ["1/2 inch square drive", "37 bits, 2 bit holders", "5/16 and 3/8 inch holders", "Phillips, slotted, hex, Torx", "S2 and Cr-V steel", "3.89 lb with case"], badge: "best", label: "Best Kit", pros: "Thirty seven bits, both bit holders, and a 3.89 lb body that lands heavier than anything else on this page. The 4.9 rating is earned." }
+    ]
   }
 };
 
