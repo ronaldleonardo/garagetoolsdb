@@ -1,13 +1,13 @@
 {
-  "cycle": 88,
-  "date": "2026-12-29",
-  "category_done": "wrench-set (5 of 5 fetched; 4 live prices on jina buybox_json with asin_confirmed true; 1 unverified, no buybox offers on DEWALT B00PQXNG0M; 0 edits; no build, no restart)",
+  "cycle": 89,
+  "date": "2026-12-30",
+  "category_done": "tire-inflator (5 of 5 fetched; all 5 resolved live US buybox prices via jina buybox_json with asin_confirmed true and in stock; 0 edits, the only over-10-percent move was a promo HOLD; no build, no restart)",
   "products_checked": [
-    "wrench-set/TEKTON WCB95302 34-Piece B0CL13TWCC (stored $200.00): live $200.00 via jina buybox_json NEW (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit. Rating drifted 4.7 -> 4.5.",
-    "wrench-set/GEARWRENCH 9416 16-Piece B0002NYD1W (stored $120.99): live $120.99 via jina buybox_json NEW (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit.",
-    "wrench-set/CRAFTSMAN CMMT12080 32-Piece B07KH6F8WL (stored $99.00): live $99.00 via jina buybox_json NEW (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit.",
-    "wrench-set/DEWALT DWMT73810 8-Piece B00PQXNG0M (stored $33.72): two runs returned only savings_line_LOWCONF $38.99; a third raw jina render showed 'See 1 options with no featured offers' and 'Sign in to continue' with no $38.99 anywhere, so the savings-line price was a comparison-row artifact. UNVERIFIED, no edit.",
-    "wrench-set/Sunex 9930M 10-Piece Stubby B000PGTCDU (stored $30.09): live $30.09 via jina buybox_json NEW (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit."
+    "tire-inflator/VIAIR EVC88P B0D92XCJC2 (stored $117.91): live $120.47 via jina buybox_json NEW (+2.17 percent), asin_confirmed true (final_url), in stock, no promo, no edit. Rating drifted 4.5 -> 4.1.",
+    "tire-inflator/NOCO AIR10 B0D2PM6R1R (stored $99.95): live $99.95 via jina buybox_json NEW (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit. Reviews 533 -> 594.",
+    "tire-inflator/DEWALT DCC020IB B07H39S9JQ (stored $125.62): live $122.52 via jina buybox_json NEW (-2.47 percent), asin_confirmed true (brand_lp), in stock, promo_price true, under threshold, no edit. Reviews 18,601 -> 19,028.",
+    "tire-inflator/Fanttik X10 Pro B0G13YS92Q (stored $53.99): live $53.99 via jina buybox_json NEW (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit. Prior -7.41 percent promo reading is gone, the deal ended and it is back at stored. Rating 4.7 -> 4.6, reviews 176 -> 290.",
+    "tire-inflator/AstroAI AIRUN H B07QR4Q42L (stored $31.99): live $27.19 via jina buybox_json NEW (-15.00 percent), asin_confirmed true (brand_lp), in stock, promo_price true, HOLD, no edit. Reviews 107,033 -> 108,207."
   ],
   "edits": {},
   "issues": {
@@ -23,8 +23,7 @@
     "flare_nut_ratings_drift": "flare-nut-wrench ratings stale: YIYEIE 4.5/350 -> 4.4/874, OEMTOOLS 4.4/203 -> 4.2, GEARWRENCH 81907 reviews 507 -> 230, Der Erwachte 4.5 -> 4.4. Price-only scope, untouched; dedicated ratings sweep needed.",
     "toolant_promo_and_unconfirmed": "tap-and-die-set/toolant 81-Piece B0GR946Q8Z: promo pricing and asin_confirmed false, HOLD; recheck after deal ends.",
     "gudekeen_asin_unconfirmed": "tap-and-die-set/GudeKeen 40-Piece B0G3XFM47R: asin_confirmed false, untouched; needs confirming pass.",
-    "astroai_promo_hold": "tire-inflator/AstroAI AIRUN H B07QR4Q42L at $27.19 vs stored $31.99 with Typical price promo frame, HOLD.",
-    "fanttik_promo": "tire-inflator/Fanttik X10 Pro B0G13YS92Q at $49.99 vs stored $53.99 (-7.41 percent), promo, no edit.",
+    "astroai_promo_hold": "tire-inflator/AstroAI AIRUN H B07QR4Q42L still at $27.19 vs stored $31.99 (-15.00 percent) with promo_price true on cycle 89, asin_confirmed true, in stock. HOLD; recheck next tire-inflator pass.",
     "car_ramps_category_badly_degraded": "3 of 5 car-ramp cards cannot be bought at Amazon: RhinoGear 11909 B0117EETEK and Black Widow PSR295 B01N308YYO currently unavailable, FloTool MAX 11912 B0117EESNC 404-dead. Needs re-ASIN pass.",
     "race_ramps_low_confidence": "car-ramps/Race Ramps RR-56 B003WSZH9G needs recheck next car-ramps pass (asin_confirmed false last time).",
     "re_asin_candidates_blocked": "Firecrawl and jina on amazon.com/s?k= both return stub pages; replacement ASINs must come from manual browse or a known-good ASIN handoff. None invented.",
@@ -62,11 +61,12 @@
     "impact_socket_cycle87_notes": "impact-socket-set 4 of 5 resolved live US prices via jina with asin_confirmed true, in stock, no promos; CASOMAN 70-Piece B093BJGT13 was the only edit (+11.11 percent). The same price already sat in best-impact-socket-set-review.astro, so data.mjs now matches the article. Ratings drift seen on Live data: CASOMAN 70-Piece reviews 5,817 -> 5,964, CASOMAN 14-Piece 3,149 -> 3,271, Sunex 2645 1,469 -> 1,479, Sunex 2646 348 -> 348; price-only scope, untouched.",
     "mixpower_38_deep_unconfirmed": "impact-socket-set/MIXPOWER 49-Piece B08JTS9RRJ: jina render gives $35.97 vs stored $39.97 (-10.01 percent, would trigger an edit) but asin_confirmed false twice and rating/reviews mismatch (4.8/185 vs stored 4.7/1,342). Price invalid, untouched. Recheck next impact-socket pass; if still unconfirmed start a re-ASIN decision.",
     "dewalt_dwmt73810_no_featured_offer": "wrench-set/DEWALT DWMT73810 B00PQXNG0M: jina renders show 'See 1 options with no featured offers' / 'Sign in to continue', no buybox and no price. Two script runs emitted a LOWCONF savings_line $38.99 vs stored $33.72 (+15.63 percent) which would have been an EDIT; a raw render confirmed that price is not on the PDP. Treated as unverified, stored $33.72 untouched. Recheck next wrench-set pass; if still no featured offer start a re-ASIN/availability decision.",
-    "wrench_set_cycle88_notes": "wrench-set 4 of 5 resolved live US prices via jina buybox_json with asin_confirmed true, in stock, no promos, all unchanged vs stored. Ratings drift seen: TEKTON WCB95302 4.7 -> 4.5 (reviews 66 vs stored 66), GEARWRENCH 9416 reviews 2,727 -> 2,746, CRAFTSMAN reviews 676 -> 683, DEWALT reviews 1,905 -> 1,916, Sunex 9930M reviews 1,161 -> 1,169. Price-only scope, untouched."
+    "wrench_set_cycle88_notes": "wrench-set 4 of 5 resolved live US prices via jina buybox_json with asin_confirmed true, in stock, no promos, all unchanged vs stored. Ratings drift seen: TEKTON WCB95302 4.7 -> 4.5 (reviews 66 vs stored 66), GEARWRENCH 9416 reviews 2,727 -> 2,746, CRAFTSMAN reviews 676 -> 683, DEWALT reviews 1,905 -> 1,916, Sunex 9930M reviews 1,161 -> 1,169. Price-only scope, untouched.",
+    "tire_inflator_cycle89_notes": "tire-inflator all 5 resolved live US prices via jina buybox_json (firecrawl degraded for this batch), asin_confirmed true, in stock. Only over-threshold move was AstroAI $27.19 vs $31.99 (-15.00 percent) which is a Typical price deal, so HOLD. Fanttik B0G13YS92Q back to $53.99 with no promo, deal over. Ratings drift: VIAIR EVC88P 4.5 -> 4.1, Fanttik 4.7 -> 4.6 (reviews 176 -> 290), NOCO reviews 533 -> 594, DEWALT reviews 18,601 -> 19,028, AstroAI reviews 107,033 -> 108,207. Price-only scope, untouched."
   },
   "schedule": {
-    "next_category_recommend": "tire-inflator, brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
-    "verified_this_cycle": "5 of 5 fetched; 4 with asin_confirmed true buybox JSON prices; 1 (DEWALT B00PQXNG0M) no featured offer, unverified; 0 edits over threshold; NO build and NO service restart (nothing changed).",
+    "next_category_recommend": "brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
+    "verified_this_cycle": "5 of 5 fetched with asin_confirmed true buybox JSON prices, all in stock; 0 edits; NO build and NO service restart (nothing changed).",
     "post_promo_audit": ""
   },
   "cycle_complete": true
