@@ -1,13 +1,13 @@
 {
-  "cycle": 89,
-  "date": "2026-12-30",
-  "category_done": "tire-inflator (5 of 5 fetched; all 5 resolved live US buybox prices via jina buybox_json with asin_confirmed true and in stock; 0 edits, the only over-10-percent move was a promo HOLD; no build, no restart)",
+  "cycle": 90,
+  "date": "2026-12-31",
+  "category_done": "brake-bleeder (5 of 5 resolved live US prices via jina buybox_json fallback, asin_confirmed true on 4, all in stock; 0 edits: MV8000 -11.67 percent but promo HOLD, OMT -9.10 under threshold, rest under 4 percent; no build, no restart)",
   "products_checked": [
-    "tire-inflator/VIAIR EVC88P B0D92XCJC2 (stored $117.91): live $120.47 via jina buybox_json NEW (+2.17 percent), asin_confirmed true (final_url), in stock, no promo, no edit. Rating drifted 4.5 -> 4.1.",
-    "tire-inflator/NOCO AIR10 B0D2PM6R1R (stored $99.95): live $99.95 via jina buybox_json NEW (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit. Reviews 533 -> 594.",
-    "tire-inflator/DEWALT DCC020IB B07H39S9JQ (stored $125.62): live $122.52 via jina buybox_json NEW (-2.47 percent), asin_confirmed true (brand_lp), in stock, promo_price true, under threshold, no edit. Reviews 18,601 -> 19,028.",
-    "tire-inflator/Fanttik X10 Pro B0G13YS92Q (stored $53.99): live $53.99 via jina buybox_json NEW (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo, no edit. Prior -7.41 percent promo reading is gone, the deal ended and it is back at stored. Rating 4.7 -> 4.6, reviews 176 -> 290.",
-    "tire-inflator/AstroAI AIRUN H B07QR4Q42L (stored $31.99): live $27.19 via jina buybox_json NEW (-15.00 percent), asin_confirmed true (brand_lp), in stock, promo_price true, HOLD, no edit. Reviews 107,033 -> 108,207."
+    "brake-bleeder/Mityvac MV8000 B00265M9SS (stored $64.35): live $56.84 via jina buybox_json NEW (-11.67 percent), asin_confirmed true (brand_lp), in stock, promo_price true -> HOLD, no edit. Reviews 3,287 -> 3,307, rating 4.2 unchanged.",
+    "brake-bleeder/Motive Products 0108 B000TK9FE8 (stored $72.05): live $72.05 (0.00 percent), asin_confirmed true (brand_lp), NOW in stock (previous non-US ship block gone), promo_price true but no price move -> no edit. Reviews 1,189 -> 1,190.",
+    "brake-bleeder/Cal-Spec Tools B0GGQH744M (stored $22.89): live $22.89 (0.00 percent), promo_price false, in stock, but asin_confirmed FALSE again -> price invalid/unconfirmed, no edit. Reviews 127 -> 190.",
+    "brake-bleeder/OMT One-Man B08H4N69BR (stored $21.99): live $19.99 via jina buybox_json NEW (-9.10 percent), asin_confirmed true (final_url), in stock, promo_price true -> under 10 percent threshold, no edit.",
+    "brake-bleeder/Mityvac MV6840 B005MVBFM4 (stored $443.72): live $436.68 (-1.59 percent), asin_confirmed true (brand_lp), in stock, no promo -> no edit. Reviews 639 -> 640."
   ],
   "edits": {},
   "issues": {
@@ -35,9 +35,8 @@
     "FOXWELL_reasin_now_due": "obd2-scanner/FOXWELL NT301 B00UJV3E12: second consecutive low-confidence pass, re-ASIN review due.",
     "no_asin_cards": "jump-starter/TACKLIFE T8 Pro, socket-set/QUINN 132PC Kit, jack-stand/Daytona 3 Ton Pair still have no ASIN.",
     "dead_asin_backlog": "12 cards left: breaker-bar B000VDXSV6, B07D3M64K5, B00A1W3G8E, torque-wrench Pittsburgh B0002NYWQ2, ratchet-set Pittsburgh B000COC6R4, ratchet-set MAC B002IY936S, impact-wrench Milwaukee B08P4NX77N, impact-wrench Ryobi B07Q3B6Q1F, multimeter KAIWEETS B07J83SMVZ, multimeter Fluke B0006Z64Q0, car-ramps FloTool B0117EESNC, plus B0002NYWQ2 duplicate cross-reference.",
-    "motive_0108_not_in_stock": "brake-bleeder/Motive Products 0108 B000TK9FE8 not in stock plus non-US delivery location on cycle 72; recheck next brake-bleeder pass.",
-    "cal_spec_asin_unconfirmed": "brake-bleeder/Cal-Spec Tools kit B0GGQH744M asin_confirmed false, untouched; needs confirming pass.",
-    "mityvac_mv8000_promo_hold": "brake-bleeder/Mityvac MV8000 B00265M9SS $57.67 vs stored $64.35 (-10.38 percent) with promo frame, HOLD.",
+    "cal_spec_asin_unconfirmed": "brake-bleeder/Cal-Spec Tools kit B0GGQH744M: asin_confirmed false again (cycle 90), price came back $22.89 equal to stored; untouched. Needs a confirming pass.",
+    "mityvac_mv8000_promo_hold": "brake-bleeder/Mityvac MV8000 B00265M9SS: $56.84 vs stored $64.35 (-11.67 percent) with promo_price true, asin_confirmed true, in stock. HOLD; recheck next brake-bleeder pass after deal ends.",
     "lisle_29100_watch": "brake-caliper-tool/Lisle 29100 B005GLQCKA: $62.78 vs stored $58.78 (+6.81 percent) again, asin_confirmed true, in stock, no promo. Under threshold (cycle 83 and 84 both at +6.81). Recheck next brake-caliper pass; one more move up triggers the edit.",
     "nexpow_recheck": "jump-starter/NEXPOW 2000A (B07T9S3Q5N) still pending on next jump-starter pass.",
     "mastercool_71475_out_of_stock": "brake-line-flaring-tool/Mastercool 71475 B00063YR2I: 'Currently unavailable' on jina render (ASIN confirmed) and no price on Firecrawl. Recheck next brake-line pass; if still unbuyable, start re-ASIN decision.",
@@ -62,11 +61,12 @@
     "mixpower_38_deep_unconfirmed": "impact-socket-set/MIXPOWER 49-Piece B08JTS9RRJ: jina render gives $35.97 vs stored $39.97 (-10.01 percent, would trigger an edit) but asin_confirmed false twice and rating/reviews mismatch (4.8/185 vs stored 4.7/1,342). Price invalid, untouched. Recheck next impact-socket pass; if still unconfirmed start a re-ASIN decision.",
     "dewalt_dwmt73810_no_featured_offer": "wrench-set/DEWALT DWMT73810 B00PQXNG0M: jina renders show 'See 1 options with no featured offers' / 'Sign in to continue', no buybox and no price. Two script runs emitted a LOWCONF savings_line $38.99 vs stored $33.72 (+15.63 percent) which would have been an EDIT; a raw render confirmed that price is not on the PDP. Treated as unverified, stored $33.72 untouched. Recheck next wrench-set pass; if still no featured offer start a re-ASIN/availability decision.",
     "wrench_set_cycle88_notes": "wrench-set 4 of 5 resolved live US prices via jina buybox_json with asin_confirmed true, in stock, no promos, all unchanged vs stored. Ratings drift seen: TEKTON WCB95302 4.7 -> 4.5 (reviews 66 vs stored 66), GEARWRENCH 9416 reviews 2,727 -> 2,746, CRAFTSMAN reviews 676 -> 683, DEWALT reviews 1,905 -> 1,916, Sunex 9930M reviews 1,161 -> 1,169. Price-only scope, untouched.",
-    "tire_inflator_cycle89_notes": "tire-inflator all 5 resolved live US prices via jina buybox_json (firecrawl degraded for this batch), asin_confirmed true, in stock. Only over-threshold move was AstroAI $27.19 vs $31.99 (-15.00 percent) which is a Typical price deal, so HOLD. Fanttik B0G13YS92Q back to $53.99 with no promo, deal over. Ratings drift: VIAIR EVC88P 4.5 -> 4.1, Fanttik 4.7 -> 4.6 (reviews 176 -> 290), NOCO reviews 533 -> 594, DEWALT reviews 18,601 -> 19,028, AstroAI reviews 107,033 -> 108,207. Price-only scope, untouched."
+    "tire_inflator_cycle89_notes": "tire-inflator all 5 resolved live US prices via jina buybox_json (firecrawl degraded for this batch), asin_confirmed true, in stock. Only over-threshold move was AstroAI $27.19 vs $31.99 (-15.00 percent) which is a Typical price deal, so HOLD. Fanttik B0G13YS92Q back to $53.99 with no promo, deal over. Ratings drift: VIAIR EVC88P 4.5 -> 4.1, Fanttik 4.7 -> 4.6 (reviews 176 -> 290), NOCO reviews 533 -> 594, DEWALT reviews 18,601 -> 19,028, AstroAI reviews 107,033 -> 108,207. Price-only scope, untouched.",
+    "brake_bleeder_cycle90_notes": "brake-bleeder all 5 fetched via jina (firecrawl gave nothing usable), all in stock now. Motive 0108 B000TK9FE8 shipped-state issue resolved: live US price equals stored. Only over-threshold move was Mityvac MV8000 -11.67 percent, promo HOLD. Ratings drift minor: MV8000 reviews 3,287 -> 3,307, Motive 1,189 -> 1,190, Cal-Spec 127 -> 190, MV6840 639 -> 640."
   },
   "schedule": {
-    "next_category_recommend": "brake-bleeder, tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
-    "verified_this_cycle": "5 of 5 fetched with asin_confirmed true buybox JSON prices, all in stock; 0 edits; NO build and NO service restart (nothing changed).",
+    "next_category_recommend": "tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
+    "verified_this_cycle": "5 of 5 resolved live US prices with asin_confirmed (4 true, Cal-Spec false-but-unchanged), all in stock; 0 edits; NO build and NO service restart.",
     "post_promo_audit": ""
   },
   "cycle_complete": true
