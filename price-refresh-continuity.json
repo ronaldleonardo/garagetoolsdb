@@ -1,15 +1,18 @@
 {
-  "cycle": 90,
-  "date": "2026-12-31",
-  "category_done": "brake-bleeder (5 of 5 resolved live US prices via jina buybox_json fallback, asin_confirmed true on 4, all in stock; 0 edits: MV8000 -11.67 percent but promo HOLD, OMT -9.10 under threshold, rest under 4 percent; no build, no restart)",
+  "cycle": 91,
+  "date": "2027-01-01",
+  "category_done": "tap-and-die-set (5 of 5 resolved live US prices via jina, asin_confirmed true, in stock; 2 edits applied + build + restart done)",
   "products_checked": [
-    "brake-bleeder/Mityvac MV8000 B00265M9SS (stored $64.35): live $56.84 via jina buybox_json NEW (-11.67 percent), asin_confirmed true (brand_lp), in stock, promo_price true -> HOLD, no edit. Reviews 3,287 -> 3,307, rating 4.2 unchanged.",
-    "brake-bleeder/Motive Products 0108 B000TK9FE8 (stored $72.05): live $72.05 (0.00 percent), asin_confirmed true (brand_lp), NOW in stock (previous non-US ship block gone), promo_price true but no price move -> no edit. Reviews 1,189 -> 1,190.",
-    "brake-bleeder/Cal-Spec Tools B0GGQH744M (stored $22.89): live $22.89 (0.00 percent), promo_price false, in stock, but asin_confirmed FALSE again -> price invalid/unconfirmed, no edit. Reviews 127 -> 190.",
-    "brake-bleeder/OMT One-Man B08H4N69BR (stored $21.99): live $19.99 via jina buybox_json NEW (-9.10 percent), asin_confirmed true (final_url), in stock, promo_price true -> under 10 percent threshold, no edit.",
-    "brake-bleeder/Mityvac MV6840 B005MVBFM4 (stored $443.72): live $436.68 (-1.59 percent), asin_confirmed true (brand_lp), in stock, no promo -> no edit. Reviews 639 -> 640."
+    "tap-and-die-set/GEARWRENCH 3887 77-Piece B000HBDW48 (stored $169.00): live $148.49 via jina buybox_json (-12.14 percent), asin_confirmed true (brand_lp), in stock, no promo -> EDIT applied.",
+    "tap-and-die-set/OMT 80-Piece B07SQQZFDC (stored $56.99): live $53.99 via jina buybox_json (-5.26 percent), asin_confirmed true (brand_lp), in stock, no promo -> under threshold, no edit.",
+    "tap-and-die-set/toolant 81-Piece B0GR946Q8Z (stored $76.99): live $76.99 via jina buybox_json (0.00 percent), asin_confirmed true (brand_lp), in stock, no promo (prior promo HOLD now resolved) -> no edit.",
+    "tap-and-die-set/GudeKeen 40-Piece B0G3XFM47R (stored $23.99): live $23.99 via jina buybox_json (0.00 percent), in stock, but asin_confirmed FALSE again -> price invalid/unconfirmed, no edit.",
+    "tap-and-die-set/Century Drill & Tool 95403 B00HFLEAAI (stored $5.79): live $10.46 via jina buybox_json (+80.66 percent), asin_confirmed true (brand_lp), in stock, no promo; confirmed again on a second raw jina render ($10.46 buybox, In Stock, Delivering to The Dalles 97058) -> EDIT applied."
   ],
-  "edits": {},
+  "edits": {
+    "B000HBDW48": "$169.00 -> $148.49 (-12.14 percent)",
+    "B00HFLEAAI": "$5.79 -> $10.46 (+80.66 percent)"
+  },
   "issues": {
     "air_compressor_two_unverified": "air-compressor/Porter-Cable C2002 B000O5RO1Y (stored $149.99) and Makita MAC5200 Big Bore B0001Q2VPU (stored $469.99): Firecrawl mobile render shows delivery-location ship block and no price; jina fallback showed no price; retried after a 60s gap with the same result. asin_confirmed true, in_stock false. Stored prices untouched; recheck next air-compressor pass and if still unbuyable start a re-ASIN/availability decision.",
     "air_compressor_ratings_drift": "air-compressor ratings stale vs live: Porter-Cable C2002 4.7 -> 4.3, Makita MAC5200 4.8 -> 4.5, Stealth SAQ-11215 4.5 -> 4.4, VIAIR 400P 4.7 -> 4.8 and reviews 8,600 -> 1,291. Price-only scope, untouched; dedicated ratings sweep needed.",
@@ -21,8 +24,7 @@
     "gearwrench_81911d_promo_hold": "flare-nut-wrench/GEARWRENCH 81911D B000XQ5MJA: $103.14 vs stored $137.24 (-24.85 percent) but promo_price true, so HOLD. Recheck after the deal ends.",
     "oemtools_22064_out_of_stock": "flare-nut-wrench/OEMTOOLS 22064 B07876M87B: no live price, in_stock false (Firecrawl ship block, jina no buybox price). Recheck next flare-nut pass; if still unbuyable, start re-ASIN decision.",
     "flare_nut_ratings_drift": "flare-nut-wrench ratings stale: YIYEIE 4.5/350 -> 4.4/874, OEMTOOLS 4.4/203 -> 4.2, GEARWRENCH 81907 reviews 507 -> 230, Der Erwachte 4.5 -> 4.4. Price-only scope, untouched; dedicated ratings sweep needed.",
-    "toolant_promo_and_unconfirmed": "tap-and-die-set/toolant 81-Piece B0GR946Q8Z: promo pricing and asin_confirmed false, HOLD; recheck after deal ends.",
-    "gudekeen_asin_unconfirmed": "tap-and-die-set/GudeKeen 40-Piece B0G3XFM47R: asin_confirmed false, untouched; needs confirming pass.",
+    "gudekeen_asin_unconfirmed": "tap-and-die-set/GudeKeen 40-Piece B0G3XFM47R: asin_confirmed false again (cycle 91), live $23.99 equal to stored, in stock; price untouched. Needs a confirming pass.",
     "astroai_promo_hold": "tire-inflator/AstroAI AIRUN H B07QR4Q42L still at $27.19 vs stored $31.99 (-15.00 percent) with promo_price true on cycle 89, asin_confirmed true, in stock. HOLD; recheck next tire-inflator pass.",
     "car_ramps_category_badly_degraded": "3 of 5 car-ramp cards cannot be bought at Amazon: RhinoGear 11909 B0117EETEK and Black Widow PSR295 B01N308YYO currently unavailable, FloTool MAX 11912 B0117EESNC 404-dead. Needs re-ASIN pass.",
     "race_ramps_low_confidence": "car-ramps/Race Ramps RR-56 B003WSZH9G needs recheck next car-ramps pass (asin_confirmed false last time).",
@@ -62,11 +64,12 @@
     "dewalt_dwmt73810_no_featured_offer": "wrench-set/DEWALT DWMT73810 B00PQXNG0M: jina renders show 'See 1 options with no featured offers' / 'Sign in to continue', no buybox and no price. Two script runs emitted a LOWCONF savings_line $38.99 vs stored $33.72 (+15.63 percent) which would have been an EDIT; a raw render confirmed that price is not on the PDP. Treated as unverified, stored $33.72 untouched. Recheck next wrench-set pass; if still no featured offer start a re-ASIN/availability decision.",
     "wrench_set_cycle88_notes": "wrench-set 4 of 5 resolved live US prices via jina buybox_json with asin_confirmed true, in stock, no promos, all unchanged vs stored. Ratings drift seen: TEKTON WCB95302 4.7 -> 4.5 (reviews 66 vs stored 66), GEARWRENCH 9416 reviews 2,727 -> 2,746, CRAFTSMAN reviews 676 -> 683, DEWALT reviews 1,905 -> 1,916, Sunex 9930M reviews 1,161 -> 1,169. Price-only scope, untouched.",
     "tire_inflator_cycle89_notes": "tire-inflator all 5 resolved live US prices via jina buybox_json (firecrawl degraded for this batch), asin_confirmed true, in stock. Only over-threshold move was AstroAI $27.19 vs $31.99 (-15.00 percent) which is a Typical price deal, so HOLD. Fanttik B0G13YS92Q back to $53.99 with no promo, deal over. Ratings drift: VIAIR EVC88P 4.5 -> 4.1, Fanttik 4.7 -> 4.6 (reviews 176 -> 290), NOCO reviews 533 -> 594, DEWALT reviews 18,601 -> 19,028, AstroAI reviews 107,033 -> 108,207. Price-only scope, untouched.",
-    "brake_bleeder_cycle90_notes": "brake-bleeder all 5 fetched via jina (firecrawl gave nothing usable), all in stock now. Motive 0108 B000TK9FE8 shipped-state issue resolved: live US price equals stored. Only over-threshold move was Mityvac MV8000 -11.67 percent, promo HOLD. Ratings drift minor: MV8000 reviews 3,287 -> 3,307, Motive 1,189 -> 1,190, Cal-Spec 127 -> 190, MV6840 639 -> 640."
+    "brake_bleeder_cycle90_notes": "brake-bleeder all 5 fetched via jina (firecrawl gave nothing usable), all in stock now. Motive 0108 B000TK9FE8 shipped-state issue resolved: live US price equals stored. Only over-threshold move was Mityvac MV8000 -11.67 percent, promo HOLD. Ratings drift minor: MV8000 reviews 3,287 -> 3,307, Motive 1,189 -> 1,190, Cal-Spec 127 -> 190, MV6840 639 -> 640.",
+    "tap_and_die_cycle91_notes": "tap-and-die-set all 5 resolved live US prices with asin_confirmed true via jina (firecrawl returned non-US renders for OMT and toolant on first pass; retried and both parsed cleanly via jina). 2 edits applied: GEARWRENCH 3887 B000HBDW48 $169.00 -> $148.49 (-12.14 percent), and Century 95403 B00HFLEAAI $5.79 -> $10.46 (+80.66 percent, buybox verified $10.46 In Stock on a second raw jina render, delivering to The Dalles 97058, no promo). toolant B0GR946Q8Z promo now over: $76.99 unchanged, asin_confirmed true, in stock. OMT B07SQQZFDC $53.99 vs stored $56.99 (-5.26 percent), under threshold, no edit. Ratings drift: OMT reviews 2,209 -> 2,247, toolant 4.6/43 -> 4.7/85, Century reviews 1,958 -> 1,985. Price-only scope, untouched."
   },
   "schedule": {
-    "next_category_recommend": "tap-and-die-set, flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, then wrap to floor-jack.",
-    "verified_this_cycle": "5 of 5 resolved live US prices with asin_confirmed (4 true, Cal-Spec false-but-unchanged), all in stock; 0 edits; NO build and NO service restart.",
+    "next_category_recommend": "flare-nut-wrench, brake-line-flaring-tool, angle-grinder, hex-key-set, tire-plug-kit, strut-compressor, hose-clamp-pliers, borescope-camera, oil-filter-wrench, then wrap to floor-jack.",
+    "verified_this_cycle": "5 of 5 resolved live US prices with asin_confirmed (4 true, GudeKeen false-but-unchanged), all in stock; 2 edits; astro build + systemctl restart garagetoolsdb done; live page verified $148.49 and $10.46.",
     "post_promo_audit": ""
   },
   "cycle_complete": true
